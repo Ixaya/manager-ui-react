@@ -1,0 +1,73 @@
+{
+  "name": "@ixaya/manager-ui-react",
+  "version": "0.1.0",
+  "description": "Ixaya Manager design language for React 19: the same semantic API as @ixaya/manager-ui-vue, on the same tokens. No UI dependencies.",
+  "license": "MIT",
+  "author": "Ixaya",
+  "homepage": "https://ixaya.org",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Ixaya/manager-ui-react.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./css": "./dist/ixaya-ui.css",
+    "./components/*": {
+      "types": "./dist/types/components/*.d.ts",
+      "import": "./dist/components/*.js"
+    }
+  },
+  "scripts": {
+    "build": "npm run check:styles && npm run check:parity && vite build && node scripts/build-types.mjs && node scripts/report-build.mjs && node scripts/report-api.mjs",
+    "build:types": "node scripts/build-types.mjs",
+    "build:gallery": "vite build --config gallery/vite.config.ts",
+    "gallery": "vite --config gallery/vite.config.ts",
+    "gallery:vue": "node scripts/copy-vue-gallery.mjs",
+    "preview:gallery": "vite preview --config gallery/vite.config.ts",
+    "check:styles": "node scripts/check-shared-styles.mjs",
+    "check:parity": "node scripts/check-parity.mjs",
+    "sync:styles": "node scripts/sync-shared-styles.mjs --vue ../manager-ui-vue-src",
+    "report:api": "node scripts/report-api.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "verify": "npm run check:styles && npm run check:parity && npm run test && npm run typecheck && npm run build && npm run build:gallery"
+  },
+  "peerDependencies": {
+    "@ixaya/manager-design-tokens": "^0.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.7",
+    "@vitejs/plugin-react": "^5.1.1",
+    "axe-core": "^4.10.2",
+    "jsdom": "^26.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "~5.9.3",
+    "vite": "^7.1.0",
+    "vitest": "^3.2.4"
+  }
+}

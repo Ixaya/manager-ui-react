@@ -1,0 +1,1027 @@
+{
+  "generatedBy": "scripts/snapshot-vue-api.mjs",
+  "source": {
+    "package": "@ixaya/manager-ui-vue",
+    "version": "0.1.0",
+    "commit": "d32bb8a",
+    "files": 27,
+    "sha256": "00ad120a7ddb02c22697b48320b219bc2a6904623f3feea3b5a35f1f5fd0e64c"
+  },
+  "components": [
+    {
+      "name": "MgrBadge",
+      "props": [
+        {
+          "name": "tone",
+          "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\" | undefined",
+          "optional": true
+        },
+        {
+          "name": "dot",
+          "type": "boolean | undefined",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "MgrBreadcrumbs",
+      "props": [
+        {
+          "name": "items",
+          "type": "BreadcrumbItem[]",
+          "optional": false
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "MgrButton",
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"danger\" | \"primary\" | \"secondary\" | \"ghost\" | undefined",
+          "optional": true
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\" | undefined",
+          "optional": true
+        },
+        {
+          "name": "type",
+          "type": "\"button\" | \"submit\" | \"reset\" | undefined",
+          "optional": true
+        },
+        {
+          "name": "block",
+          "type": "boolean | undefined",
+          "optional": true
+        },
+        {
+          "name": "iconOnly",
+          "type": "boolean | undefined",
+          "optional": true
+        },
+        {
+          "name": "loading",
+          "type": "boolean | undefined",
+          "optional": true
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "MgrCard",
+      "props": [
+        {
+          "name": "title",
+          "type": "string | undefined",
+          "optional": true
+        },
+        {
+          "name": "subtitle",
+          "type": "string | undefined",
+          "optional": true
+        },
+        {
+          "name": "padding",
+          "type": "\"md\" | \"none\" | undefined",
+          "optional": true
+        },
+        {
+          "name": "interactive",
+          "type": "boolean | undefined",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "MgrCheckbox",
+      "props": [
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "optional": true
+        },
+        {
+          "name": "name",
+          "type": "string | undefined",
+          "optional": true
+        },
+        {
+          "name": "value",
+          "type": "string | undefined",
+          "optional": true
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "optional": true
+        },
+        {
+          "name": "invalid",
+          "type": "boolean | undefined",
+          "optional": true
+        },
+        {
+          "name": "indeterminate",
+          "type": "boolean | undefined",
+          "optional": true
+        },
+        {
+          "name": "modelValue",
+          "type": "boolean",
+          "optional": true,
+          "fromModel": true
+        }
+      ]
+    },
+    {
+      "name": "MgrCombobox",
+      "props": [
+        {
+          "name": "options",
+          "type": "ComboboxOption[]",
+          "optional": false
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "optional": true
+        },
+        {
+          "name": "name",
+          "type": "string | undefined",
+          "optional": true
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\" | undefined",
+          "optional": true
+        },
+        {
+          "name": "placeholder",
+          "type": "string | undefined",
+          "optional": true
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "optional": true
+        },
+        {
+          "name": "invalid",
+          "type": "boolean | undefined",
+          "optional": true
+        },
+        {
+          "name": "emptyText",
+          "type": "string | undefined",
+          "optional": true
+        },
+        {
+          "name": "resultsNoun",
+          "type": "string | undefined",
+          "optional": true
+        },
+        {
+          "name": "modelValue",
+          "type": "string | number | null",
+          "optional": true,
+          "fromModel": true
+        }
+      ]
+    },
+    {
+      "name": "MgrDataTable",
+      "props": [
+        {
+          "name": "result",
+          "type": "ManagerListResponse",
+          "optional": false
+        },
+        {
+          "name": "columns",
+          "type": "TableColumn[]",
+          "optional": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "rowKey",
+          "type": "string | undefined",
+          "optional": true
+        },
+        {
+          "name": "page",
+          "type": "number | undefined",
+          "optional": true
+        },
+        {
+          "name": "pageSize",
+          "type": "number | undefined",
+          "optional": true
+        },
+        {
+          "name": "sort",
+          "type": "any",
+          "optional": true
+        },
+        {
+          "name": "state",
+          "type": "\"ready\" | \"loading\" | \"empty\" | \"error\" | \"forbidden\" | undefined",
+          "optional": true
+        },
+        {
+          "name": "searchable",
+          "type": "boolean | undefined",
+          "optional": true
+        },
+        {
+          "name": "searchLabel",
+          "type": "string | undefined",
+          "optional": true
+        },
+        {
+          "name": "searchPlaceholder",
+          "type": "string | undefined",
+          "optional": true
+        },
+        {
+          "name": "noun",
+          "type": "string | undefined",
+          "optional": true
+        },
+        {
+          "name": "density",
+          "type": "\"default\" | \"compact\" | undefined",
+          "optional": true
+        },
+        {
+          "name": "search",
+          "type": "string",
+          "optional": true,
+          "fromModel": true
+        }
+      ]
+    },
+    {
+      "name": "MgrDrawer",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "description",
+          "type": "string | undefined",
+          "optional": true
+        },
+        {
+          "name": "side",
+          "type": "\"start\" | \"end\" | undefined",
+          "optional": true
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\" | undefined",
+          "optional": true
+        },
+        {
+          "name": "dismissible",
+          "type": "boolean | undefined",
+          "optional": true
+        },
+        {
+          "name": "closeLabel",
+          "type": "string | undefined",
+          "optional": true
+        },
+        {
+          "name": "modelValue",
+          "type": "boolean",
+          "optional": true,
+          "fromModel": true
+        }
+      ]
+    },
+    {
+      "name": "MgrFormField",
+      "props": [
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "optional": true
+        },
+        {
+          "name": "hint",
+          "type": "string | undefined",
+          "optional": true
+        },
+        {
+          "name": "error",
+          "type": "string | null | undefined",
+          "optional": true
+        },
+        {
+          "name": "required",
+          "type": "boolean | undefined",
+          "optional": true
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "MgrInput",
+      "props": [
+        {
+          "name": "type",
+          "type": "\"number\" | \"text\" | \"email\" | \"password\" | \"search\" | \"tel\" | \"url\" | \"date\" | \"time\" | undefined",
+          "optional": true
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\" | undefined",
+          "optional": true
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "optional": true
+        },
+        {
+          "name": "name",
+          "type": "string | undefined",
+          "optional": true
+        },
+        {
+          "name": "placeholder",
+          "type": "string | undefined",
+          "optional": true
+        },
+        {
+          "name": "autocomplete",
+          "type": "string | undefined",
+          "optional": true
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "optional": true
+        },
+        {
+          "name": "readonly",
+          "type": "boolean | undefined",
+          "optional": true
+        },
+        {
+          "name": "invalid",
+          "type": "boolean | undefined",
+          "optional": true
+        },
+        {
+          "name": "numeric",
+          "type": "boolean | undefined",
+          "optional": true
+        },
+        {
+          "name": "prefix",
+          "type": "string | undefined",
+          "optional": true
+        },
+        {
+          "name": "suffix",
+          "type": "string | undefined",
+          "optional": true
+        },
+        {
+          "name": "modelValue",
+          "type": "string | number | null",
+          "optional": true,
+          "fromModel": true
+        }
+      ]
+    },
+    {
+      "name": "MgrLoginForm",
+      "props": [
+        {
+          "name": "title",
+          "type": "string | undefined",
+          "optional": true
+        },
+        {
+          "name": "submitLabel",
+          "type": "string | undefined",
+          "optional": true
+        },
+        {
+          "name": "loading",
+          "type": "boolean | undefined",
+          "optional": true
+        },
+        {
+          "name": "error",
+          "type": "any",
+          "optional": true
+        },
+        {
+          "name": "notice",
+          "type": "string | undefined",
+          "optional": true
+        },
+        {
+          "name": "ssoProviders",
+          "type": "{ id: string; label: string; }[] | undefined",
+          "optional": true
+        },
+        {
+          "name": "passkeyEnabled",
+          "type": "boolean | undefined",
+          "optional": true
+        },
+        {
+          "name": "rememberLabel",
+          "type": "string | undefined",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "MgrMenu",
+      "props": [
+        {
+          "name": "items",
+          "type": "MenuItem[]",
+          "optional": false
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "optional": true
+        },
+        {
+          "name": "align",
+          "type": "\"start\" | \"end\" | undefined",
+          "optional": true
+        },
+        {
+          "name": "hideChevron",
+          "type": "boolean | undefined",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "MgrModal",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "description",
+          "type": "string | undefined",
+          "optional": true
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\" | undefined",
+          "optional": true
+        },
+        {
+          "name": "dismissible",
+          "type": "boolean | undefined",
+          "optional": true
+        },
+        {
+          "name": "closeLabel",
+          "type": "string | undefined",
+          "optional": true
+        },
+        {
+          "name": "modelValue",
+          "type": "boolean",
+          "optional": true,
+          "fromModel": true
+        }
+      ]
+    },
+    {
+      "name": "MgrModuleCard",
+      "props": [
+        {
+          "name": "module",
+          "type": "ModuleManifest",
+          "optional": false
+        },
+        {
+          "name": "canManage",
+          "type": "boolean | undefined",
+          "optional": true
+        },
+        {
+          "name": "busy",
+          "type": "boolean | undefined",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "MgrModuleSlot",
+      "props": [
+        {
+          "name": "slot",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "registry",
+          "type": "ModuleRegistry",
+          "optional": false
+        },
+        {
+          "name": "variant",
+          "type": "\"nav\" | \"list\" | \"inline\" | undefined",
+          "optional": true
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "optional": true
+        },
+        {
+          "name": "emptyText",
+          "type": "string | undefined",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "MgrPagination",
+      "props": [
+        {
+          "name": "page",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "pageSize",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "total",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "pageSizes",
+          "type": "number[] | undefined",
+          "optional": true
+        },
+        {
+          "name": "noun",
+          "type": "string | undefined",
+          "optional": true
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "MgrPermissionGate",
+      "props": [
+        {
+          "name": "require",
+          "type": "string | string[] | undefined",
+          "optional": true
+        },
+        {
+          "name": "mode",
+          "type": "\"all\" | \"any\" | undefined",
+          "optional": true
+        },
+        {
+          "name": "fallback",
+          "type": "\"hide\" | \"state\" | undefined",
+          "optional": true
+        },
+        {
+          "name": "dense",
+          "type": "boolean | undefined",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "MgrRadio",
+      "props": [
+        {
+          "name": "value",
+          "type": "string | number",
+          "optional": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "optional": true
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "MgrRadioGroup",
+      "props": [
+        {
+          "name": "legend",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "hint",
+          "type": "string | undefined",
+          "optional": true
+        },
+        {
+          "name": "error",
+          "type": "string | null | undefined",
+          "optional": true
+        },
+        {
+          "name": "name",
+          "type": "string | undefined",
+          "optional": true
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "optional": true
+        },
+        {
+          "name": "required",
+          "type": "boolean | undefined",
+          "optional": true
+        },
+        {
+          "name": "modelValue",
+          "type": "string | number | null",
+          "optional": true,
+          "fromModel": true
+        }
+      ]
+    },
+    {
+      "name": "MgrSelect",
+      "props": [
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "optional": true
+        },
+        {
+          "name": "name",
+          "type": "string | undefined",
+          "optional": true
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\" | undefined",
+          "optional": true
+        },
+        {
+          "name": "placeholder",
+          "type": "string | undefined",
+          "optional": true
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "optional": true
+        },
+        {
+          "name": "invalid",
+          "type": "boolean | undefined",
+          "optional": true
+        },
+        {
+          "name": "required",
+          "type": "boolean | undefined",
+          "optional": true
+        },
+        {
+          "name": "modelValue",
+          "type": "string | number | null",
+          "optional": true,
+          "fromModel": true
+        }
+      ]
+    },
+    {
+      "name": "MgrSessionList",
+      "props": [
+        {
+          "name": "sessions",
+          "type": "ManagerSession[]",
+          "optional": false
+        },
+        {
+          "name": "revoking",
+          "type": "string | null | undefined",
+          "optional": true
+        },
+        {
+          "name": "canRevoke",
+          "type": "boolean | undefined",
+          "optional": true
+        },
+        {
+          "name": "state",
+          "type": "\"ready\" | \"loading\" | \"empty\" | \"error\" | \"forbidden\" | undefined",
+          "optional": true
+        },
+        {
+          "name": "error",
+          "type": "any",
+          "optional": true
+        },
+        {
+          "name": "locale",
+          "type": "string | undefined",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "MgrSpinner",
+      "props": [
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\" | undefined",
+          "optional": true
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "optional": true
+        },
+        {
+          "name": "decorative",
+          "type": "boolean | undefined",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "MgrState",
+      "props": [
+        {
+          "name": "variant",
+          "type": "StateVariant",
+          "optional": false
+        },
+        {
+          "name": "title",
+          "type": "string | undefined",
+          "optional": true
+        },
+        {
+          "name": "description",
+          "type": "string | undefined",
+          "optional": true
+        },
+        {
+          "name": "actionLabel",
+          "type": "string | undefined",
+          "optional": true
+        },
+        {
+          "name": "error",
+          "type": "any",
+          "optional": true
+        },
+        {
+          "name": "permission",
+          "type": "string | undefined",
+          "optional": true
+        },
+        {
+          "name": "dense",
+          "type": "boolean | undefined",
+          "optional": true
+        },
+        {
+          "name": "showAction",
+          "type": "boolean | undefined",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "MgrTable",
+      "props": [
+        {
+          "name": "columns",
+          "type": "TableColumn[]",
+          "optional": false
+        },
+        {
+          "name": "rows",
+          "type": "Record<string, unknown>[]",
+          "optional": false
+        },
+        {
+          "name": "rowKey",
+          "type": "string | undefined",
+          "optional": true
+        },
+        {
+          "name": "total",
+          "type": "number | undefined",
+          "optional": true
+        },
+        {
+          "name": "page",
+          "type": "number | undefined",
+          "optional": true
+        },
+        {
+          "name": "pageSize",
+          "type": "number | undefined",
+          "optional": true
+        },
+        {
+          "name": "sort",
+          "type": "any",
+          "optional": true
+        },
+        {
+          "name": "state",
+          "type": "\"ready\" | \"loading\" | \"empty\" | \"error\" | \"forbidden\" | undefined",
+          "optional": true
+        },
+        {
+          "name": "density",
+          "type": "\"default\" | \"compact\" | undefined",
+          "optional": true
+        },
+        {
+          "name": "stickyHeader",
+          "type": "boolean | undefined",
+          "optional": true
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "MgrTabs",
+      "props": [
+        {
+          "name": "tabs",
+          "type": "TabItem[]",
+          "optional": false
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "optional": true
+        },
+        {
+          "name": "modelValue",
+          "type": "string",
+          "optional": true,
+          "fromModel": true
+        }
+      ]
+    },
+    {
+      "name": "MgrTextarea",
+      "props": [
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "optional": true
+        },
+        {
+          "name": "name",
+          "type": "string | undefined",
+          "optional": true
+        },
+        {
+          "name": "placeholder",
+          "type": "string | undefined",
+          "optional": true
+        },
+        {
+          "name": "rows",
+          "type": "number | undefined",
+          "optional": true
+        },
+        {
+          "name": "maxlength",
+          "type": "number | undefined",
+          "optional": true
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "optional": true
+        },
+        {
+          "name": "readonly",
+          "type": "boolean | undefined",
+          "optional": true
+        },
+        {
+          "name": "invalid",
+          "type": "boolean | undefined",
+          "optional": true
+        },
+        {
+          "name": "autoGrow",
+          "type": "boolean | undefined",
+          "optional": true
+        },
+        {
+          "name": "modelValue",
+          "type": "string | null",
+          "optional": true,
+          "fromModel": true
+        }
+      ]
+    },
+    {
+      "name": "MgrUpload",
+      "props": [
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "optional": true
+        },
+        {
+          "name": "accept",
+          "type": "string | undefined",
+          "optional": true
+        },
+        {
+          "name": "multiple",
+          "type": "boolean | undefined",
+          "optional": true
+        },
+        {
+          "name": "maxSizeMb",
+          "type": "number | undefined",
+          "optional": true
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "optional": true
+        },
+        {
+          "name": "invalid",
+          "type": "boolean | undefined",
+          "optional": true
+        },
+        {
+          "name": "hint",
+          "type": "string | undefined",
+          "optional": true
+        },
+        {
+          "name": "browseLabel",
+          "type": "string | undefined",
+          "optional": true
+        }
+      ]
+    }
+  ]
+}

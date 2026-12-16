@@ -1,0 +1,5 @@
+node_modules/
+gallery/dist/
+gallery/public/vue/
+evidence/
+*.log

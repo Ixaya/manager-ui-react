@@ -1,0 +1,20 @@
+{
+  "generatedBy": "scripts/sync-shared-styles.mjs",
+  "source": {
+    "package": "@ixaya/manager-ui-vue",
+    "version": "0.1.0",
+    "files": [
+      "src/components/*.vue <style> blocks",
+      "src/styles/parts.css"
+    ],
+    "distCssSha256": "3e011f0a2079862228db1ac78846e45a3bd57d36a9ac680372a07f49645210ac",
+    "rules": 311
+  },
+  "output": {
+    "file": "src/styles/components.css",
+    "sha256": "60d5b5f95ab474ef032517f0ca69a408515f9e5bf46b800acbecc9990f110ddf",
+    "bytes": 60909,
+    "rules": 311
+  },
+  "verified": "the rule set of this file equals the rule set of the Vue bundle modulo [data-v-…] and keyframe hashes"
+}
