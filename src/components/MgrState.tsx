@@ -1,10 +1,11 @@
-import type { HTMLAttributes, ReactNode } from 'react';
-import type { RestError, StateVariant } from '../types';
-import { cx } from '../internal/cx';
+import type { ReactNode } from 'react';
 import { MgrSpinner } from './MgrSpinner';
 import { MgrButton } from './MgrButton';
+import type { RestError, StateVariant } from '../types';
+import '../styles/parts.css';
+import '../styles/MgrState.css';
 
-export interface MgrStateProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
+export interface MgrStateProps {
   variant: StateVariant;
   /** Defaults are per variant; override when the screen knows more. */
   title?: string;
@@ -19,6 +20,7 @@ export interface MgrStateProps extends Omit<HTMLAttributes<HTMLDivElement>, 'tit
   /** Turn the retry button off when the screen offers its own recovery. */
   showAction?: boolean;
   onAction?: () => void;
+  className?: string;
   children?: ReactNode;
 }
 
@@ -28,7 +30,11 @@ const COPY: Record<StateVariant, { title: string; description: string; action: s
     description: 'There is nothing to show. When there is, it will appear here.',
     action: '',
   },
-  loading: { title: 'Loading', description: '', action: '' },
+  loading: {
+    title: 'Loading',
+    description: '',
+    action: '',
+  },
   error: {
     title: 'This did not load',
     description: 'The server did not answer as expected. You can try again.',
@@ -62,75 +68,70 @@ export function MgrState({
   onAction,
   className,
   children,
-  ...rest
 }: MgrStateProps) {
   const copy = COPY[variant];
-  // The envelope's `message` is the specific sentence the server wrote.
-  const resolvedTitle = title || (variant === 'error' && error?.message ? error.message : copy.title);
-  const resolvedDescription = description || copy.description;
-  const resolvedAction = showAction ? actionLabel || copy.action : '';
+  const heading = title || (variant === 'error' && error?.message ? error.message : copy.title);
+  const body = description || copy.description;
+  const action = showAction ? actionLabel || copy.action : '';
 
   /** The categorical label plus the HTTP class — never the raw object. */
-  const parts: string[] = [];
-  const detail = error?.error;
-  if (detail) {
-    const categorical =
-      detail.heading ?? detail.class ?? detail.severity ?? (detail.errno !== undefined ? `errno ${detail.errno}` : '');
-    if (categorical) parts.push(String(categorical));
-  }
-  if (error?.httpStatus) parts.push(`HTTP ${error.httpStatus}`);
-  const diagnostic = parts.join(' · ');
+  const diagnostic = (() => {
+    if (!error) return '';
+    const parts: string[] = [];
+    const detail = error.error;
+    if (detail) {
+      const categorical =
+        detail.heading ?? detail.class ?? detail.severity ?? (detail.errno !== undefined ? `errno ${detail.errno}` : '');
+      if (categorical) parts.push(String(categorical));
+    }
+    if (error.httpStatus) parts.push(`HTTP ${error.httpStatus}`);
+    return parts.join(' · ');
+  })();
+
+  const role = variant === 'error' ? 'alert' : variant === 'loading' ? 'status' : undefined;
+  const live = variant === 'loading' ? 'polite' : undefined;
 
   return (
-    <div
-      className={cx('mgr-state', dense && 'mgr-state--dense', className)}
-      role={variant === 'error' ? 'alert' : variant === 'loading' ? 'status' : undefined}
-      aria-live={variant === 'loading' ? 'polite' : undefined}
-      {...rest}
-    >
+    <div className={['mgr-state', dense ? 'mgr-state--dense' : '', className].filter(Boolean).join(' ')} role={role} aria-live={live}>
       {variant === 'loading' ? (
-        <MgrSpinner size="md" label={resolvedTitle} />
+        <MgrSpinner size="md" label={heading} />
       ) : (
         <svg className="mgr-state__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          {variant === 'empty' ? (
+          {variant === 'empty' && (
             <>
               <rect x="3.5" y="5.5" width="17" height="13" rx="2" fill="none" stroke="currentColor" strokeWidth="1.5" />
               <path d="M3.5 10.5h17" fill="none" stroke="currentColor" strokeWidth="1.5" />
             </>
-          ) : variant === 'error' ? (
+          )}
+          {variant === 'error' && (
             <>
               <path d="M12 4.5 21 19.5H3z" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
               <path d="M12 10v4.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
               <circle cx="12" cy="17" r="0.9" fill="currentColor" />
             </>
-          ) : (
+          )}
+          {variant === 'forbidden' && (
             <>
               <rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="none" stroke="currentColor" strokeWidth="1.5" />
-              <path
-                d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-              />
+              <path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
             </>
           )}
         </svg>
       )}
 
-      <p className="mgr-state__title">{resolvedTitle}</p>
-      {resolvedDescription ? <p className="mgr-state__description">{resolvedDescription}</p> : null}
-      {permission ? (
+      <p className="mgr-state__title">{heading}</p>
+      {body && <p className="mgr-state__description">{body}</p>}
+      {permission && (
         <p className="mgr-state__meta">
           Required permission: <code>{permission}</code>
         </p>
-      ) : null}
-      {diagnostic ? <p className="mgr-state__meta mgr-state__meta--diagnostic">{diagnostic}</p> : null}
-      {resolvedAction ? (
+      )}
+      {diagnostic && <p className="mgr-state__meta mgr-state__meta--diagnostic">{diagnostic}</p>}
+      {action && (
         <MgrButton variant="secondary" size="sm" onClick={onAction}>
-          {resolvedAction}
+          {action}
         </MgrButton>
-      ) : null}
+      )}
       {children}
     </div>
   );

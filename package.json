@@ -1,10 +1,10 @@
 {
   "name": "@ixaya/manager-ui-react",
   "version": "0.1.0",
-  "description": "Ixaya Manager design language for React 19: the same semantic API as @ixaya/manager-ui-vue, on the same tokens. No UI dependencies.",
+  "description": "Ixaya design language — React 19 components with the same semantic API as @ixaya/manager-ui-vue, built on @ixaya/manager-design-tokens. No UI dependencies.",
   "license": "MIT",
   "author": "Ixaya",
-  "homepage": "https://ixaya.org",
+  "homepage": "https://manager.ixaya.org/manager-ui-react/",
   "repository": {
     "type": "git",
     "url": "https://github.com/Ixaya/manager-ui-react.git"
@@ -37,20 +37,24 @@
     }
   },
   "scripts": {
-    "build": "npm run check:styles && npm run check:parity && vite build && node scripts/build-types.mjs && node scripts/report-build.mjs && node scripts/report-api.mjs",
-    "build:types": "node scripts/build-types.mjs",
+    "build": "npm run check:magic && npm run check:docs && npm run check:parity && npm run check:css && vite build && tsc -p tsconfig.build.json && node scripts/report-build.mjs && node scripts/report-api.mjs && node scripts/report-parity.mjs",
     "build:gallery": "vite build --config gallery/vite.config.ts",
     "gallery": "vite --config gallery/vite.config.ts",
-    "gallery:vue": "node scripts/copy-vue-gallery.mjs",
-    "preview:gallery": "vite preview --config gallery/vite.config.ts",
-    "check:styles": "node scripts/check-shared-styles.mjs",
-    "check:parity": "node scripts/check-parity.mjs",
-    "sync:styles": "node scripts/sync-shared-styles.mjs --vue ../manager-ui-vue-src",
+    "preview:gallery": "vite preview --config gallery/vite.config.ts --port 4412",
+    "check:magic": "node scripts/check-no-magic-values.mjs",
+    "check:docs": "node scripts/check-docs-coverage.mjs",
+    "check:parity": "node scripts/check-parity.mjs && node scripts/report-parity.mjs --check",
+    "check:css": "node scripts/check-styles.mjs",
+    "sync:styles": "node scripts/sync-styles.mjs",
+    "snapshot:vue": "node scripts/snapshot-vue-api.mjs",
     "report:api": "node scripts/report-api.mjs",
+    "report:parity": "node scripts/report-parity.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "verify": "npm run check:styles && npm run check:parity && npm run test && npm run typecheck && npm run build && npm run build:gallery"
+    "compare:form": "node gallery/compare/styles.mjs",
+    "verify": "npm run check:magic && npm run check:docs && npm run check:parity && npm run check:css && npm run test && npm run typecheck && npm run build && npm run build:gallery",
+    "verify:full": "npm run verify && bash scripts/check-consumer-types.sh"
   },
   "peerDependencies": {
     "@ixaya/manager-design-tokens": "^0.1.0",
@@ -58,14 +62,15 @@
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
-    "@types/node": "^22.20.8",
-    "@types/react": "^19.2.7",
-    "@types/react-dom": "^19.2.7",
-    "@vitejs/plugin-react": "^5.1.1",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.0.0",
     "axe-core": "^4.10.2",
     "jsdom": "^26.1.0",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
     "typescript": "~5.9.3",
     "vite": "^7.1.0",
     "vitest": "^3.2.4"

@@ -1,78 +1,86 @@
-import { jsxs as c, jsx as r } from "react/jsx-runtime";
-import { useState as L, useRef as R } from "react";
-import { c as x } from "../chunks/cx-CcykAxZN.js";
-import { u as T } from "../chunks/field-D0kr0Aqx.js";
-import { u as E } from "../chunks/state-D-mntTxf.js";
+import { jsxs as d, jsx as r } from "react/jsx-runtime";
+import { useState as B, useRef as F } from "react";
+import { c as L } from "../chunks/cx-BFx_MIdH.js";
+import { u as R } from "../chunks/field-DMYDqTvq.js";
+import { u as T } from "../chunks/ids-FY3T39z9.js";
+/* empty css                       */
 function O(a) {
   return a < 1024 ? `${a} B` : a < 1024 * 1024 ? `${Math.round(a / 1024)} kB` : `${(a / (1024 * 1024)).toFixed(1)} MB`;
 }
-function H({
+function J({
   id: a,
-  accept: h,
-  multiple: z = !1,
-  maxSizeMb: g = 10,
-  disabled: _ = !1,
-  invalid: C = !1,
-  hint: v = "",
-  browseLabel: M = "browse",
+  accept: f,
+  multiple: M = !1,
+  maxSizeMb: h = 10,
+  disabled: g = !1,
+  invalid: x = !1,
+  hint: _ = "",
+  browseLabel: z = "browse",
   onChange: b,
   onReject: w,
-  className: W,
-  ...y
+  className: C
 }) {
-  const u = E(), o = T(`${u}-upload`), I = a ?? o.id, N = C || o.invalid, [p, $] = L([]), [A, m] = L(!1), f = R(null), k = (h ?? "").split(",").map((e) => e.trim()).filter(Boolean), F = (e) => k.length === 0 ? !0 : k.some((t) => t.startsWith(".") ? e.name.toLowerCase().endsWith(t.toLowerCase()) : t.endsWith("/*") ? e.type.startsWith(t.slice(0, -1)) : e.type === t), j = (e) => {
-    if (!e || _) return;
-    const t = Array.from(e), s = [], l = [], d = [...p];
-    for (const n of t) {
-      if (n.size > g * 1024 * 1024) {
-        const i = { file: n, status: "rejected", reason: `Larger than ${g} MB` };
-        l.push(i), d.push(i);
-        continue;
+  const c = T(), i = R(`${c}-upload`), W = a ?? i.id, v = x || i.invalid, [u, N] = B([]), [y, p] = B(!1), m = F(null), $ = (f ?? "").split(",").map((e) => e.trim()).filter(Boolean);
+  function I(e) {
+    return $.length === 0 ? !0 : $.some((t) => t.startsWith(".") ? e.name.toLowerCase().endsWith(t.toLowerCase()) : t.endsWith("/*") ? e.type.startsWith(t.slice(0, -1)) : e.type === t);
+  }
+  function k(e) {
+    if (!e || g) return;
+    const t = [], n = [], l = [...u];
+    Array.from(e).forEach((s) => {
+      if (s.size > h * 1024 * 1024) {
+        const o = { file: s, status: "rejected", reason: `Larger than ${h} MB` };
+        n.push(o), l.push(o);
+        return;
       }
-      if (!F(n)) {
-        const i = { file: n, status: "rejected", reason: "Not an accepted file type" };
-        l.push(i), d.push(i);
-        continue;
+      if (!I(s)) {
+        const o = { file: s, status: "rejected", reason: "Not an accepted file type" };
+        n.push(o), l.push(o);
+        return;
       }
-      s.push(n), d.push({ file: n, status: "ready" });
-    }
-    $(d), l.length > 0 && w?.(l), s.length > 0 && b?.(s);
-  }, B = p.filter((e) => e.status === "ready"), D = p.filter((e) => e.status === "rejected");
-  return /* @__PURE__ */ c("div", { className: x("mgr-upload", W), ...y, children: [
-    /* @__PURE__ */ c(
+      t.push(s), l.push({ file: s, status: "ready" });
+    }), N(l), n.length > 0 && w?.(n), t.length > 0 && b?.(t);
+  }
+  function E(e) {
+    k(e.target.files), m.current && (m.current.value = "");
+  }
+  function A(e) {
+    p(!1), k(e.dataTransfer?.files ?? null);
+  }
+  const j = u.filter((e) => e.status === "ready"), D = u.filter((e) => e.status === "rejected");
+  return /* @__PURE__ */ d("div", { className: L("mgr-upload", C), children: [
+    /* @__PURE__ */ d(
       "div",
       {
-        className: x(
+        className: L(
           "mgr-upload__zone",
-          N && "mgr-upload__zone--invalid",
-          A && "mgr-upload__zone--dragging"
+          v && "mgr-upload__zone--invalid",
+          y && "mgr-upload__zone--dragging"
         ),
         onDragOver: (e) => {
-          e.preventDefault(), m(!0);
+          e.preventDefault(), p(!0);
         },
         onDragLeave: (e) => {
-          e.preventDefault(), m(!1);
+          e.preventDefault(), p(!1);
         },
         onDrop: (e) => {
-          e.preventDefault(), m(!1), j(e.dataTransfer?.files ?? null);
+          e.preventDefault(), A(e);
         },
         children: [
           /* @__PURE__ */ r(
             "input",
             {
-              ref: f,
-              id: I,
+              ref: m,
+              id: W,
               className: "mgr-upload__input",
               type: "file",
-              accept: h,
-              multiple: z,
-              disabled: _,
-              "aria-invalid": N || void 0,
-              "aria-labelledby": o.present ? void 0 : `${u}-title`,
-              "aria-describedby": o.describedBy,
-              onChange: (e) => {
-                j(e.target.files), f.current && (f.current.value = "");
-              }
+              accept: f,
+              multiple: M,
+              disabled: g,
+              "aria-invalid": v || void 0,
+              "aria-labelledby": i.present ? void 0 : `${c}-title`,
+              "aria-describedby": i.describedBy,
+              onChange: E
             }
           ),
           /* @__PURE__ */ r("svg", { className: "mgr-upload__mark", viewBox: "0 0 24 24", "aria-hidden": "true", focusable: "false", children: /* @__PURE__ */ r(
@@ -86,15 +94,15 @@ function H({
               strokeLinejoin: "round"
             }
           ) }),
-          /* @__PURE__ */ c("p", { id: `${u}-title`, className: "mgr-upload__title", children: [
+          /* @__PURE__ */ d("p", { id: `${c}-title`, className: "mgr-upload__title", children: [
             "Drop files here, or ",
-            /* @__PURE__ */ r("span", { className: "mgr-upload__browse", children: M })
+            /* @__PURE__ */ r("span", { className: "mgr-upload__browse", children: z })
           ] }),
-          v ? /* @__PURE__ */ r("p", { className: "mgr-upload__hint", children: v }) : null
+          _ && /* @__PURE__ */ r("p", { className: "mgr-upload__hint", children: _ })
         ]
       }
     ),
-    B.length > 0 ? /* @__PURE__ */ r("ul", { className: "mgr-upload__list", children: B.map((e) => /* @__PURE__ */ c("li", { className: "mgr-upload__item", children: [
+    j.length > 0 && /* @__PURE__ */ r("ul", { className: "mgr-upload__list", children: j.map((e) => /* @__PURE__ */ d("li", { className: "mgr-upload__item", children: [
       /* @__PURE__ */ r("span", { className: "mgr-upload__name", children: e.file.name }),
       /* @__PURE__ */ r("span", { className: "mgr-upload__size", children: O(e.file.size) }),
       /* @__PURE__ */ r(
@@ -103,23 +111,15 @@ function H({
           className: "mgr-upload__remove",
           type: "button",
           "aria-label": `Remove ${e.file.name}`,
-          onClick: () => $((t) => t.filter((s) => s !== e)),
-          children: /* @__PURE__ */ r("svg", { viewBox: "0 0 16 16", "aria-hidden": "true", focusable: "false", children: /* @__PURE__ */ r(
-            "path",
-            {
-              d: "M4.5 4.5 11.5 11.5M11.5 4.5 4.5 11.5",
-              fill: "none",
-              stroke: "currentColor",
-              strokeWidth: "1.5",
-              strokeLinecap: "round"
-            }
-          ) })
+          onClick: () => N((t) => t.filter((n) => n !== e)),
+          children: /* @__PURE__ */ r("svg", { viewBox: "0 0 16 16", "aria-hidden": "true", focusable: "false", children: /* @__PURE__ */ r("path", { d: "M4.5 4.5 11.5 11.5M11.5 4.5 4.5 11.5", fill: "none", stroke: "currentColor", strokeWidth: "1.5", strokeLinecap: "round" }) })
         }
       )
-    ] }, `${e.file.name}-${e.file.size}`)) }) : null,
-    D.length > 0 ? /* @__PURE__ */ r("p", { className: "mgr-error", role: "alert", children: D.map((e) => `${e.file.name}: ${e.reason}`).join(". ") }) : null
+    ] }, `${e.file.name}-${e.file.size}`)) }),
+    D.length > 0 && /* @__PURE__ */ r("p", { className: "mgr-error", role: "alert", children: D.map((e) => `${e.file.name}: ${e.reason}`).join(". ") })
   ] });
 }
 export {
-  H as MgrUpload
+  J as MgrUpload
 };
+//# sourceMappingURL=MgrUpload.js.map

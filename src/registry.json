@@ -1,0 +1,2577 @@
+{
+  "note": "The React side of one contract. Each row names the Vue prop or event it mirrors; vue:null marks a React-only equivalent of a slot, an expose or an attribute.",
+  "components": [
+    {
+      "name": "MgrBadge",
+      "file": "src/components/MgrBadge.tsx",
+      "layer": "substrate",
+      "group": "Feedback",
+      "intent": "A short status on a record. The tone is repeated by a dot and by the words, so it survives greyscale and colour blindness.",
+      "keyboard": [],
+      "vue": {
+        "models": [],
+        "emits": [],
+        "exposes": [],
+        "slots": []
+      },
+      "props": [
+        {
+          "name": "tone",
+          "vue": "tone",
+          "type": "BadgeTone",
+          "default": "'neutral'",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "dot",
+          "vue": "dot",
+          "type": "boolean",
+          "default": "false",
+          "note": "A dot carries the tone a second time, so it survives greyscale.",
+          "kind": "prop"
+        },
+        {
+          "name": "children",
+          "vue": null,
+          "type": "ReactNode",
+          "default": null,
+          "note": null,
+          "kind": "slot"
+        }
+      ]
+    },
+    {
+      "name": "MgrBreadcrumbs",
+      "file": "src/components/MgrBreadcrumbs.tsx",
+      "layer": "substrate",
+      "group": "Substrate · structure",
+      "intent": "Where this record sits. The list wraps instead of hiding crumbs behind an ellipsis: hiding navigation is not compaction.",
+      "keyboard": [],
+      "vue": {
+        "models": [],
+        "emits": [],
+        "exposes": [],
+        "slots": []
+      },
+      "props": [
+        {
+          "name": "items",
+          "vue": "items",
+          "type": "BreadcrumbItem[]",
+          "default": null,
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "label",
+          "vue": "label",
+          "type": "string",
+          "default": "'Breadcrumb'",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "className",
+          "vue": "class",
+          "type": "string",
+          "default": null,
+          "note": null,
+          "kind": "native"
+        }
+      ]
+    },
+    {
+      "name": "MgrButton",
+      "file": "src/components/MgrButton.tsx",
+      "layer": "substrate",
+      "group": "Substrate · forms",
+      "intent": "The action that ends a form or a row. Four variants, three sizes, and a loading state that keeps the label in place.",
+      "keyboard": [
+        "Enter and Space activate it, as a native button does.",
+        "Focus is never moved away while loading: the control stays in the tab order."
+      ],
+      "vue": {
+        "models": [],
+        "emits": [],
+        "exposes": [],
+        "slots": []
+      },
+      "props": [
+        {
+          "name": "variant",
+          "vue": "variant",
+          "type": "ButtonVariant",
+          "default": "'primary'",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "size",
+          "vue": "size",
+          "type": "ControlSize",
+          "default": "'md'",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "type",
+          "vue": "type",
+          "type": "'button' | 'submit' | 'reset'",
+          "default": "'button'",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "block",
+          "vue": "block",
+          "type": "boolean",
+          "default": "false",
+          "note": "Fills the row: for the one action that ends a form.",
+          "kind": "prop"
+        },
+        {
+          "name": "iconOnly",
+          "vue": "iconOnly",
+          "type": "boolean",
+          "default": "false",
+          "note": "Square control that holds only an icon — it must carry an aria-label.",
+          "kind": "prop"
+        },
+        {
+          "name": "loading",
+          "vue": "loading",
+          "type": "boolean",
+          "default": "false",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "disabled",
+          "vue": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "children",
+          "vue": null,
+          "type": "ReactNode",
+          "default": null,
+          "note": null,
+          "kind": "slot"
+        }
+      ]
+    },
+    {
+      "name": "MgrCard",
+      "file": "src/components/MgrCard.tsx",
+      "layer": "substrate",
+      "group": "Substrate · structure",
+      "intent": "Groups content on a raised surface with a hairline. No shadow: a card is not floating, it is a section.",
+      "keyboard": [],
+      "vue": {
+        "models": [],
+        "emits": [],
+        "exposes": [],
+        "slots": [
+          "actions",
+          "footer",
+          "header"
+        ]
+      },
+      "props": [
+        {
+          "name": "title",
+          "vue": "title",
+          "type": "string",
+          "default": "''",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "subtitle",
+          "vue": "subtitle",
+          "type": "string",
+          "default": "''",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "padding",
+          "vue": "padding",
+          "type": "'none' | 'md'",
+          "default": "'md'",
+          "note": "'none' when the card holds a table that brings its own padding.",
+          "kind": "prop"
+        },
+        {
+          "name": "interactive",
+          "vue": "interactive",
+          "type": "boolean",
+          "default": "false",
+          "note": "Turns the whole card into a control: hover, and a focus ring on the link.",
+          "kind": "prop"
+        },
+        {
+          "name": "header",
+          "vue": null,
+          "type": "ReactNode",
+          "default": null,
+          "note": "Vue's `#header` slot: replaces the built-in title and subtitle.",
+          "kind": "slot"
+        },
+        {
+          "name": "actions",
+          "vue": null,
+          "type": "ReactNode",
+          "default": null,
+          "note": "Vue's `#actions` slot: controls on the right of the header.",
+          "kind": "slot"
+        },
+        {
+          "name": "footer",
+          "vue": null,
+          "type": "ReactNode",
+          "default": null,
+          "note": "Vue's `#footer` slot: a bar under the body.",
+          "kind": "slot"
+        },
+        {
+          "name": "children",
+          "vue": null,
+          "type": "ReactNode",
+          "default": null,
+          "note": null,
+          "kind": "slot"
+        }
+      ]
+    },
+    {
+      "name": "MgrCheckbox",
+      "file": "src/components/MgrCheckbox.tsx",
+      "layer": "substrate",
+      "group": "Substrate · forms",
+      "intent": "A boolean. The native input stays in the accessibility tree; only its painting is replaced.",
+      "keyboard": [],
+      "vue": {
+        "models": [],
+        "emits": [],
+        "exposes": [],
+        "slots": []
+      },
+      "props": [
+        {
+          "name": "id",
+          "vue": "id",
+          "type": "string",
+          "default": null,
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "name",
+          "vue": "name",
+          "type": "string",
+          "default": null,
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "value",
+          "vue": "value",
+          "type": "string",
+          "default": null,
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "checked",
+          "vue": "modelValue",
+          "type": "boolean",
+          "default": null,
+          "note": "`v-model` in Vue: `checked` + `onChange(next)`.",
+          "kind": "model"
+        },
+        {
+          "name": "onChange",
+          "vue": "update:modelValue",
+          "type": "(checked: boolean) => void",
+          "default": null,
+          "note": null,
+          "kind": "model"
+        },
+        {
+          "name": "disabled",
+          "vue": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "invalid",
+          "vue": "invalid",
+          "type": "boolean",
+          "default": "false",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "indeterminate",
+          "vue": "indeterminate",
+          "type": "boolean",
+          "default": "false",
+          "note": "Neither checked nor unchecked: a parent whose children disagree.",
+          "kind": "prop"
+        },
+        {
+          "name": "className",
+          "vue": "class",
+          "type": "string",
+          "default": null,
+          "note": null,
+          "kind": "native"
+        },
+        {
+          "name": "children",
+          "vue": null,
+          "type": "ReactNode",
+          "default": null,
+          "note": null,
+          "kind": "slot"
+        }
+      ]
+    },
+    {
+      "name": "MgrCombobox",
+      "file": "src/components/MgrCombobox.tsx",
+      "layer": "substrate",
+      "group": "Substrate · forms",
+      "intent": "A searchable list for when the options are many or need a second line. Implements the ARIA combobox pattern with an announced active option.",
+      "keyboard": [
+        "Down and Up move the active option; the input keeps focus.",
+        "Enter selects it, Escape closes without choosing, Tab closes and moves on.",
+        "Disabled options are skipped by the keyboard."
+      ],
+      "vue": {
+        "models": [],
+        "emits": [],
+        "exposes": [
+          "focus"
+        ],
+        "slots": []
+      },
+      "props": [
+        {
+          "name": "options",
+          "vue": "options",
+          "type": "ComboboxOption[]",
+          "default": null,
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "id",
+          "vue": "id",
+          "type": "string",
+          "default": null,
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "name",
+          "vue": "name",
+          "type": "string",
+          "default": null,
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "size",
+          "vue": "size",
+          "type": "ControlSize",
+          "default": "'md'",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "placeholder",
+          "vue": "placeholder",
+          "type": "string",
+          "default": "''",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "value",
+          "vue": "modelValue",
+          "type": "string | number | null",
+          "default": null,
+          "note": "The value, `v-model` in Vue. `onChange` receives the value, not the event.",
+          "kind": "model"
+        },
+        {
+          "name": "onChange",
+          "vue": "update:modelValue",
+          "type": "(value: string | number | null) => void",
+          "default": null,
+          "note": null,
+          "kind": "model"
+        },
+        {
+          "name": "disabled",
+          "vue": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "invalid",
+          "vue": "invalid",
+          "type": "boolean",
+          "default": "false",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "emptyText",
+          "vue": "emptyText",
+          "type": "string",
+          "default": "'No matches'",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "resultsNoun",
+          "vue": "resultsNoun",
+          "type": "string",
+          "default": "'results'",
+          "note": "What the results region is counting, e.g. \"customers\".",
+          "kind": "prop"
+        },
+        {
+          "name": "className",
+          "vue": "class",
+          "type": "string",
+          "default": null,
+          "note": null,
+          "kind": "native"
+        },
+        {
+          "name": "ref",
+          "vue": "focus",
+          "type": "Ref<MgrComboboxHandle>",
+          "default": null,
+          "note": null,
+          "kind": "expose"
+        }
+      ]
+    },
+    {
+      "name": "MgrDataTable",
+      "file": "src/components/MgrDataTable.tsx",
+      "layer": "manager",
+      "group": "Manager",
+      "intent": "The list screen of a module: search, rows, and a footer that says how many there are. Wired to `{ data, total, filtered }` — and when the search narrowed the set it says so in words.",
+      "keyboard": [
+        "Arrow keys walk the rows; Enter activates the row you are on.",
+        "The search box is a labelled input, not a placeholder-as-label."
+      ],
+      "vue": {
+        "models": [
+          "search"
+        ],
+        "emits": [
+          "activate",
+          "state-action",
+          "update:page",
+          "update:pageSize",
+          "update:sort"
+        ],
+        "exposes": [],
+        "slots": [
+          "actions"
+        ]
+      },
+      "props": [
+        {
+          "name": "result",
+          "vue": "result",
+          "type": "ManagerListResponse",
+          "default": null,
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "columns",
+          "vue": "columns",
+          "type": "TableColumn[]",
+          "default": null,
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "label",
+          "vue": "label",
+          "type": "string",
+          "default": null,
+          "note": "Names the table and its pagination for screen readers.",
+          "kind": "prop"
+        },
+        {
+          "name": "rowKey",
+          "vue": "rowKey",
+          "type": "string",
+          "default": "'id'",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "page",
+          "vue": "page",
+          "type": "number",
+          "default": "1",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "pageSize",
+          "vue": "pageSize",
+          "type": "number",
+          "default": "25",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "sort",
+          "vue": "sort",
+          "type": "SortState | null",
+          "default": "null",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "state",
+          "vue": "state",
+          "type": "MgrTableState",
+          "default": "'ready'",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "search",
+          "vue": "search",
+          "type": "string",
+          "default": null,
+          "note": "The search box value; `v-model:search` in Vue, `search` + `onSearchChange` here.",
+          "kind": "model"
+        },
+        {
+          "name": "onSearchChange",
+          "vue": "search-change",
+          "type": "(value: string) => void",
+          "default": null,
+          "note": null,
+          "kind": "event"
+        },
+        {
+          "name": "searchable",
+          "vue": "searchable",
+          "type": "boolean",
+          "default": "true",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "searchLabel",
+          "vue": "searchLabel",
+          "type": "string",
+          "default": "'Search'",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "searchPlaceholder",
+          "vue": "searchPlaceholder",
+          "type": "string",
+          "default": "'Search'",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "noun",
+          "vue": "noun",
+          "type": "string",
+          "default": "'rows'",
+          "note": "What is being counted: \"users\", \"invoices\", \"modules\".",
+          "kind": "prop"
+        },
+        {
+          "name": "density",
+          "vue": "density",
+          "type": "'default' | 'compact'",
+          "default": "'default'",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "onPageChange",
+          "vue": "page-change",
+          "type": "(page: number) => void",
+          "default": null,
+          "note": null,
+          "kind": "event",
+          "also": [
+            "update:page"
+          ]
+        },
+        {
+          "name": "onPageSizeChange",
+          "vue": "page-size-change",
+          "type": "(size: number) => void",
+          "default": null,
+          "note": null,
+          "kind": "event",
+          "also": [
+            "update:pageSize"
+          ]
+        },
+        {
+          "name": "onSortChange",
+          "vue": "sort-change",
+          "type": "(sort: SortState) => void",
+          "default": null,
+          "note": null,
+          "kind": "event",
+          "also": [
+            "update:sort"
+          ]
+        },
+        {
+          "name": "onActivate",
+          "vue": "activate",
+          "type": "(row: Record<string, unknown>) => void",
+          "default": null,
+          "note": null,
+          "kind": "event"
+        },
+        {
+          "name": "onStateAction",
+          "vue": "state-action",
+          "type": "() => void",
+          "default": null,
+          "note": null,
+          "kind": "event"
+        },
+        {
+          "name": "actions",
+          "vue": null,
+          "type": "ReactNode",
+          "default": null,
+          "note": "Vue's `#actions` slot: controls next to the search box.",
+          "kind": "slot"
+        },
+        {
+          "name": "className",
+          "vue": "class",
+          "type": "string",
+          "default": null,
+          "note": null,
+          "kind": "native"
+        }
+      ]
+    },
+    {
+      "name": "MgrDrawer",
+      "file": "src/components/MgrDrawer.tsx",
+      "layer": "substrate",
+      "group": "Substrate · structure",
+      "intent": "The same promises as the modal, for work that needs more room than a decision: filters, a detail panel, a long form.",
+      "keyboard": [],
+      "vue": {
+        "models": [],
+        "emits": [
+          "close"
+        ],
+        "exposes": [],
+        "slots": [
+          "footer"
+        ]
+      },
+      "props": [
+        {
+          "name": "title",
+          "vue": "title",
+          "type": "string",
+          "default": null,
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "description",
+          "vue": "description",
+          "type": "string",
+          "default": "''",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "side",
+          "vue": "side",
+          "type": "'start' | 'end'",
+          "default": "'end'",
+          "note": "'end' is the side that does not cover the reading edge in a left-to-right UI.",
+          "kind": "prop"
+        },
+        {
+          "name": "size",
+          "vue": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "default": "'md'",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "dismissible",
+          "vue": "dismissible",
+          "type": "boolean",
+          "default": "true",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "closeLabel",
+          "vue": "closeLabel",
+          "type": "string",
+          "default": "'Close'",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "open",
+          "vue": "modelValue",
+          "type": "boolean",
+          "default": null,
+          "note": "`v-model` in Vue: `open` + `onClose`.",
+          "kind": "model"
+        },
+        {
+          "name": "onClose",
+          "vue": "close",
+          "type": "() => void",
+          "default": null,
+          "note": null,
+          "kind": "event"
+        },
+        {
+          "name": "children",
+          "vue": null,
+          "type": "ReactNode",
+          "default": null,
+          "note": "Vue's default slot.",
+          "kind": "slot"
+        },
+        {
+          "name": "footer",
+          "vue": null,
+          "type": "ReactNode",
+          "default": null,
+          "note": "Vue's `#footer` slot.",
+          "kind": "slot"
+        },
+        {
+          "name": "className",
+          "vue": "class",
+          "type": "string",
+          "default": null,
+          "note": null,
+          "kind": "native"
+        }
+      ]
+    },
+    {
+      "name": "MgrFormField",
+      "file": "src/components/MgrFormField.tsx",
+      "layer": "substrate",
+      "group": "Substrate · forms",
+      "intent": "Owns the label, the hint, the error and the ids that tie them to the control. Validation is part of the system, not of each screen.",
+      "keyboard": [
+        "The label is a real <label for>: clicking it focuses the control."
+      ],
+      "vue": {
+        "models": [],
+        "emits": [],
+        "exposes": [],
+        "slots": []
+      },
+      "props": [
+        {
+          "name": "label",
+          "vue": "label",
+          "type": "string",
+          "default": null,
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "hint",
+          "vue": "hint",
+          "type": "string",
+          "default": null,
+          "note": "Shown under the control, always — a hint that disappears when the field is",
+          "kind": "prop"
+        },
+        {
+          "name": "error",
+          "vue": "error",
+          "type": "string | null",
+          "default": "null",
+          "note": "The message to show when the value is not acceptable. Presence = invalid.",
+          "kind": "prop"
+        },
+        {
+          "name": "required",
+          "vue": "required",
+          "type": "boolean",
+          "default": "false",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "id",
+          "vue": "id",
+          "type": "string",
+          "default": null,
+          "note": "Point at a control that lives outside this component.",
+          "kind": "prop"
+        },
+        {
+          "name": "children",
+          "vue": null,
+          "type": "ReactNode",
+          "default": null,
+          "note": null,
+          "kind": "slot"
+        }
+      ]
+    },
+    {
+      "name": "MgrInput",
+      "file": "src/components/MgrInput.tsx",
+      "layer": "substrate",
+      "group": "Substrate · forms",
+      "intent": "One text box for every text-like value, with an optional prefix or suffix and right-aligned tabular digits for amounts.",
+      "keyboard": [],
+      "vue": {
+        "models": [],
+        "emits": [],
+        "exposes": [],
+        "slots": [
+          "prefix",
+          "suffix"
+        ]
+      },
+      "props": [
+        {
+          "name": "type",
+          "vue": "type",
+          "type": "InputType",
+          "default": "'text'",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "size",
+          "vue": "size",
+          "type": "ControlSize",
+          "default": "'md'",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "value",
+          "vue": "modelValue",
+          "type": "string | number | null",
+          "default": null,
+          "note": "The value, `v-model` in Vue. `onChange` receives the value, not the event.",
+          "kind": "model"
+        },
+        {
+          "name": "onChange",
+          "vue": "update:modelValue",
+          "type": "(value: string) => void",
+          "default": null,
+          "note": null,
+          "kind": "model"
+        },
+        {
+          "name": "numeric",
+          "vue": "numeric",
+          "type": "boolean",
+          "default": "false",
+          "note": "Right-aligned tabular digits: prices, counts, quantities.",
+          "kind": "prop"
+        },
+        {
+          "name": "prefix",
+          "vue": "prefix",
+          "type": "ReactNode",
+          "default": null,
+          "note": "Vue's `prefix` is a string; a node here, so an icon or markup fits the same place.",
+          "kind": "prop"
+        },
+        {
+          "name": "suffix",
+          "vue": "suffix",
+          "type": "ReactNode",
+          "default": null,
+          "note": "Vue's `suffix` is a string; a node here.",
+          "kind": "prop"
+        },
+        {
+          "name": "invalid",
+          "vue": "invalid",
+          "type": "boolean",
+          "default": "false",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "className",
+          "vue": "class",
+          "type": "string",
+          "default": null,
+          "note": "`class` describes the box, as in Vue; everything else goes to the input.",
+          "kind": "native"
+        },
+        {
+          "name": "style",
+          "vue": "style",
+          "type": "CSSProperties",
+          "default": null,
+          "note": null,
+          "kind": "native"
+        },
+        {
+          "name": "id",
+          "vue": "id",
+          "type": "string",
+          "default": null,
+          "note": null,
+          "kind": "native"
+        },
+        {
+          "name": "name",
+          "vue": "name",
+          "type": "string",
+          "default": null,
+          "note": null,
+          "kind": "native"
+        },
+        {
+          "name": "placeholder",
+          "vue": "placeholder",
+          "type": "string",
+          "default": null,
+          "note": null,
+          "kind": "native"
+        },
+        {
+          "name": "autocomplete",
+          "vue": "autocomplete",
+          "type": "string",
+          "default": null,
+          "note": null,
+          "kind": "native"
+        },
+        {
+          "name": "disabled",
+          "vue": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "note": null,
+          "kind": "native"
+        },
+        {
+          "name": "readonly",
+          "vue": "readonly",
+          "type": "boolean",
+          "default": "false",
+          "note": "Keeps Vue's spelling; forwarded to the DOM `readOnly`.",
+          "kind": "native"
+        }
+      ]
+    },
+    {
+      "name": "MgrLoginForm",
+      "file": "src/components/MgrLoginForm.tsx",
+      "layer": "manager",
+      "group": "Manager",
+      "intent": "The way into Manager, against `/auth/api/login`. It collects and emits; it never keeps the password, never shows it back, and never claims success — a good password ends in a redirect, not in a «Welcome!».",
+      "keyboard": [],
+      "vue": {
+        "models": [],
+        "emits": [
+          "passkey",
+          "sso",
+          "submit"
+        ],
+        "exposes": [],
+        "slots": []
+      },
+      "props": [
+        {
+          "name": "title",
+          "vue": "title",
+          "type": "string",
+          "default": "'Sign in'",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "submitLabel",
+          "vue": "submitLabel",
+          "type": "string",
+          "default": "'Sign in'",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "loading",
+          "vue": "loading",
+          "type": "boolean",
+          "default": "false",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "error",
+          "vue": "error",
+          "type": "RestError | null",
+          "default": "null",
+          "note": "The envelope from a failed attempt, straight from the API.",
+          "kind": "prop"
+        },
+        {
+          "name": "notice",
+          "vue": "notice",
+          "type": "string",
+          "default": "''",
+          "note": "A line for the top of the form: a sign-out notice, an expired session.",
+          "kind": "prop"
+        },
+        {
+          "name": "ssoProviders",
+          "vue": "ssoProviders",
+          "type": "Array<{ id: string; label: string }>",
+          "default": "() => []",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "passkeyEnabled",
+          "vue": "passkeyEnabled",
+          "type": "boolean",
+          "default": "false",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "rememberLabel",
+          "vue": "rememberLabel",
+          "type": "string",
+          "default": "'Keep me signed in on this device'",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "onSubmit",
+          "vue": "submit",
+          "type": "(credentials: MgrLoginCredentials) => void",
+          "default": null,
+          "note": null,
+          "kind": "event"
+        },
+        {
+          "name": "onSso",
+          "vue": "sso",
+          "type": "(id: string) => void",
+          "default": null,
+          "note": null,
+          "kind": "event"
+        },
+        {
+          "name": "onPasskey",
+          "vue": "passkey",
+          "type": "() => void",
+          "default": null,
+          "note": null,
+          "kind": "event"
+        },
+        {
+          "name": "className",
+          "vue": "class",
+          "type": "string",
+          "default": null,
+          "note": null,
+          "kind": "native"
+        }
+      ]
+    },
+    {
+      "name": "MgrMenu",
+      "file": "src/components/MgrMenu.tsx",
+      "layer": "substrate",
+      "group": "Substrate · structure",
+      "intent": "A short list of actions attached to a control, with the ARIA menu pattern and focus returned to the trigger.",
+      "keyboard": [
+        "Down opens and focuses the first item; Up opens on the last.",
+        "Up and Down wrap, Home and End jump, Escape closes and returns focus.",
+        "Tab closes the menu and lets focus move on."
+      ],
+      "vue": {
+        "models": [],
+        "emits": [
+          "select"
+        ],
+        "exposes": [],
+        "slots": [
+          "trigger"
+        ]
+      },
+      "props": [
+        {
+          "name": "items",
+          "vue": "items",
+          "type": "MenuItem[]",
+          "default": null,
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "label",
+          "vue": "label",
+          "type": "string",
+          "default": "'Actions'",
+          "note": "Text of the trigger button. Use the `trigger` prop for anything richer.",
+          "kind": "prop"
+        },
+        {
+          "name": "trigger",
+          "vue": null,
+          "type": "ReactNode",
+          "default": null,
+          "note": "Vue's `#trigger` slot.",
+          "kind": "slot"
+        },
+        {
+          "name": "align",
+          "vue": "align",
+          "type": "'start' | 'end'",
+          "default": "'start'",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "hideChevron",
+          "vue": "hideChevron",
+          "type": "boolean",
+          "default": "false",
+          "note": "Hides the chevron when the trigger is an icon.",
+          "kind": "prop"
+        },
+        {
+          "name": "onSelect",
+          "vue": "select",
+          "type": "(id: string) => void",
+          "default": null,
+          "note": null,
+          "kind": "event"
+        },
+        {
+          "name": "className",
+          "vue": "class",
+          "type": "string",
+          "default": null,
+          "note": null,
+          "kind": "native"
+        }
+      ]
+    },
+    {
+      "name": "MgrModal",
+      "file": "src/components/MgrModal.tsx",
+      "layer": "substrate",
+      "group": "Substrate · structure",
+      "intent": "One decision that must be made before anything else. Focus moves to the panel, Tab cannot leave, Escape closes, focus comes back.",
+      "keyboard": [
+        "Focus enters the panel, which carries the title.",
+        "Tab cycles inside; Escape closes when the modal is dismissible.",
+        "On close, focus returns to whatever opened it."
+      ],
+      "vue": {
+        "models": [],
+        "emits": [
+          "close"
+        ],
+        "exposes": [],
+        "slots": [
+          "footer"
+        ]
+      },
+      "props": [
+        {
+          "name": "title",
+          "vue": "title",
+          "type": "string",
+          "default": null,
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "description",
+          "vue": "description",
+          "type": "string",
+          "default": "''",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "size",
+          "vue": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "default": "'md'",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "dismissible",
+          "vue": "dismissible",
+          "type": "boolean",
+          "default": "true",
+          "note": "A modal that cannot be dismissed is a modal that traps people. Keep it true.",
+          "kind": "prop"
+        },
+        {
+          "name": "closeLabel",
+          "vue": "closeLabel",
+          "type": "string",
+          "default": "'Close'",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "open",
+          "vue": "modelValue",
+          "type": "boolean",
+          "default": null,
+          "note": "`v-model` in Vue: `open` + `onClose`.",
+          "kind": "model"
+        },
+        {
+          "name": "onClose",
+          "vue": "close",
+          "type": "() => void",
+          "default": null,
+          "note": null,
+          "kind": "event"
+        },
+        {
+          "name": "children",
+          "vue": null,
+          "type": "ReactNode",
+          "default": null,
+          "note": "Vue's default slot.",
+          "kind": "slot"
+        },
+        {
+          "name": "footer",
+          "vue": null,
+          "type": "ReactNode",
+          "default": null,
+          "note": "Vue's `#footer` slot.",
+          "kind": "slot"
+        },
+        {
+          "name": "className",
+          "vue": "class",
+          "type": "string",
+          "default": null,
+          "note": null,
+          "kind": "native"
+        }
+      ]
+    },
+    {
+      "name": "MgrModuleCard",
+      "file": "src/components/MgrModuleCard.tsx",
+      "layer": "manager",
+      "group": "Manager",
+      "intent": "One module in the admin's list, showing what the registry says about it — `enabled`, `disabled`, `invalid` with the reason, `unchecked` — not what the manifest claims.",
+      "keyboard": [],
+      "vue": {
+        "models": [],
+        "emits": [
+          "open",
+          "toggle"
+        ],
+        "exposes": [],
+        "slots": []
+      },
+      "props": [
+        {
+          "name": "module",
+          "vue": "module",
+          "type": "ModuleManifest",
+          "default": null,
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "canManage",
+          "vue": "canManage",
+          "type": "boolean",
+          "default": "false",
+          "note": "Whether this person may change the module state.",
+          "kind": "prop"
+        },
+        {
+          "name": "busy",
+          "vue": "busy",
+          "type": "boolean",
+          "default": "false",
+          "note": "Shown while the toggle is in flight.",
+          "kind": "prop"
+        },
+        {
+          "name": "onToggle",
+          "vue": "toggle",
+          "type": "(name: string, next: boolean) => void",
+          "default": null,
+          "note": null,
+          "kind": "event"
+        },
+        {
+          "name": "onOpen",
+          "vue": "open",
+          "type": "(name: string) => void",
+          "default": null,
+          "note": null,
+          "kind": "event"
+        },
+        {
+          "name": "className",
+          "vue": "class",
+          "type": "string",
+          "default": null,
+          "note": null,
+          "kind": "native"
+        }
+      ]
+    },
+    {
+      "name": "MgrModuleSlot",
+      "file": "src/components/MgrModuleSlot.tsx",
+      "layer": "manager",
+      "group": "Manager",
+      "intent": "Mounts what the modules registry declares for one slot of the template. The template names `admin.nav.secondary` and gets whatever the active modules put there — it never knows which module drew it.",
+      "keyboard": [
+        "Entries are links or buttons: Tab reaches each one, Enter follows it.",
+        "An empty `nav` renders nothing; an empty `list` says it is empty, because in a content slot the absence is the information."
+      ],
+      "vue": {
+        "models": [],
+        "emits": [
+          "select"
+        ],
+        "exposes": [],
+        "slots": []
+      },
+      "props": [
+        {
+          "name": "slot",
+          "vue": "slot",
+          "type": "string",
+          "default": null,
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "registry",
+          "vue": "registry",
+          "type": "ModuleRegistry",
+          "default": null,
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "variant",
+          "vue": "variant",
+          "type": "'nav' | 'list' | 'inline'",
+          "default": "'nav'",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "label",
+          "vue": "label",
+          "type": "string",
+          "default": "''",
+          "note": "Names the navigation landmark. Give each slot on a page its own.",
+          "kind": "prop"
+        },
+        {
+          "name": "emptyText",
+          "vue": "emptyText",
+          "type": "string",
+          "default": "''",
+          "note": "What a host calls the slot in prose when it is empty.",
+          "kind": "prop"
+        },
+        {
+          "name": "onSelect",
+          "vue": "select",
+          "type": "(id: string) => void",
+          "default": null,
+          "note": null,
+          "kind": "event"
+        },
+        {
+          "name": "className",
+          "vue": "class",
+          "type": "string",
+          "default": null,
+          "note": null,
+          "kind": "native"
+        }
+      ]
+    },
+    {
+      "name": "MgrPagination",
+      "file": "src/components/MgrPagination.tsx",
+      "layer": "substrate",
+      "group": "Substrate · structure",
+      "intent": "Where you are in a long list, in words and in buttons. Announces the range so a screen reader hears it move.",
+      "keyboard": [],
+      "vue": {
+        "models": [],
+        "emits": [
+          "update:page",
+          "update:pageSize"
+        ],
+        "exposes": [],
+        "slots": []
+      },
+      "props": [
+        {
+          "name": "page",
+          "vue": "page",
+          "type": "number",
+          "default": null,
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "pageSize",
+          "vue": "pageSize",
+          "type": "number",
+          "default": null,
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "total",
+          "vue": "total",
+          "type": "number",
+          "default": null,
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "pageSizes",
+          "vue": "pageSizes",
+          "type": "number[]",
+          "default": "() => [25",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "noun",
+          "vue": "noun",
+          "type": "string",
+          "default": "'rows'",
+          "note": "What is being counted, so the live region says \"rows\", not \"items\".",
+          "kind": "prop"
+        },
+        {
+          "name": "label",
+          "vue": "label",
+          "type": "string",
+          "default": "'Pagination'",
+          "note": "Names the pagination landmark. Two paginations on one page need two names.",
+          "kind": "prop"
+        },
+        {
+          "name": "onPageChange",
+          "vue": "page-change",
+          "type": "(page: number) => void",
+          "default": null,
+          "note": null,
+          "kind": "event",
+          "also": [
+            "update:page"
+          ]
+        },
+        {
+          "name": "onPageSizeChange",
+          "vue": "page-size-change",
+          "type": "(size: number) => void",
+          "default": null,
+          "note": null,
+          "kind": "event",
+          "also": [
+            "update:pageSize"
+          ]
+        },
+        {
+          "name": "className",
+          "vue": "class",
+          "type": "string",
+          "default": null,
+          "note": null,
+          "kind": "native"
+        }
+      ]
+    },
+    {
+      "name": "MgrPermissionGate",
+      "file": "src/components/MgrPermissionGate.tsx",
+      "layer": "manager",
+      "group": "Manager",
+      "intent": "Shows or hides by the framework's `can()`. It fails closed: without a wired `can()`, the content stays hidden instead of assuming permission.",
+      "keyboard": [],
+      "vue": {
+        "models": [],
+        "emits": [],
+        "exposes": [],
+        "slots": []
+      },
+      "props": [
+        {
+          "name": "require",
+          "vue": "require",
+          "type": "string | string[]",
+          "default": "() => []",
+          "note": "One permission, or several. Empty means \"anyone signed in\".",
+          "kind": "prop"
+        },
+        {
+          "name": "mode",
+          "vue": "mode",
+          "type": "'all' | 'any'",
+          "default": "'all'",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "fallback",
+          "vue": "fallback",
+          "type": "'hide' | 'state'",
+          "default": "'hide'",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "dense",
+          "vue": "dense",
+          "type": "boolean",
+          "default": "false",
+          "note": "Less air when the state sits inside a card.",
+          "kind": "prop"
+        },
+        {
+          "name": "children",
+          "vue": null,
+          "type": "ReactNode",
+          "default": null,
+          "note": null,
+          "kind": "slot"
+        }
+      ]
+    },
+    {
+      "name": "MgrRadio",
+      "file": "src/components/MgrRadio.tsx",
+      "layer": "substrate",
+      "group": "Substrate · forms",
+      "intent": "One choice among a few, with a question attached: a group without a legend is a list of options nobody can interpret.",
+      "keyboard": [
+        "Arrow keys move between radios, as native radio groups do."
+      ],
+      "vue": {
+        "models": [],
+        "emits": [],
+        "exposes": [],
+        "slots": []
+      },
+      "props": [
+        {
+          "name": "value",
+          "vue": "value",
+          "type": "string | number",
+          "default": null,
+          "note": "The value this radio puts into the group when chosen; the group's `v-model` holds the selection.",
+          "kind": "prop"
+        },
+        {
+          "name": "disabled",
+          "vue": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "id",
+          "vue": "id",
+          "type": "string",
+          "default": null,
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "className",
+          "vue": "class",
+          "type": "string",
+          "default": null,
+          "note": null,
+          "kind": "native"
+        },
+        {
+          "name": "children",
+          "vue": null,
+          "type": "ReactNode",
+          "default": null,
+          "note": null,
+          "kind": "slot"
+        }
+      ]
+    },
+    {
+      "name": "MgrRadioGroup",
+      "file": "src/components/MgrRadioGroup.tsx",
+      "layer": "substrate",
+      "group": "Substrate · forms",
+      "intent": "One choice among a few, with a question attached: a group without a legend is a list of options nobody can interpret.",
+      "keyboard": [
+        "Arrow keys move between radios, as native radio groups do."
+      ],
+      "vue": {
+        "models": [],
+        "emits": [],
+        "exposes": [],
+        "slots": []
+      },
+      "props": [
+        {
+          "name": "legend",
+          "vue": "legend",
+          "type": "string",
+          "default": null,
+          "note": "The question the radios answer. A group without it is a list of options",
+          "kind": "prop"
+        },
+        {
+          "name": "hint",
+          "vue": "hint",
+          "type": "string",
+          "default": null,
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "error",
+          "vue": "error",
+          "type": "string | null",
+          "default": "null",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "name",
+          "vue": "name",
+          "type": "string",
+          "default": null,
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "value",
+          "vue": "modelValue",
+          "type": "string | number | null",
+          "default": null,
+          "note": "`v-model` in Vue: `value` + `onChange`.",
+          "kind": "model"
+        },
+        {
+          "name": "onChange",
+          "vue": "update:modelValue",
+          "type": "(value: string | number) => void",
+          "default": null,
+          "note": null,
+          "kind": "model"
+        },
+        {
+          "name": "disabled",
+          "vue": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "required",
+          "vue": "required",
+          "type": "boolean",
+          "default": "false",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "className",
+          "vue": "class",
+          "type": "string",
+          "default": null,
+          "note": null,
+          "kind": "native"
+        },
+        {
+          "name": "children",
+          "vue": null,
+          "type": "ReactNode",
+          "default": null,
+          "note": null,
+          "kind": "slot"
+        }
+      ]
+    },
+    {
+      "name": "MgrSelect",
+      "file": "src/components/MgrSelect.tsx",
+      "layer": "substrate",
+      "group": "Substrate · forms",
+      "intent": "A native <select>, styled. The platform picker, type-ahead and screen-reader behaviour come free; use MgrCombobox when the list needs filtering.",
+      "keyboard": [],
+      "vue": {
+        "models": [],
+        "emits": [],
+        "exposes": [],
+        "slots": []
+      },
+      "props": [
+        {
+          "name": "size",
+          "vue": "size",
+          "type": "ControlSize",
+          "default": "'md'",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "value",
+          "vue": "modelValue",
+          "type": "string | number | null",
+          "default": null,
+          "note": "The value, `v-model` in Vue. `onChange` receives the value, not the event.",
+          "kind": "model"
+        },
+        {
+          "name": "onChange",
+          "vue": "update:modelValue",
+          "type": "(value: string) => void",
+          "default": null,
+          "note": null,
+          "kind": "model"
+        },
+        {
+          "name": "placeholder",
+          "vue": "placeholder",
+          "type": "string",
+          "default": null,
+          "note": "Shown as a disabled first option while no value is chosen.",
+          "kind": "prop"
+        },
+        {
+          "name": "invalid",
+          "vue": "invalid",
+          "type": "boolean",
+          "default": "false",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "children",
+          "vue": null,
+          "type": "ReactNode",
+          "default": null,
+          "note": "The `<option>` elements, exactly as in Vue.",
+          "kind": "slot"
+        },
+        {
+          "name": "id",
+          "vue": "id",
+          "type": "string",
+          "default": null,
+          "note": null,
+          "kind": "native"
+        },
+        {
+          "name": "name",
+          "vue": "name",
+          "type": "string",
+          "default": null,
+          "note": null,
+          "kind": "native"
+        },
+        {
+          "name": "disabled",
+          "vue": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "note": null,
+          "kind": "native"
+        },
+        {
+          "name": "required",
+          "vue": "required",
+          "type": "boolean",
+          "default": "false",
+          "note": null,
+          "kind": "native"
+        }
+      ]
+    },
+    {
+      "name": "MgrSessionList",
+      "file": "src/components/MgrSessionList.tsx",
+      "layer": "manager",
+      "group": "Manager",
+      "intent": "The sessions an account has open, one row per device. The session holding this browser is never revocable from here: that is what «Sign out» is for.",
+      "keyboard": [],
+      "vue": {
+        "models": [],
+        "emits": [
+          "revoke",
+          "state-action"
+        ],
+        "exposes": [],
+        "slots": []
+      },
+      "props": [
+        {
+          "name": "sessions",
+          "vue": "sessions",
+          "type": "ManagerSession[]",
+          "default": null,
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "revoking",
+          "vue": "revoking",
+          "type": "string | null",
+          "default": "null",
+          "note": "Id of the session whose revocation is in flight.",
+          "kind": "prop"
+        },
+        {
+          "name": "canRevoke",
+          "vue": "canRevoke",
+          "type": "boolean",
+          "default": "true",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "state",
+          "vue": "state",
+          "type": "'ready' | 'loading' | 'error' | 'forbidden' | 'empty'",
+          "default": "'ready'",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "error",
+          "vue": "error",
+          "type": "RestError | null",
+          "default": "null",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "locale",
+          "vue": "locale",
+          "type": "string",
+          "default": "undefined",
+          "note": "Locale for the dates; defaults to the environment's.",
+          "kind": "prop"
+        },
+        {
+          "name": "onRevoke",
+          "vue": "revoke",
+          "type": "(id: string) => void",
+          "default": null,
+          "note": null,
+          "kind": "event"
+        },
+        {
+          "name": "onStateAction",
+          "vue": "state-action",
+          "type": "() => void",
+          "default": null,
+          "note": null,
+          "kind": "event"
+        },
+        {
+          "name": "className",
+          "vue": "class",
+          "type": "string",
+          "default": null,
+          "note": null,
+          "kind": "native"
+        }
+      ]
+    },
+    {
+      "name": "MgrSpinner",
+      "file": "src/components/MgrSpinner.tsx",
+      "layer": "substrate",
+      "group": "Feedback",
+      "intent": "A ring that says work is happening, with words for the people who cannot see it. It holds still under reduced motion, because the words carry the state.",
+      "keyboard": [],
+      "vue": {
+        "models": [],
+        "emits": [],
+        "exposes": [],
+        "slots": []
+      },
+      "props": [
+        {
+          "name": "size",
+          "vue": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "default": "'md'",
+          "note": "'sm' inline next to a label, 'md' inside a panel, 'lg' for a full page.",
+          "kind": "prop"
+        },
+        {
+          "name": "label",
+          "vue": "label",
+          "type": "string",
+          "default": "'Loading'",
+          "note": "Announced to assistive technology. Never a bare \"loading\" icon.",
+          "kind": "prop"
+        },
+        {
+          "name": "decorative",
+          "vue": "decorative",
+          "type": "boolean",
+          "default": "false",
+          "note": "Inside a button the state is already announced by the button: no second status.",
+          "kind": "prop"
+        },
+        {
+          "name": "className",
+          "vue": "class",
+          "type": "string",
+          "default": null,
+          "note": null,
+          "kind": "native"
+        },
+        {
+          "name": "style",
+          "vue": "style",
+          "type": "CSSProperties",
+          "default": null,
+          "note": null,
+          "kind": "native"
+        }
+      ]
+    },
+    {
+      "name": "MgrState",
+      "file": "src/components/MgrState.tsx",
+      "layer": "manager",
+      "group": "Manager",
+      "intent": "The four states of a Manager screen, and the renderer for the REST error envelope. `message` is the sentence the server wrote; the diagnostics under `error` are shown once, in small type, for whoever has to file the bug.",
+      "keyboard": [],
+      "vue": {
+        "models": [],
+        "emits": [
+          "action"
+        ],
+        "exposes": [],
+        "slots": []
+      },
+      "props": [
+        {
+          "name": "variant",
+          "vue": "variant",
+          "type": "StateVariant",
+          "default": null,
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "title",
+          "vue": "title",
+          "type": "string",
+          "default": "''",
+          "note": "Defaults are per variant; override when the screen knows more.",
+          "kind": "prop"
+        },
+        {
+          "name": "description",
+          "vue": "description",
+          "type": "string",
+          "default": "''",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "actionLabel",
+          "vue": "actionLabel",
+          "type": "string",
+          "default": "''",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "error",
+          "vue": "error",
+          "type": "RestError | null",
+          "default": "null",
+          "note": "The envelope from a failed request, when the screen has one.",
+          "kind": "prop"
+        },
+        {
+          "name": "permission",
+          "vue": "permission",
+          "type": "string",
+          "default": "''",
+          "note": "The permission the caller lacks, for `forbidden`.",
+          "kind": "prop"
+        },
+        {
+          "name": "dense",
+          "vue": "dense",
+          "type": "boolean",
+          "default": "false",
+          "note": "Inside a table or a card: less air, no page-sized heading.",
+          "kind": "prop"
+        },
+        {
+          "name": "showAction",
+          "vue": "showAction",
+          "type": "boolean",
+          "default": "true",
+          "note": "Turn the retry button off when the screen offers its own recovery.",
+          "kind": "prop"
+        },
+        {
+          "name": "onAction",
+          "vue": "action",
+          "type": "() => void",
+          "default": null,
+          "note": null,
+          "kind": "event"
+        },
+        {
+          "name": "className",
+          "vue": "class",
+          "type": "string",
+          "default": null,
+          "note": null,
+          "kind": "native"
+        },
+        {
+          "name": "children",
+          "vue": null,
+          "type": "ReactNode",
+          "default": null,
+          "note": null,
+          "kind": "slot"
+        }
+      ]
+    },
+    {
+      "name": "MgrTable",
+      "file": "src/components/MgrTable.tsx",
+      "layer": "substrate",
+      "group": "Substrate · structure",
+      "intent": "Sorting, paging and the four states in one component. One prop decides whether it sorts what it has or asks the server: total omitted means local.",
+      "keyboard": [
+        "Arrow Up and Down walk the rows, Home and End jump to the ends.",
+        "Enter or Space activates the row you are on.",
+        "Sortable headers are buttons with aria-sort on the th."
+      ],
+      "vue": {
+        "models": [],
+        "emits": [
+          "activate",
+          "state-action",
+          "update:page",
+          "update:pageSize",
+          "update:sort"
+        ],
+        "exposes": [],
+        "slots": []
+      },
+      "props": [
+        {
+          "name": "columns",
+          "vue": "columns",
+          "type": "TableColumn[]",
+          "default": null,
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "rows",
+          "vue": "rows",
+          "type": "Array<Record<string, unknown>>",
+          "default": null,
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "rowKey",
+          "vue": "rowKey",
+          "type": "string",
+          "default": "'id'",
+          "note": "Unique key of a row. Required for stable focus while paging.",
+          "kind": "prop"
+        },
+        {
+          "name": "total",
+          "vue": "total",
+          "type": "number",
+          "default": null,
+          "note": "Total rows on the server. Omit for client-side sorting and paging.",
+          "kind": "prop"
+        },
+        {
+          "name": "page",
+          "vue": "page",
+          "type": "number",
+          "default": "1",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "pageSize",
+          "vue": "pageSize",
+          "type": "number",
+          "default": "25",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "sort",
+          "vue": "sort",
+          "type": "SortState | null",
+          "default": "null",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "state",
+          "vue": "state",
+          "type": "MgrTableState",
+          "default": "'ready'",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "density",
+          "vue": "density",
+          "type": "'default' | 'compact'",
+          "default": "'default'",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "stickyHeader",
+          "vue": "stickyHeader",
+          "type": "boolean",
+          "default": "true",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "label",
+          "vue": "label",
+          "type": "string",
+          "default": "''",
+          "note": "Names the table for screen readers: \"Customers\", \"Invoices, May\".",
+          "kind": "prop"
+        },
+        {
+          "name": "onPageChange",
+          "vue": "page-change",
+          "type": "(page: number) => void",
+          "default": null,
+          "note": null,
+          "kind": "event",
+          "also": [
+            "update:page"
+          ]
+        },
+        {
+          "name": "onPageSizeChange",
+          "vue": "page-size-change",
+          "type": "(size: number) => void",
+          "default": null,
+          "note": null,
+          "kind": "event",
+          "also": [
+            "update:pageSize"
+          ]
+        },
+        {
+          "name": "onSortChange",
+          "vue": "sort-change",
+          "type": "(sort: SortState) => void",
+          "default": null,
+          "note": null,
+          "kind": "event",
+          "also": [
+            "update:sort"
+          ]
+        },
+        {
+          "name": "onActivate",
+          "vue": "activate",
+          "type": "(row: Record<string, unknown>) => void",
+          "default": null,
+          "note": null,
+          "kind": "event"
+        },
+        {
+          "name": "onStateAction",
+          "vue": "state-action",
+          "type": "() => void",
+          "default": null,
+          "note": null,
+          "kind": "event"
+        },
+        {
+          "name": "className",
+          "vue": "class",
+          "type": "string",
+          "default": null,
+          "note": null,
+          "kind": "native"
+        }
+      ]
+    },
+    {
+      "name": "MgrTabs",
+      "file": "src/components/MgrTabs.tsx",
+      "layer": "substrate",
+      "group": "Substrate · structure",
+      "intent": "Sections of one record, not navigation between pages.",
+      "keyboard": [
+        "Left and Right move between tabs and activate them; Home and End jump to the ends."
+      ],
+      "vue": {
+        "models": [],
+        "emits": [
+          "change"
+        ],
+        "exposes": [],
+        "slots": []
+      },
+      "props": [
+        {
+          "name": "tabs",
+          "vue": "tabs",
+          "type": "TabItem[]",
+          "default": null,
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "value",
+          "vue": "modelValue",
+          "type": "string",
+          "default": null,
+          "note": "The active tab id, `v-model` in Vue.",
+          "kind": "model"
+        },
+        {
+          "name": "onChange",
+          "vue": "update:modelValue",
+          "type": "(id: string) => void",
+          "default": null,
+          "note": null,
+          "kind": "model",
+          "also": [
+            "change"
+          ]
+        },
+        {
+          "name": "label",
+          "vue": "label",
+          "type": "string",
+          "default": "''",
+          "note": "Names the set of tabs: \"Invoice sections\", \"Settings\".",
+          "kind": "prop"
+        },
+        {
+          "name": "className",
+          "vue": "class",
+          "type": "string",
+          "default": null,
+          "note": null,
+          "kind": "native"
+        },
+        {
+          "name": "children",
+          "vue": null,
+          "type": "ReactNode | ((active: string) => ReactNode)",
+          "default": null,
+          "note": "Vue's default slot, with `active` in `MgrTabs`'s own slot scope.",
+          "kind": "slot"
+        }
+      ]
+    },
+    {
+      "name": "MgrTextarea",
+      "file": "src/components/MgrTextarea.tsx",
+      "layer": "substrate",
+      "group": "Substrate · forms",
+      "intent": "Multi-line text. The counter is decorative; the character limit is enforced by the native attribute.",
+      "keyboard": [],
+      "vue": {
+        "models": [],
+        "emits": [],
+        "exposes": [],
+        "slots": []
+      },
+      "props": [
+        {
+          "name": "value",
+          "vue": "modelValue",
+          "type": "string | null",
+          "default": null,
+          "note": "The value, `v-model` in Vue. `onChange` receives the value, not the event.",
+          "kind": "model"
+        },
+        {
+          "name": "onChange",
+          "vue": "update:modelValue",
+          "type": "(value: string) => void",
+          "default": null,
+          "note": null,
+          "kind": "model"
+        },
+        {
+          "name": "maxlength",
+          "vue": "maxlength",
+          "type": "number",
+          "default": null,
+          "note": "Keeps Vue's spelling so the prop is the same word in both implementations.",
+          "kind": "prop"
+        },
+        {
+          "name": "invalid",
+          "vue": "invalid",
+          "type": "boolean",
+          "default": "false",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "autoGrow",
+          "vue": "autoGrow",
+          "type": "boolean",
+          "default": "false",
+          "note": "Grow with the content instead of showing a scrollbar inside a form.",
+          "kind": "prop"
+        },
+        {
+          "name": "id",
+          "vue": "id",
+          "type": "string",
+          "default": null,
+          "note": null,
+          "kind": "native"
+        },
+        {
+          "name": "name",
+          "vue": "name",
+          "type": "string",
+          "default": null,
+          "note": null,
+          "kind": "native"
+        },
+        {
+          "name": "placeholder",
+          "vue": "placeholder",
+          "type": "string",
+          "default": null,
+          "note": null,
+          "kind": "native"
+        },
+        {
+          "name": "rows",
+          "vue": "rows",
+          "type": "number",
+          "default": "4",
+          "note": null,
+          "kind": "native"
+        },
+        {
+          "name": "disabled",
+          "vue": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "note": null,
+          "kind": "native"
+        },
+        {
+          "name": "readonly",
+          "vue": "readonly",
+          "type": "boolean",
+          "default": "false",
+          "note": "Keeps Vue's spelling; forwarded to the DOM `readOnly`.",
+          "kind": "native"
+        }
+      ]
+    },
+    {
+      "name": "MgrUpload",
+      "file": "src/components/MgrUpload.tsx",
+      "layer": "substrate",
+      "group": "Substrate · forms",
+      "intent": "Choose or drop files. A file that is rejected is named with the reason, never silently dropped; nothing is uploaded by this component.",
+      "keyboard": [
+        "The native file input covers the drop area: Tab reaches it, Enter opens the picker."
+      ],
+      "vue": {
+        "models": [],
+        "emits": [
+          "change",
+          "reject"
+        ],
+        "exposes": [],
+        "slots": []
+      },
+      "props": [
+        {
+          "name": "id",
+          "vue": "id",
+          "type": "string",
+          "default": null,
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "accept",
+          "vue": "accept",
+          "type": "string",
+          "default": null,
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "multiple",
+          "vue": "multiple",
+          "type": "boolean",
+          "default": "false",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "maxSizeMb",
+          "vue": "maxSizeMb",
+          "type": "number",
+          "default": "10",
+          "note": "Per-file ceiling in megabytes. A file over it is named, not silently dropped.",
+          "kind": "prop"
+        },
+        {
+          "name": "disabled",
+          "vue": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "invalid",
+          "vue": "invalid",
+          "type": "boolean",
+          "default": "false",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "hint",
+          "vue": "hint",
+          "type": "string",
+          "default": "''",
+          "note": "Words under the drop area, e.g. \"PNG or PDF, up to 10 MB each\".",
+          "kind": "prop"
+        },
+        {
+          "name": "browseLabel",
+          "vue": "browseLabel",
+          "type": "string",
+          "default": "'browse'",
+          "note": null,
+          "kind": "prop"
+        },
+        {
+          "name": "onChange",
+          "vue": "update:modelValue",
+          "type": "(files: File[]) => void",
+          "default": null,
+          "note": null,
+          "kind": "model",
+          "also": [
+            "change"
+          ]
+        },
+        {
+          "name": "onReject",
+          "vue": "reject",
+          "type": "(files: UploadFileState[]) => void",
+          "default": null,
+          "note": null,
+          "kind": "event"
+        },
+        {
+          "name": "className",
+          "vue": "class",
+          "type": "string",
+          "default": null,
+          "note": null,
+          "kind": "native"
+        },
+        {
+          "name": "children",
+          "vue": null,
+          "type": "ReactNode",
+          "default": null,
+          "note": null,
+          "kind": "slot"
+        }
+      ]
+    }
+  ]
+}

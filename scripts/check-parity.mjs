@@ -30,6 +30,7 @@ const IDIOMS = [
   [/^prefixNode$/, 'a node instead of the `prefix` string'],
   [/^suffixNode$/, 'a node instead of the `suffix` string'],
   [/^renderCell$/, 'the `cell-<key>` scoped slot'],
+  [/^ref$/, 'React 19 passes `ref` as a prop; Vue reaches the instance through `defineExpose`'],
 ];
 
 const idiomOf = (name) => IDIOMS.find(([pattern]) => pattern.test(name))?.[1];

@@ -1,8 +1,6 @@
-import { useState, type ReactNode } from 'react';
+import { useState } from 'react';
 import {
-  MgrBadge,
   MgrButton,
-  MgrCard,
   MgrDataTable,
   MgrLoginForm,
   MgrModuleCard,
@@ -16,274 +14,222 @@ import {
   type ModuleRegistry,
   type TableColumn,
 } from '@ixaya/manager-ui-react';
-import { Contents, Label, Section } from '../ui';
+import { Demo } from '../demo';
 
-const registry: ModuleRegistry = {
+const REGISTRY: ModuleRegistry = {
   slots: {
-    'admin.nav.secondary': [
-      { id: 'billing.invoices', label: 'Invoices', href: '#invoices', module: 'billing', order: 10, badge: 4 },
-      { id: 'billing.credit', label: 'Credit notes', href: '#credit', module: 'billing', order: 20 },
-      { id: 'users', label: 'People', href: '#people', module: 'users', order: 5 },
-      { id: 'reports', label: 'Reports', module: 'reports', order: 30, disabled: true },
-    ],
-    'admin.content.top': [
-      { id: 'notice', label: 'Two invoices are waiting for approval', module: 'billing', order: 1 },
+    'admin.nav.primary': [
+      { id: 'customers', label: 'Customers', href: '#/manager/module-slot', module: 'crm', order: 10 },
+      { id: 'billing', label: 'Billing', href: '#/manager/module-slot', module: 'billing', order: 20, badge: 3 },
+      { id: 'reports', label: 'Reports', href: '#/manager/module-slot', module: 'reports', order: 30, disabled: true },
     ],
   },
 };
 
-const modules: ModuleManifest[] = [
+const MODULES: ModuleManifest[] = [
   {
     name: 'billing',
     contract: 1,
     title: 'Billing',
-    description: 'Invoices, credit notes and the ledger. Provides the invoice port two other modules listen to.',
+    description: 'Invoices, credit notes and the dunning run. Talks to the CFDI stamping port.',
     license: 'MIT',
-    provides: { 'billing.invoice': ['invoices', 'credit-notes'] },
     state: 'enabled',
     permission: 'billing.view',
+    provides: { 'invoice.sink': ['pdf', 'cfdi'] },
   },
   {
-    name: 'users',
+    name: 'inventory',
     contract: 1,
-    version: '2.4.1',
-    title: 'Users and groups',
-    description: 'Who is in the account and what each person can do.',
-    license: 'MIT',
-    state: 'disabled',
-  },
-  {
-    name: 'surveys',
-    contract: 1,
-    version: '0.3.0',
-    title: 'Surveys',
-    description: 'Sends a satisfaction survey after an invoice is paid.',
+    version: '0.4.2',
+    title: 'Inventory',
+    description: 'Stock per warehouse, with reservations held for the checkout.',
     license: 'Apache-2.0',
-    state: 'invalid',
-    stateDetail: 'The manifest requires manager ^3.0 and this installation is 2.5.',
-  },
-  {
-    name: 'reports',
-    contract: 1,
-    title: 'Reports',
-    description: 'The monthly close, exported.',
-    license: 'MIT',
     state: 'unchecked',
   },
-];
-
-const columns: TableColumn[] = [
-  { key: 'number', label: 'Invoice', sortable: true },
-  { key: 'customer', label: 'Customer' },
-  { key: 'due', label: 'Due' },
-  { key: 'total', label: 'Total', numeric: true, sortable: true },
-];
-const rows = [
-  { id: 'i1', number: 'INV-1042', customer: 'Atlas Logistics', due: '2026-12-20', total: 18400 },
-  { id: 'i2', number: 'INV-1041', customer: 'Beltrán & Co.', due: '2026-12-18', total: 3200 },
-  { id: 'i3', number: 'INV-1040', customer: 'Cobalt Studio', due: '2026-12-11', total: 0 },
-];
-
-const sessions: ManagerSession[] = [
   {
-    id: 's1',
+    name: 'loyalty',
+    contract: 2,
+    title: 'Loyalty',
+    description: 'Points, tiers and the redemption rules.',
+    license: 'MIT',
+    state: 'invalid',
+    stateDetail: 'Declares contract 2; this Manager speaks contract 1.',
+  },
+];
+
+const SESSIONS: ManagerSession[] = [
+  {
+    id: 'now',
     device: 'MacBook Pro',
-    browser: 'Firefox 133',
+    browser: 'Safari 18',
     os: 'macOS 15',
-    ip: '192.0.2.7',
-    location: 'Madrid',
+    ip: '192.0.2.14',
+    location: 'Madrid, ES',
     lastSeen: '2026-12-16T08:12:00Z',
     current: true,
   },
-  { id: 's2', device: 'Pixel 9', browser: 'Chrome 131', os: 'Android 15', ip: '192.0.2.44', location: 'Ciudad de México', lastSeen: '2026-12-15T21:40:00Z' },
+  {
+    id: 'phone',
+    device: 'iPhone 15',
+    browser: 'Safari',
+    os: 'iOS 18',
+    ip: '192.0.2.51',
+    location: 'Madrid, ES',
+    lastSeen: '2026-12-14T19:04:00Z',
+  },
+  {
+    id: 'desk',
+    device: 'ThinkPad X1',
+    browser: 'Firefox 133',
+    os: 'Windows 11',
+    ip: '198.51.100.7',
+    location: 'Monterrey, MX',
+    lastSeen: '2026-12-02T11:40:00Z',
+  },
 ];
 
-const contents = [
-  { id: 'MgrModuleSlot', label: 'MgrModuleSlot' },
-  { id: 'MgrPermissionGate', label: 'MgrPermissionGate' },
-  { id: 'MgrState', label: 'MgrState' },
-  { id: 'MgrDataTable', label: 'MgrDataTable' },
-  { id: 'MgrModuleCard', label: 'MgrModuleCard' },
-  { id: 'MgrSessionList', label: 'MgrSessionList' },
-  { id: 'MgrLoginForm', label: 'MgrLoginForm' },
-  { id: 'screen', label: 'A module screen, assembled' },
+const COLUMNS: TableColumn[] = [
+  { key: 'name', label: 'Customer', sortable: true },
+  { key: 'city', label: 'City' },
+  { key: 'total', label: 'Billed', numeric: true, align: 'end', sortable: true },
 ];
 
-export function Manager(): ReactNode {
-  const [can, setCan] = useState(true);
-  const [busy, setBusy] = useState<string | null>(null);
+const ROWS = [
+  { id: 1, name: 'Alkimia', city: 'Monterrey', total: 12400 },
+  { id: 2, name: 'Ridivi', city: 'Madrid', total: 3980 },
+  { id: 3, name: 'Cobalt Studio', city: 'Austin', total: 1120 },
+  { id: 4, name: 'Farol Energy', city: 'Sevilla', total: 7700 },
+];
+
+export function ManagerPage() {
+  const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState(25);
-  const [sort, setSort] = useState<{ key: string; direction: 'asc' | 'desc' } | null>({ key: 'total', direction: 'desc' });
   const [revoking, setRevoking] = useState<string | null>(null);
-  const [listState, setListState] = useState<'ready' | 'loading' | 'error'>('ready');
-  const [picked, setPicked] = useState('nothing yet');
+  const [busy, setBusy] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<{ status: 1; message: string; httpStatus: number } | null>(null);
+  const [submitted, setSubmitted] = useState('');
+
+  const narrowed = ROWS.filter((row) => row.name.toLowerCase().includes(search.trim().toLowerCase()));
 
   return (
-    <div className="page" id="top">
-      <h1 className="section__title">Manager layer</h1>
-      <p className="page__intro">
-        The concepts that only exist in Manager: the modules registry, <span className="mono">can()</span>, the REST error
-        envelope, the list shape and the auth endpoint. Same names, same props and same words as the Vue implementation.
-      </p>
-      <Contents items={contents} />
+    <PermissionsProvider can={(permission) => permission === 'billing.view' || permission === 'users.view'}>
+      <Demo
+        id="module-slot"
+        title="Module slot"
+        component="MgrModuleSlot"
+        detail="The template names a slot and gets whatever the active modules put there. Sorted by order, ties broken on the label, unordered entries last."
+        wide
+      >
+        <MgrModuleSlot slot="admin.nav.primary" registry={REGISTRY} label="Main navigation" />
+      </Demo>
 
-      <Section name="MgrModuleSlot">
+      <Demo
+        id="permission-gate"
+        title="Permission gate"
+        component="MgrPermissionGate"
+        detail="This page provides can(): billing.view is held, users.delete is not. A gate with nothing providing can() hides its content — it fails closed."
+        wide
+      >
+        <MgrPermissionGate require="billing.view">
+          <p className="demo__detail">Visible: you hold billing.view.</p>
+        </MgrPermissionGate>
+        <MgrPermissionGate require="users.delete" fallback="state" dense>
+          <p className="demo__detail">Never rendered.</p>
+        </MgrPermissionGate>
+        <MgrPermissionGate require="users.delete">
+          <button type="button">Delete user</button>
+        </MgrPermissionGate>
+      </Demo>
+
+      <Demo id="state" title="States in Manager" component="MgrState" detail="The same four words a Manager screen shows when it has nothing, is waiting, failed, or cannot." wide>
         <div className="grid-2">
-          <div className="stack">
-            <Label>variant="nav" — one entry per module, ordered by order then label</Label>
-            <MgrModuleSlot slot="admin.nav.secondary" registry={registry} label="Modules" onSelect={setPicked} />
-          </div>
-          <div className="stack">
-            <Label>variant="list" — what a content slot holds</Label>
-            <MgrModuleSlot slot="admin.content.top" registry={registry} variant="list" emptyText="No module adds anything here." />
-          </div>
+          <MgrState variant="forbidden" permission="users.view" dense />
+          <MgrState variant="error" error={{ status: 0, message: 'An unexpected error occurred.' }} dense />
         </div>
-        <Label>Selected: {picked}</Label>
-      </Section>
+      </Demo>
 
-      <Section name="MgrPermissionGate">
-        <div className="row">
-          <MgrButton variant={can ? 'secondary' : 'primary'} onClick={() => setCan(!can)}>
-            {can ? 'Take the permission away' : 'Give the permission back'}
-          </MgrButton>
-          <span className="mono">can(&quot;billing.void&quot;) → {String(can)}</span>
-        </div>
-        <div className="grid-2">
-          <div className="stack">
-            <Label>fallback="hide" — a control you cannot use is noise</Label>
-            <PermissionsProvider can={(permission) => can && permission === 'billing.void'}>
-              <MgrPermissionGate require="billing.void">
-                <MgrButton variant="danger" size="sm">
-                  Void invoice
-                </MgrButton>
-              </MgrPermissionGate>
-            </PermissionsProvider>
-          </div>
-          <div className="stack">
-            <Label>fallback="state" — a region says which permission is missing</Label>
-            <PermissionsProvider can={(permission) => can && permission === 'billing.void'}>
-              <MgrPermissionGate require="billing.void" fallback="state">
-                <MgrCard title="Voided invoices">The list would be here.</MgrCard>
-              </MgrPermissionGate>
-            </PermissionsProvider>
-          </div>
-        </div>
-      </Section>
-
-      <Section name="MgrState">
-        <div className="row">
-          <MgrButton size="sm" variant="ghost" onClick={() => setListState('loading')}>
-            Simulate load
-          </MgrButton>
-          <MgrButton size="sm" variant="ghost" onClick={() => setListState('error')}>
-            Simulate failure
-          </MgrButton>
-          <MgrButton size="sm" variant="ghost" onClick={() => setListState('ready')}>
-            Back to ready
-          </MgrButton>
-        </div>
-        <div className="grid-2">
-          <MgrState variant={listState === 'error' ? 'error' : 'empty'} error={listState === 'error' ? { status: 1, message: 'The invoices could not be read.', httpStatus: 500, error: { heading: 'Database is not reachable' } } : null} />
-          <MgrState variant="loading" dense />
-          <MgrState variant="forbidden" permission="billing.view" dense />
-        </div>
-      </Section>
-
-      <Section name="MgrDataTable">
+      <Demo
+        id="data-table"
+        title="List screen"
+        component="MgrDataTable"
+        detail="Wired to the shape the API returns: total ignores the search, filtered counts what it matched, and the header says so in words."
+        wide
+      >
         <MgrDataTable
-          label="Invoices"
-          noun="invoices"
-          columns={columns}
-          result={{ data: rows, total: 1240, filtered: 3 }}
+          label="Customers"
+          noun="customers"
+          columns={COLUMNS}
+          result={{ data: narrowed, total: ROWS.length, filtered: narrowed.length }}
+          search={search}
+          onSearchChange={setSearch}
           page={page}
-          pageSize={pageSize}
-          sort={sort}
-          state={listState}
+          pageSize={25}
           onPageChange={setPage}
-          onPageSizeChange={setPageSize}
-          onSortChange={setSort}
-          onSearchChange={() => setPage(1)}
-          onStateAction={() => setListState('ready')}
+          actions={
+            <MgrButton size="sm" variant="secondary">
+              Export
+            </MgrButton>
+          }
         />
-      </Section>
+      </Demo>
 
-      <Section name="MgrModuleCard">
+      <Demo id="module-card" title="Module card" component="MgrModuleCard" detail="Shows what the registry says, not what the manifest claims. An invalid module says why." wide>
         <div className="grid-2">
-          {modules.map((module) => (
+          {MODULES.map((entry) => (
             <MgrModuleCard
-              key={module.name}
-              module={module}
-              canManage={can}
-              busy={busy === module.name}
+              key={entry.name}
+              module={entry}
+              canManage
+              busy={busy === entry.name}
               onToggle={(name) => {
                 setBusy(name);
-                window.setTimeout(() => setBusy(null), 900);
+                setTimeout(() => setBusy(null), 700);
               }}
-              onOpen={setPicked}
             />
           ))}
+          <MgrModuleCard module={{ ...MODULES[0]!, name: 'reports', title: 'Reports' }} />
         </div>
-      </Section>
+      </Demo>
 
-      <Section name="MgrSessionList">
+      <Demo
+        id="session-list"
+        title="Sessions"
+        component="MgrSessionList"
+        detail="The session this browser is holding is never revocable from here, and every revocation names its device before it is pressed."
+        wide
+      >
         <MgrSessionList
-          sessions={sessions}
+          sessions={SESSIONS}
           revoking={revoking}
+          locale="en-GB"
           onRevoke={(id) => {
             setRevoking(id);
-            window.setTimeout(() => setRevoking(null), 900);
+            setTimeout(() => setRevoking(null), 900);
           }}
         />
-      </Section>
+      </Demo>
 
-      <Section name="MgrLoginForm">
-        <div className="grid-2">
-          <MgrLoginForm onSubmit={() => setPicked('submitted')} />
-          <div className="stack">
-            <MgrLoginForm
-              title="Sign in"
-              notice="Your session expired. Sign in again to keep working."
-              error={{ status: 1, message: 'The password is not correct.', httpStatus: 401 }}
-              ssoProviders={[{ id: 'google', label: 'Google' }]}
-              passkeyEnabled
-            />
-          </div>
-        </div>
-      </Section>
-
-      <section className="section" id="screen">
-        <h2 className="section__title">A module screen, assembled</h2>
-        <p className="section__intent">
-          The closing criterion from the Vue package, in React: a slot in the navigation, a permission boundary, a list
-          wired to the API shape, and the four states. Nothing here is a mock of the components — it is the components.
-        </p>
-        <div className="demo">
-          <div className="grid-2">
-            <MgrCard title="Navigation" subtitle="What the registry declares for this slot">
-              <MgrModuleSlot slot="admin.nav.secondary" registry={registry} label="Modules, assembled" onSelect={setPicked} />
-            </MgrCard>
-            <MgrCard title="Billing" subtitle="billing.view required" actions={<MgrBadge tone="info" dot>Live</MgrBadge>}>
-              <PermissionsProvider can={() => can}>
-                <MgrPermissionGate require="billing.view" fallback="state">
-                  <MgrDataTable
-                    label="Invoices, assembled"
-                    noun="invoices"
-                    columns={columns}
-                    result={{ data: rows, total: 1240, filtered: 3 }}
-                    page={page}
-                    pageSize={pageSize}
-                    sort={sort}
-                    onPageChange={setPage}
-                    onPageSizeChange={setPageSize}
-                    onSortChange={setSort}
-                  />
-                </MgrPermissionGate>
-              </PermissionsProvider>
-            </MgrCard>
-          </div>
-        </div>
-      </section>
-    </div>
+      <Demo id="login-form" title="Sign in" component="MgrLoginForm" detail="Validates once someone tries; renders the API's REST envelope as it arrived; never shows a success story.">
+        <MgrLoginForm
+          loading={loading}
+          error={error}
+          ssoProviders={[{ id: 'google', label: 'Google' }]}
+          onSubmit={(credentials) => {
+            setLoading(true);
+            setError(null);
+            setTimeout(() => {
+              setLoading(false);
+              if (credentials.password === 'demo') {
+                setSubmitted(`Signed in as ${credentials.email}`);
+              } else {
+                setError({ status: 1, message: 'That password does not match.', httpStatus: 401 });
+              }
+            }, 700);
+          }}
+        />
+        <p className="demo__detail">{submitted || 'Use any address and the password “demo”.'}</p>
+      </Demo>
+    </PermissionsProvider>
   );
 }

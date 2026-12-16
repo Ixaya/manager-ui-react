@@ -1,6 +1,7 @@
-import { type HTMLAttributes } from 'react';
 import type { ModuleManifest } from '../types';
-export interface MgrModuleCardProps extends Omit<HTMLAttributes<HTMLElement>, 'onToggle'> {
+import '../styles/parts.css';
+import '../styles/MgrModuleCard.css';
+export interface MgrModuleCardProps {
     module: ModuleManifest;
     /** Whether this person may change the module state. */
     canManage?: boolean;
@@ -8,6 +9,7 @@ export interface MgrModuleCardProps extends Omit<HTMLAttributes<HTMLElement>, 'o
     busy?: boolean;
     onToggle?: (name: string, next: boolean) => void;
     onOpen?: (name: string) => void;
+    className?: string;
 }
 /**
  * The card for one module in the admin's module list.
@@ -18,4 +20,4 @@ export interface MgrModuleCardProps extends Omit<HTMLAttributes<HTMLElement>, 'o
  * version — it inherits the framework's — so the card omits the field instead of
  * printing an empty line.
  */
-export declare function MgrModuleCard({ module, canManage, busy, onToggle, onOpen, className, ...rest }: MgrModuleCardProps): import("react").JSX.Element;
+export declare function MgrModuleCard({ module, canManage, busy, onToggle, onOpen, className }: MgrModuleCardProps): import("react").JSX.Element;

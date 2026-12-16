@@ -1,5 +1,6 @@
-import type { HTMLAttributes } from 'react';
-export interface MgrPaginationProps extends HTMLAttributes<HTMLElement> {
+import '../styles/parts.css';
+import '../styles/MgrPagination.css';
+export interface MgrPaginationProps {
     page: number;
     pageSize: number;
     total: number;
@@ -10,5 +11,6 @@ export interface MgrPaginationProps extends HTMLAttributes<HTMLElement> {
     label?: string;
     onPageChange?: (page: number) => void;
     onPageSizeChange?: (size: number) => void;
+    className?: string;
 }
-export declare function MgrPagination({ page, pageSize, total, pageSizes, noun, label, onPageChange, onPageSizeChange, className, ...rest }: MgrPaginationProps): import("react").JSX.Element;
+export declare function MgrPagination({ page, pageSize, total, pageSizes, noun, label, onPageChange, onPageSizeChange, className, }: MgrPaginationProps): import("react").JSX.Element;

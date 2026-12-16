@@ -1,12 +1,12 @@
 /**
  * The public vocabulary of the system.
  *
- * These types are the contract `@ixaya/manager-ui-react` shares with
- * `@ixaya/manager-ui-vue`: same names, same shapes, same defaults. If a type
- * changes here it changes there, and docs/api-manager-ui-react.md is generated
- * from the same registry that `npm run check:parity` compares against the Vue
- * package.
+ * This file is the React half of one contract. It mirrors `src/types.ts` of
+ * `@ixaya/manager-ui-vue` name for name: if a type changes there, this file and
+ * docs/api-manager-ui-react.md change with it. The only additions are the two
+ * that React needs and Vue does not (`TableColumn.render`, `ReactNode`).
  */
+import type { ReactNode } from 'react';
 
 export type ControlSize = 'sm' | 'md' | 'lg';
 
@@ -42,6 +42,12 @@ export interface TableColumn {
   width?: string;
   /** Shown instead of the raw cell value; receives the row. */
   format?: (row: Record<string, unknown>) => string;
+  /**
+   * The React equivalent of Vue's `<template #cell-key>` slot: a cell drawn by
+   * the screen instead of by the column's `format`. It receives the row and the
+   * column, exactly what the slot receives.
+   */
+  render?: (row: Record<string, unknown>, column: TableColumn) => ReactNode;
 }
 
 export interface MenuItem {
@@ -75,9 +81,10 @@ export interface UploadFileState {
 /* ------------------------------------------------------------ Manager shapes */
 
 /**
- * The REST error envelope the framework ships: `status` is binary and must agree
- * with the HTTP class, `message` carries the specific text, and the diagnostics
- * nest under `error`. A 5xx in production is suppressed to
+ * The REST error envelope the framework ships
+ * (`framework/docs/design/05-rest-error-contract`): `status` is binary and must
+ * agree with the HTTP class, `message` carries the specific text, and the
+ * diagnostics nest under `error`. A 5xx in production is suppressed to
  * `{status: 0, message: 'An unexpected error occurred.'}` and nothing else, so a
  * screen must never depend on `error` being present.
  */
@@ -108,7 +115,7 @@ export interface ManagerListResponse<Row = Record<string, unknown>> {
   filtered?: number;
 }
 
-/** What the modules registry knows about one module. */
+/** What the modules registry knows about one module (see modules/contract-v1). */
 export type ModuleState = 'enabled' | 'disabled' | 'invalid' | 'unchecked';
 
 export interface ModuleManifest {

@@ -1,6 +1,7 @@
-import type { HTMLAttributes } from 'react';
 import type { ManagerSession, RestError } from '../types';
-export interface MgrSessionListProps extends HTMLAttributes<HTMLDivElement> {
+import '../styles/parts.css';
+import '../styles/MgrSessionList.css';
+export interface MgrSessionListProps {
     sessions: ManagerSession[];
     /** Id of the session whose revocation is in flight. */
     revoking?: string | null;
@@ -11,6 +12,7 @@ export interface MgrSessionListProps extends HTMLAttributes<HTMLDivElement> {
     locale?: string;
     onRevoke?: (id: string) => void;
     onStateAction?: () => void;
+    className?: string;
 }
 /**
  * The sessions the account has open, one row per device.
@@ -20,4 +22,4 @@ export interface MgrSessionListProps extends HTMLAttributes<HTMLDivElement> {
  * person out mid-action, and the honest way to do that is «Sign out»), and every
  * revocation says which device it is about before it is pressed.
  */
-export declare function MgrSessionList({ sessions, revoking, canRevoke, state, error, locale, onRevoke, onStateAction, className, ...rest }: MgrSessionListProps): import("react").JSX.Element;
+export declare function MgrSessionList({ sessions, revoking, canRevoke, state, error, locale, onRevoke, onStateAction, className, }: MgrSessionListProps): import("react").JSX.Element;

@@ -1,11 +1,18 @@
-import { useState, type FormEvent } from 'react';
-import type { RestError } from '../types';
-import { cx } from '../internal/cx';
+import { useState } from 'react';
 import { MgrButton } from './MgrButton';
 import { MgrCheckbox } from './MgrCheckbox';
 import { MgrFormField } from './MgrFormField';
 import { MgrInput } from './MgrInput';
 import { MgrState } from './MgrState';
+import type { RestError } from '../types';
+import '../styles/parts.css';
+import '../styles/MgrLoginForm.css';
+
+export interface MgrLoginCredentials {
+  email: string;
+  password: string;
+  remember: boolean;
+}
 
 export interface MgrLoginFormProps {
   title?: string;
@@ -18,7 +25,7 @@ export interface MgrLoginFormProps {
   ssoProviders?: Array<{ id: string; label: string }>;
   passkeyEnabled?: boolean;
   rememberLabel?: string;
-  onSubmit?: (credentials: { email: string; password: string; remember: boolean }) => void;
+  onSubmit?: (credentials: MgrLoginCredentials) => void;
   onSso?: (id: string) => void;
   onPasskey?: () => void;
   className?: string;
@@ -51,48 +58,49 @@ export function MgrLoginForm({
   onPasskey,
   className,
 }: MgrLoginFormProps) {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [remember, setRemember] = useState(true);
-  const [errors, setErrors] = useState<{ email: string | null; password: string | null }>({
-    email: null,
-    password: null,
-  });
+  const [form, setForm] = useState({ email: '', password: '', remember: true });
+  const [errors, setErrors] = useState<{ email: string | null; password: string | null }>({ email: null, password: null });
   const [attempted, setAttempted] = useState(false);
 
   const hasAlternatives = passkeyEnabled || ssoProviders.length > 0;
 
-  const validate = (): boolean => {
-    const emailError =
-      email.trim() === ''
+  function validate(): boolean {
+    const nextEmail =
+      form.email.trim() === ''
         ? 'Enter the email address you use for Manager.'
-        : !email.includes('@')
+        : !form.email.includes('@')
           ? 'That address has no @: check it and try again.'
           : null;
-    const passwordError = password === '' ? 'Enter your password.' : null;
-    setErrors({ email: emailError, password: passwordError });
-    return emailError === null && passwordError === null;
-  };
+    const nextPassword = form.password === '' ? 'Enter your password.' : null;
+    setErrors({ email: nextEmail, password: nextPassword });
+    return nextEmail === null && nextPassword === null;
+  }
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>): void => {
-    event.preventDefault();
+  function submit(): void {
     setAttempted(true);
     if (!validate()) return;
-    onSubmit?.({ email: email.trim(), password, remember });
-  };
+    onSubmit?.({ email: form.email.trim(), password: form.password, remember: form.remember });
+  }
 
   return (
-    <div className={cx('mgr-login', className)}>
+    <div className={['mgr-login', className].filter(Boolean).join(' ')}>
       <h2 className="mgr-login__title">{title}</h2>
-      {notice ? <p className="mgr-login__notice">{notice}</p> : null}
+      {notice && <p className="mgr-login__notice">{notice}</p>}
 
-      {error ? <MgrState variant="error" error={error} dense showAction={false} className="mgr-login__error" /> : null}
+      {error && <MgrState variant="error" error={error} dense showAction={false} className="mgr-login__error" />}
 
-      <form className="mgr-login__form" noValidate onSubmit={handleSubmit}>
+      <form
+        className="mgr-login__form"
+        noValidate
+        onSubmit={(event) => {
+          event.preventDefault();
+          submit();
+        }}
+      >
         <MgrFormField label="Email" error={attempted ? errors.email : null}>
           <MgrInput
-            value={email}
-            onChange={setEmail}
+            value={form.email}
+            onChange={(value) => setForm((current) => ({ ...current, email: value }))}
             type="email"
             name="email"
             autocomplete="username"
@@ -103,8 +111,8 @@ export function MgrLoginForm({
 
         <MgrFormField label="Password" error={attempted ? errors.password : null}>
           <MgrInput
-            value={password}
-            onChange={setPassword}
+            value={form.password}
+            onChange={(value) => setForm((current) => ({ ...current, password: value }))}
             type="password"
             name="password"
             autocomplete="current-password"
@@ -112,7 +120,7 @@ export function MgrLoginForm({
           />
         </MgrFormField>
 
-        <MgrCheckbox checked={remember} onChange={setRemember}>
+        <MgrCheckbox checked={form.remember} onChange={(checked) => setForm((current) => ({ ...current, remember: checked }))}>
           {rememberLabel}
         </MgrCheckbox>
 
@@ -121,14 +129,14 @@ export function MgrLoginForm({
         </MgrButton>
       </form>
 
-      {hasAlternatives ? (
+      {hasAlternatives && (
         <div className="mgr-login__alternatives">
           <p className="mgr-login__or">or</p>
-          {passkeyEnabled ? (
+          {passkeyEnabled && (
             <MgrButton variant="secondary" block type="button" disabled={loading} onClick={() => onPasskey?.()}>
               Use a passkey
             </MgrButton>
-          ) : null}
+          )}
           {ssoProviders.map((provider) => (
             <MgrButton
               key={provider.id}
@@ -142,11 +150,11 @@ export function MgrLoginForm({
             </MgrButton>
           ))}
         </div>
-      ) : null}
+      )}
 
       <p className="mgr-login__legal">
-        Manager never shows your password back and never stores it in the page. Sessions end from the account's security
-        page, one device at a time.
+        Manager never shows your password back and never stores it in the page. Sessions end from the account's
+        security page, one device at a time.
       </p>
     </div>
   );

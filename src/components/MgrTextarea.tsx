@@ -1,90 +1,76 @@
-import { forwardRef, useCallback, useLayoutEffect, useRef, type TextareaHTMLAttributes } from 'react';
-import { cx } from '../internal/cx';
+import { useEffect, useRef, type TextareaHTMLAttributes } from 'react';
 import { useField } from '../internal/field';
-import { useControllableState, useControlId } from '../internal/state';
+import { useMgrId } from '../internal/ids';
+import '../styles/parts.css';
+import '../styles/MgrTextarea.css';
 
-export interface MgrTextareaProps
-  extends Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, 'value' | 'defaultValue' | 'onChange' | 'readOnly'> {
+export interface MgrTextareaProps extends Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, 'value' | 'onChange' | 'maxLength' | 'readOnly'> {
+  /** The value, `v-model` in Vue. `onChange` receives the value, not the event. */
+  value?: string | null;
+  onChange?: (value: string) => void;
+  /** Keeps Vue's spelling so the prop is the same word in both implementations. */
+  maxlength?: number;
+  /** Keeps Vue's spelling; forwarded to the DOM `readOnly`. */
   readonly?: boolean;
   invalid?: boolean;
   /** Grow with the content instead of showing a scrollbar inside a form. */
   autoGrow?: boolean;
-  /** Spelled as the source API spells it; React's attribute is `maxLength`. */
-  maxlength?: number;
-  value?: string | null;
-  defaultValue?: string;
-  onChange?: (value: string) => void;
 }
 
-export const MgrTextarea = forwardRef<HTMLTextAreaElement, MgrTextareaProps>(function MgrTextarea(
-  {
-    id,
-    name,
-    placeholder,
-    rows = 4,
-    maxlength,
-    disabled = false,
-    readonly = false,
-    invalid = false,
-    autoGrow = false,
-    value: valueProp,
-    defaultValue,
-    onChange,
-    className,
-    ...rest
-  },
-  forwardedRef,
-) {
-  const generated = useControlId();
+/**
+ * A multi-line field, with the counter drawn as decoration.
+ *
+ * `maxlength` is what a screen reader announces; the counter is `aria-hidden`
+ * on purpose, because a live region firing on every keystroke talks over the
+ * person typing.
+ */
+export function MgrTextarea({
+  id,
+  value,
+  onChange,
+  rows = 4,
+  maxlength,
+  readonly = false,
+  invalid = false,
+  autoGrow = false,
+  className,
+  ...rest
+}: MgrTextareaProps) {
+  const generated = useMgrId();
   const field = useField(`${generated}-textarea`);
-  const [value, setValue] = useControllableState<string | null>(valueProp, defaultValue ?? '', onChange);
   const textareaId = id ?? field.id;
   const isInvalid = invalid || field.invalid;
+  const element = useRef<HTMLTextAreaElement>(null);
   const length = (value ?? '').length;
-  const inner = useRef<HTMLTextAreaElement | null>(null);
 
-  const setRefs = useCallback(
-    (element: HTMLTextAreaElement | null) => {
-      inner.current = element;
-      if (typeof forwardedRef === 'function') forwardedRef(element);
-      else if (forwardedRef) forwardedRef.current = element;
-    },
-    [forwardedRef],
-  );
-
-  useLayoutEffect(() => {
-    const element = inner.current;
-    if (!element || !autoGrow) return;
-    element.style.height = 'auto';
-    element.style.height = `${element.scrollHeight}px`;
-  }, [autoGrow, value]);
+  useEffect(() => {
+    const node = element.current;
+    if (!node || !autoGrow) return;
+    node.style.height = 'auto';
+    node.style.height = `${node.scrollHeight}px`;
+  }, [value, autoGrow]);
 
   return (
-    <div className={cx('mgr-textarea', className)}>
+    <div className="mgr-textarea">
       <textarea
-        ref={setRefs}
+        {...rest}
+        ref={element}
         id={textareaId}
-        value={value ?? ''}
-        onChange={(event) => setValue(event.target.value)}
-        className="mgr-control mgr-textarea__native"
-        name={name}
+        className={['mgr-control', 'mgr-textarea__native', className].filter(Boolean).join(' ')}
         rows={rows}
-        placeholder={placeholder}
         maxLength={maxlength}
-        disabled={disabled}
         readOnly={readonly}
+        value={value ?? ''}
+        onChange={(event) => onChange?.(event.target.value)}
         aria-invalid={isInvalid || undefined}
         aria-describedby={field.describedBy}
         aria-required={field.required || undefined}
-        {...rest}
       />
-      {/* The counter is decoration: `maxlength` is what a screen reader announces,
-          and a live region firing on every keystroke would talk over the person typing. */}
-      {maxlength ? (
+      {maxlength !== undefined && (
         <p className="mgr-textarea__counter" aria-hidden="true">
           {length} / {maxlength}
         </p>
-      ) : null}
+      )}
     </div>
   );
-});
+}

@@ -1,4 +1,6 @@
 import type { ModuleRegistry } from '../types';
+import '../styles/parts.css';
+import '../styles/MgrModuleSlot.css';
 export interface MgrModuleSlotProps {
     slot: string;
     registry: ModuleRegistry;
@@ -18,8 +20,11 @@ export interface MgrModuleSlotProps {
  * which module drew it. Entries are sorted by `order` and then by label, so two
  * modules that both say `order: 10` still land in a stable, predictable place.
  *
- * An empty `nav` renders nothing: an empty navigation box is a hole that reads as
- * a failure. An empty `list` says it is empty, because in a content slot the
+ * An empty `nav` renders nothing: an empty navigation box is a hole that reads
+ * as a failure. An empty `list` says it is empty, because in a content slot the
  * absence is the information.
  */
-export declare function MgrModuleSlot({ slot, registry, variant, label, emptyText, onSelect, className, }: MgrModuleSlotProps): import("react").JSX.Element | null;
+export declare function MgrModuleSlot({ slot, registry, variant, label, emptyText, onSelect, className, }: MgrModuleSlotProps): import("react").DetailedReactHTMLElement<{
+    className: string;
+    'aria-label': string | undefined;
+}, HTMLElement> | null;

@@ -1,9 +1,10 @@
-import type { HTMLAttributes } from 'react';
-import { cx } from '../internal/cx';
-import { FieldProvider } from '../internal/field';
-import { useControlId } from '../internal/state';
+import { useMemo, type ReactNode } from 'react';
+import { FieldContext } from '../internal/field';
+import { useMgrId } from '../internal/ids';
+import '../styles/parts.css';
+import '../styles/MgrFormField.css';
 
-export interface MgrFormFieldProps extends Omit<HTMLAttributes<HTMLDivElement>, 'id'> {
+export interface MgrFormFieldProps {
   label?: string;
   /** Shown under the control, always — a hint that disappears when the field is
       wrong is the moment the person needs it most. */
@@ -13,51 +14,54 @@ export interface MgrFormFieldProps extends Omit<HTMLAttributes<HTMLDivElement>, 
   required?: boolean;
   /** Point at a control that lives outside this component. */
   id?: string;
+  children?: ReactNode;
 }
 
-export function MgrFormField({
-  label,
-  hint,
-  error = null,
-  required = false,
-  id,
-  className,
-  children,
-  ...rest
-}: MgrFormFieldProps) {
-  const generated = useControlId();
+/**
+ * The field, not just its decoration: the label, the hint, the error and the ids
+ * that tie them to the control.
+ *
+ * A control inside reads this through `useField()` and inherits `id`,
+ * `aria-describedby`, `aria-invalid` and `aria-required`. That is why no screen
+ * can forget the wiring — here it is not the screen's job.
+ */
+export function MgrFormField({ label, hint, error = null, required = false, id, children }: MgrFormFieldProps) {
+  const generated = useMgrId();
   const controlId = id ?? `${generated}-control`;
   const hintId = hint ? `${generated}-hint` : undefined;
   const errorId = error ? `${generated}-error` : undefined;
   const describedBy = [hintId, errorId].filter(Boolean).join(' ') || undefined;
 
+  const value = useMemo(
+    () => ({ id: controlId, describedBy, invalid: Boolean(error), required }),
+    [controlId, describedBy, error, required],
+  );
+
   return (
-    <div className={cx('mgr-field', className)} {...rest}>
-      {label ? (
-        <label className="mgr-label" htmlFor={controlId}>
-          {label}
-          {required ? (
-            <span className="mgr-label__required" aria-hidden="true">
-              *
-            </span>
-          ) : null}
-        </label>
-      ) : null}
-      <FieldProvider
-        value={{ id: controlId, describedBy, invalid: Boolean(error), required }}
-      >
+    <div className="mgr-field">
+      <FieldContext.Provider value={value}>
+        {label && (
+          <label className="mgr-label" htmlFor={controlId}>
+            {label}
+            {required && (
+              <span className="mgr-label__required" aria-hidden="true">
+                *
+              </span>
+            )}
+          </label>
+        )}
         {children}
-      </FieldProvider>
-      {hint ? (
+      </FieldContext.Provider>
+      {hint && (
         <p id={hintId} className="mgr-hint">
           {hint}
         </p>
-      ) : null}
-      {error ? (
+      )}
+      {error && (
         <p id={errorId} className="mgr-error" role="alert">
           {error}
         </p>
-      ) : null}
+      )}
     </div>
   );
 }

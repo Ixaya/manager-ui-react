@@ -1,62 +1,82 @@
-import { Fragment, useCallback, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
-import type { MenuItem } from '../types';
+import { Fragment, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { cx } from '../internal/cx';
 import { useClickOutside } from '../internal/useClickOutside';
+import { useEnterTransition } from '../internal/useEnterTransition';
+import type { MenuItem } from '../types';
+import '../styles/parts.css';
+import '../styles/MgrMenu.css';
 
 export interface MgrMenuProps {
   items: MenuItem[];
-  /** Text of the trigger button. Use `trigger` for anything richer. */
+  /** Text of the trigger button. Use the `trigger` prop for anything richer. */
   label?: string;
+  /** Vue's `#trigger` slot. */
+  trigger?: ReactNode;
   align?: 'start' | 'end';
   /** Hides the chevron when the trigger is an icon. */
   hideChevron?: boolean;
-  trigger?: ReactNode;
   onSelect?: (id: string) => void;
   className?: string;
 }
 
+/**
+ * A menu button with roving focus.
+ *
+ * Down, Enter and Space open it and land on the first item; Up opens it and lands
+ * on the last; Escape closes it and gives focus back to the trigger, because a
+ * menu that keeps focus when it disappears leaves the keyboard user nowhere.
+ */
 export function MgrMenu({
   items,
   label = 'Actions',
+  trigger,
   align = 'start',
   hideChevron = false,
-  trigger,
   onSelect,
   className,
 }: MgrMenuProps) {
-  const root = useRef<HTMLDivElement | null>(null);
-  const triggerRef = useRef<HTMLButtonElement | null>(null);
-  const menu = useRef<HTMLUListElement | null>(null);
+  const root = useRef<HTMLDivElement>(null);
+  const triggerElement = useRef<HTMLButtonElement>(null);
+  const menu = useRef<HTMLUListElement>(null);
   const [open, setOpen] = useState(false);
+  const [focusOnOpen, setFocusOnOpen] = useState<'first' | 'last' | 'none'>('none');
+  const enter = useEnterTransition(open, 'mgr-menu');
 
-  /** The menu items that can take focus, in the order they are drawn. */
-  const buttons = (): HTMLButtonElement[] =>
+  useClickOutside(root, open, () => close(false), triggerElement);
+
+  const menuButtons = (): HTMLButtonElement[] =>
     Array.from(menu.current?.querySelectorAll<HTMLButtonElement>('[role="menuitem"]:not([disabled])') ?? []);
 
-  const close = useCallback((returnFocus = true) => {
-    setOpen(false);
-    if (returnFocus) triggerRef.current?.focus();
-  }, []);
+  useEffect(() => {
+    if (!open) return;
+    const buttons = menuButtons();
+    if (focusOnOpen === 'first') buttons[0]?.focus();
+    if (focusOnOpen === 'last') buttons[buttons.length - 1]?.focus();
+    setFocusOnOpen('none');
+  }, [open, focusOnOpen]);
 
-  useClickOutside(root, open, () => close(false), triggerRef);
-
-  const openMenu = (focusFirst: boolean): void => {
+  function openMenu(focus: 'first' | 'last' | 'none'): void {
+    if (open) return;
     setOpen(true);
-    if (focusFirst) {
-      // After the list is in the DOM: those buttons do not exist before this paint.
-      window.setTimeout(() => buttons()[0]?.focus(), 0);
-    }
-  };
+    setFocusOnOpen(focus);
+  }
 
-  const moveFocus = (index: number): void => {
-    const list = buttons();
-    if (list.length === 0) return;
-    list[(index + list.length) % list.length]?.focus();
-  };
+  function close(returnFocus = true): void {
+    if (!open) return;
+    setOpen(false);
+    if (returnFocus) triggerElement.current?.focus();
+  }
 
-  const onMenuKeydown = (event: KeyboardEvent<HTMLUListElement>): void => {
-    const list = buttons();
-    const current = list.indexOf(document.activeElement as HTMLButtonElement);
+  function moveFocus(index: number): void {
+    const buttons = menuButtons();
+    if (buttons.length === 0) return;
+    const next = (index + buttons.length) % buttons.length;
+    buttons[next]?.focus();
+  }
+
+  function onMenuKeydown(event: KeyboardEvent<HTMLUListElement>): void {
+    const buttons = menuButtons();
+    const current = buttons.indexOf(document.activeElement as HTMLButtonElement);
     switch (event.key) {
       case 'ArrowDown':
         event.preventDefault();
@@ -72,7 +92,7 @@ export function MgrMenu({
         break;
       case 'End':
         event.preventDefault();
-        moveFocus(list.length - 1);
+        moveFocus(buttons.length - 1);
         break;
       case 'Escape':
         event.preventDefault();
@@ -81,44 +101,43 @@ export function MgrMenu({
       case 'Tab':
         close(false);
         break;
-      default:
-        break;
     }
-  };
+  }
 
-  const choose = (item: MenuItem): void => {
+  function choose(item: MenuItem): void {
     if (item.disabled) return;
     onSelect?.(item.id);
     close();
-  };
+  }
 
-  const onTriggerKeydown = (event: KeyboardEvent<HTMLButtonElement>): void => {
-    if ((event.key === 'ArrowDown' || event.key === 'Enter' || event.key === ' ') && !open) {
-      event.preventDefault();
-      openMenu(true);
+  function onTriggerKeydown(event: KeyboardEvent<HTMLButtonElement>): void {
+    if (event.key === 'ArrowDown' || event.key === 'Enter' || event.key === ' ') {
+      if (!open) {
+        event.preventDefault();
+        openMenu('first');
+      }
     }
     if (event.key === 'ArrowUp' && !open) {
       event.preventDefault();
-      openMenu(false);
-      window.setTimeout(() => moveFocus(buttons().length - 1), 0);
+      openMenu('last');
     }
-  };
+  }
 
   return (
     <div ref={root} className={cx('mgr-menu', className)}>
       <button
-        ref={triggerRef}
+        ref={triggerElement}
         className="mgr-menu__trigger"
         type="button"
         aria-haspopup="menu"
         aria-expanded={open}
-        onClick={() => (open ? close() : openMenu(true))}
+        onClick={() => (open ? close() : openMenu('first'))}
         onKeyDown={onTriggerKeydown}
       >
         {trigger ?? (
           <>
             {label}
-            {hideChevron ? null : (
+            {!hideChevron && (
               <svg className="mgr-menu__chevron" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
                 <path d="M4 6.5 8 10.5 12 6.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
               </svg>
@@ -127,11 +146,16 @@ export function MgrMenu({
         )}
       </button>
 
-      {open ? (
-        <ul ref={menu} className={cx('mgr-menu__list', `mgr-menu__list--${align}`)} role="menu" onKeyDown={onMenuKeydown}>
+      {open && (
+        <ul
+          ref={menu}
+          className={cx('mgr-menu__list', `mgr-menu__list--${align}`, enter)}
+          role="menu"
+          onKeyDown={onMenuKeydown}
+        >
           {items.map((item) => (
             <Fragment key={item.id}>
-              {item.separatorBefore ? <li className="mgr-menu__separator" role="separator" /> : null}
+              {item.separatorBefore && <li className="mgr-menu__separator" role="separator" />}
               <li role="none">
                 <button
                   className={cx('mgr-menu__item', item.danger && 'mgr-menu__item--danger')}
@@ -147,7 +171,7 @@ export function MgrMenu({
             </Fragment>
           ))}
         </ul>
-      ) : null}
+      )}
     </div>
   );
 }

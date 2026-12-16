@@ -1,10 +1,13 @@
-import { useRef, useState, type HTMLAttributes } from 'react';
-import type { UploadFileState } from '../types';
+import { useRef, useState, type ChangeEvent, type DragEvent, type ReactNode } from 'react';
 import { cx } from '../internal/cx';
 import { useField } from '../internal/field';
-import { useControlId } from '../internal/state';
+import { useMgrId } from '../internal/ids';
+import type { UploadFileState } from '../types';
+import '../styles/parts.css';
+import '../styles/MgrUpload.css';
 
-export interface MgrUploadProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange'> {
+export interface MgrUploadProps {
+  id?: string;
   accept?: string;
   multiple?: boolean;
   /** Per-file ceiling in megabytes. A file over it is named, not silently dropped. */
@@ -16,6 +19,8 @@ export interface MgrUploadProps extends Omit<HTMLAttributes<HTMLDivElement>, 'on
   browseLabel?: string;
   onChange?: (files: File[]) => void;
   onReject?: (files: UploadFileState[]) => void;
+  className?: string;
+  children?: ReactNode;
 }
 
 function formatSize(bytes: number): string {
@@ -24,6 +29,14 @@ function formatSize(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
+/**
+ * A drop area that never swallows a file without saying why.
+ *
+ * A file over the limit or of the wrong type is listed with its reason and sent
+ * to `onReject`; the ones that pass go to `onChange`. The native `<input
+ * type="file">` covers the whole zone, so the whole zone is clickable and
+ * keyboard-reachable without a second control.
+ */
 export function MgrUpload({
   id,
   accept,
@@ -36,66 +49,72 @@ export function MgrUpload({
   onChange,
   onReject,
   className,
-  ...rest
 }: MgrUploadProps) {
-  const generated = useControlId();
+  const generated = useMgrId();
   const field = useField(`${generated}-upload`);
-  /** Inside an MgrFormField the field owns the id, so its <label for> points here. */
   const inputId = id ?? field.id;
   const isInvalid = invalid || field.invalid;
-
   const [entries, setEntries] = useState<UploadFileState[]>([]);
   const [dragging, setDragging] = useState(false);
-  const input = useRef<HTMLInputElement | null>(null);
+  const input = useRef<HTMLInputElement>(null);
 
   const acceptedTypes = (accept ?? '')
     .split(',')
     .map((type) => type.trim())
     .filter(Boolean);
 
-  const matchesAccept = (file: File): boolean => {
+  function matchesAccept(file: File): boolean {
     if (acceptedTypes.length === 0) return true;
     return acceptedTypes.some((rule) => {
       if (rule.startsWith('.')) return file.name.toLowerCase().endsWith(rule.toLowerCase());
       if (rule.endsWith('/*')) return file.type.startsWith(rule.slice(0, -1));
       return file.type === rule;
     });
-  };
+  }
 
-  const add = (list: FileList | null): void => {
+  function add(list: FileList | null): void {
     if (!list || disabled) return;
-    const incoming = Array.from(list);
     const accepted: File[] = [];
     const rejected: UploadFileState[] = [];
     const next: UploadFileState[] = [...entries];
 
-    for (const file of incoming) {
+    Array.from(list).forEach((file) => {
       if (file.size > maxSizeMb * 1024 * 1024) {
         const entry: UploadFileState = { file, status: 'rejected', reason: `Larger than ${maxSizeMb} MB` };
         rejected.push(entry);
         next.push(entry);
-        continue;
+        return;
       }
       if (!matchesAccept(file)) {
         const entry: UploadFileState = { file, status: 'rejected', reason: 'Not an accepted file type' };
         rejected.push(entry);
         next.push(entry);
-        continue;
+        return;
       }
       accepted.push(file);
       next.push({ file, status: 'ready' });
-    }
+    });
 
     setEntries(next);
     if (rejected.length > 0) onReject?.(rejected);
     if (accepted.length > 0) onChange?.(accepted);
-  };
+  }
+
+  function onInput(event: ChangeEvent<HTMLInputElement>): void {
+    add(event.target.files);
+    if (input.current) input.current.value = '';
+  }
+
+  function onDrop(event: DragEvent<HTMLDivElement>): void {
+    setDragging(false);
+    add(event.dataTransfer?.files ?? null);
+  }
 
   const list = entries.filter((entry) => entry.status === 'ready');
-  const rejected = entries.filter((entry) => entry.status === 'rejected');
+  const rejectedEntries = entries.filter((entry) => entry.status === 'rejected');
 
   return (
-    <div className={cx('mgr-upload', className)} {...rest}>
+    <div className={cx('mgr-upload', className)}>
       <div
         className={cx(
           'mgr-upload__zone',
@@ -112,8 +131,7 @@ export function MgrUpload({
         }}
         onDrop={(event) => {
           event.preventDefault();
-          setDragging(false);
-          add(event.dataTransfer?.files ?? null);
+          onDrop(event);
         }}
       >
         <input
@@ -127,10 +145,7 @@ export function MgrUpload({
           aria-invalid={isInvalid || undefined}
           aria-labelledby={field.present ? undefined : `${generated}-title`}
           aria-describedby={field.describedBy}
-          onChange={(event) => {
-            add(event.target.files);
-            if (input.current) input.current.value = '';
-          }}
+          onChange={onInput}
         />
         <svg className="mgr-upload__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <path
@@ -145,10 +160,10 @@ export function MgrUpload({
         <p id={`${generated}-title`} className="mgr-upload__title">
           Drop files here, or <span className="mgr-upload__browse">{browseLabel}</span>
         </p>
-        {hint ? <p className="mgr-upload__hint">{hint}</p> : null}
+        {hint && <p className="mgr-upload__hint">{hint}</p>}
       </div>
 
-      {list.length > 0 ? (
+      {list.length > 0 && (
         <ul className="mgr-upload__list">
           {list.map((entry) => (
             <li key={`${entry.file.name}-${entry.file.size}`} className="mgr-upload__item">
@@ -161,25 +176,19 @@ export function MgrUpload({
                 onClick={() => setEntries((current) => current.filter((item) => item !== entry))}
               >
                 <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-                  <path
-                    d="M4.5 4.5 11.5 11.5M11.5 4.5 4.5 11.5"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                  />
+                  <path d="M4.5 4.5 11.5 11.5M11.5 4.5 4.5 11.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
                 </svg>
               </button>
             </li>
           ))}
         </ul>
-      ) : null}
+      )}
 
-      {rejected.length > 0 ? (
+      {rejectedEntries.length > 0 && (
         <p className="mgr-error" role="alert">
-          {rejected.map((entry) => `${entry.file.name}: ${entry.reason}`).join('. ')}
+          {rejectedEntries.map((entry) => `${entry.file.name}: ${entry.reason}`).join('. ')}
         </p>
-      ) : null}
+      )}
     </div>
   );
 }

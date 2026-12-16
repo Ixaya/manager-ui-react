@@ -6,19 +6,25 @@
     "moduleResolution": "bundler",
     "jsx": "react-jsx",
     "strict": true,
+    "noImplicitAny": true,
     "noUncheckedIndexedAccess": true,
     "exactOptionalPropertyTypes": false,
-    "noImplicitOverride": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "resolveJsonModule": true,
     "isolatedModules": true,
     "verbatimModuleSyntax": true,
-    "skipLibCheck": true,
-    "resolveJsonModule": true,
-    "declaration": false,
     "noEmit": true,
-    "types": ["node"]
+    "types": ["vitest/globals"],
+    "baseUrl": ".",
+    "paths": {
+      "@ixaya/manager-ui-react": ["./src/index.ts"]
+    }
   },
-  "include": ["src", "tests", "gallery/src", "vite.config.ts", "gallery/vite.config.ts", "vitest.config.ts"]
+  "include": ["src", "tests", "gallery/src"],
+  "exclude": ["node_modules", "dist"]
 }

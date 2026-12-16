@@ -1,10 +1,11 @@
-import { Fragment, type HTMLAttributes } from 'react';
-import type { BadgeTone, ModuleManifest } from '../types';
-import { cx } from '../internal/cx';
+import { Fragment } from 'react';
 import { MgrBadge } from './MgrBadge';
 import { MgrButton } from './MgrButton';
+import type { BadgeTone, ModuleManifest } from '../types';
+import '../styles/parts.css';
+import '../styles/MgrModuleCard.css';
 
-export interface MgrModuleCardProps extends Omit<HTMLAttributes<HTMLElement>, 'onToggle'> {
+export interface MgrModuleCardProps {
   module: ModuleManifest;
   /** Whether this person may change the module state. */
   canManage?: boolean;
@@ -12,6 +13,7 @@ export interface MgrModuleCardProps extends Omit<HTMLAttributes<HTMLElement>, 'o
   busy?: boolean;
   onToggle?: (name: string, next: boolean) => void;
   onOpen?: (name: string) => void;
+  className?: string;
 }
 
 const TONES: Record<string, BadgeTone> = {
@@ -30,21 +32,13 @@ const TONES: Record<string, BadgeTone> = {
  * version — it inherits the framework's — so the card omits the field instead of
  * printing an empty line.
  */
-export function MgrModuleCard({
-  module,
-  canManage = false,
-  busy = false,
-  onToggle,
-  onOpen,
-  className,
-  ...rest
-}: MgrModuleCardProps) {
+export function MgrModuleCard({ module, canManage = false, busy = false, onToggle, onOpen, className }: MgrModuleCardProps) {
   const tone = TONES[module.state] ?? 'neutral';
   const ports = Object.entries(module.provides ?? {});
   const isOn = module.state === 'enabled';
 
   return (
-    <article className={cx('mgr-module', `mgr-module--${module.state}`, className)} {...rest}>
+    <article className={['mgr-module', `mgr-module--${module.state}`, className].filter(Boolean).join(' ')}>
       <header className="mgr-module__head">
         <div className="mgr-module__id">
           <h3 className="mgr-module__title">{module.title}</h3>
@@ -54,14 +48,14 @@ export function MgrModuleCard({
               ·
             </span>
             <span>contract {module.contract}</span>
-            {module.version ? (
+            {module.version && (
               <>
                 <span className="mgr-module__sep" aria-hidden="true">
                   ·
                 </span>
                 <span>{module.version}</span>
               </>
-            ) : null}
+            )}
             <span className="mgr-module__sep" aria-hidden="true">
               ·
             </span>
@@ -75,11 +69,9 @@ export function MgrModuleCard({
 
       <p className="mgr-module__description">{module.description}</p>
 
-      {module.state === 'invalid' && module.stateDetail ? (
-        <p className="mgr-module__problem">{module.stateDetail}</p>
-      ) : null}
+      {module.state === 'invalid' && module.stateDetail && <p className="mgr-module__problem">{module.stateDetail}</p>}
 
-      {ports.length > 0 ? (
+      {ports.length > 0 && (
         <dl className="mgr-module__ports">
           {ports.map(([port, connections]) => (
             <Fragment key={port}>
@@ -88,7 +80,7 @@ export function MgrModuleCard({
             </Fragment>
           ))}
         </dl>
-      ) : null}
+      )}
 
       <footer className="mgr-module__foot">
         {module.permission ? (
@@ -100,12 +92,7 @@ export function MgrModuleCard({
         )}
 
         <div className="mgr-module__actions">
-          <MgrButton
-            variant="ghost"
-            size="sm"
-            disabled={module.state === 'invalid'}
-            onClick={() => onOpen?.(module.name)}
-          >
+          <MgrButton variant="ghost" size="sm" disabled={module.state === 'invalid'} onClick={() => onOpen?.(module.name)}>
             Open
           </MgrButton>
           {canManage ? (

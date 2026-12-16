@@ -1,50 +1,52 @@
-import { jsx as r, jsxs as n, Fragment as t } from "react/jsx-runtime";
-import { c as v } from "../chunks/cx-CcykAxZN.js";
-import { MgrBadge as f } from "./MgrBadge.js";
-import { MgrButton as y } from "./MgrButton.js";
-import { MgrState as S } from "./MgrState.js";
-function k({
+import { jsx as r, jsxs as n, Fragment as i } from "react/jsx-runtime";
+import { MgrBadge as N } from "./MgrBadge.js";
+import { MgrButton as v } from "./MgrButton.js";
+import { MgrState as f } from "./MgrState.js";
+/* empty css                       */
+function T({
   sessions: a,
   revoking: c = null,
-  canRevoke: m = !0,
-  state: i = "ready",
-  error: d = null,
+  canRevoke: d = !0,
+  state: s = "ready",
+  error: m = null,
   locale: o,
   onRevoke: h,
   onStateAction: _,
-  className: p,
-  ...g
+  className: p
 }) {
-  const s = i === "ready" && a.length === 0 ? "empty" : i, u = new Intl.DateTimeFormat(o, { dateStyle: "medium", timeStyle: "short" }), N = (e) => {
+  const t = s === "ready" && a.length === 0 ? "empty" : s, g = new Intl.DateTimeFormat(o, { dateStyle: "medium", timeStyle: "short" });
+  function u(e) {
     const l = new Date(e);
-    return Number.isNaN(l.getTime()) ? e : u.format(l);
-  };
-  return /* @__PURE__ */ r("div", { className: v("mgr-sessions", p), ...g, children: s !== "ready" ? /* @__PURE__ */ r(S, { variant: s, error: d, dense: !0, onAction: _ }) : /* @__PURE__ */ r("ul", { className: "mgr-sessions__list", children: a.map((e) => /* @__PURE__ */ n("li", { className: "mgr-sessions__row", children: [
+    return Number.isNaN(l.getTime()) ? e : g.format(l);
+  }
+  return /* @__PURE__ */ r("div", { className: ["mgr-sessions", p].filter(Boolean).join(" "), children: t !== "ready" ? /* @__PURE__ */ r(f, { variant: t, error: m, dense: !0, onAction: _ }) : /* @__PURE__ */ r("ul", { className: "mgr-sessions__list", children: a.map((e) => /* @__PURE__ */ n("li", { className: "mgr-sessions__row", children: [
     /* @__PURE__ */ n("div", { className: "mgr-sessions__where", children: [
       /* @__PURE__ */ n("p", { className: "mgr-sessions__device", children: [
         e.device,
-        e.current ? /* @__PURE__ */ r(f, { tone: "info", children: "This device" }) : null
+        e.current && /* @__PURE__ */ r(N, { tone: "info", children: "This device" })
       ] }),
       /* @__PURE__ */ n("p", { className: "mgr-sessions__detail", children: [
-        e.browser ? /* @__PURE__ */ r("span", { children: e.browser }) : null,
-        e.os ? /* @__PURE__ */ r("span", { className: "mgr-sessions__sep", "aria-hidden": "true", children: "·" }) : null,
-        e.os ? /* @__PURE__ */ r("span", { children: e.os }) : null,
-        e.ip ? /* @__PURE__ */ n(t, { children: [
+        e.browser && /* @__PURE__ */ r("span", { children: e.browser }),
+        e.os && /* @__PURE__ */ n(i, { children: [
+          /* @__PURE__ */ r("span", { className: "mgr-sessions__sep", "aria-hidden": "true", children: "·" }),
+          /* @__PURE__ */ r("span", { children: e.os })
+        ] }),
+        e.ip && /* @__PURE__ */ n(i, { children: [
           /* @__PURE__ */ r("span", { className: "mgr-sessions__sep", "aria-hidden": "true", children: "·" }),
           /* @__PURE__ */ r("span", { className: "mgr-sessions__mono", children: e.ip })
-        ] }) : null,
-        e.location ? /* @__PURE__ */ n(t, { children: [
+        ] }),
+        e.location && /* @__PURE__ */ n(i, { children: [
           /* @__PURE__ */ r("span", { className: "mgr-sessions__sep", "aria-hidden": "true", children: "·" }),
           /* @__PURE__ */ r("span", { children: e.location })
-        ] }) : null
+        ] })
       ] })
     ] }),
     /* @__PURE__ */ r("p", { className: "mgr-sessions__seen", children: /* @__PURE__ */ n("time", { dateTime: e.lastSeen, children: [
       "Last active ",
-      N(e.lastSeen)
+      u(e.lastSeen)
     ] }) }),
-    /* @__PURE__ */ r("div", { className: "mgr-sessions__action", children: m && !e.current ? /* @__PURE__ */ r(
-      y,
+    /* @__PURE__ */ r("div", { className: "mgr-sessions__action", children: d && !e.current ? /* @__PURE__ */ r(
+      v,
       {
         variant: "secondary",
         size: "sm",
@@ -57,5 +59,6 @@ function k({
   ] }, e.id)) }) });
 }
 export {
-  k as MgrSessionList
+  T as MgrSessionList
 };
+//# sourceMappingURL=MgrSessionList.js.map

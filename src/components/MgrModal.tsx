@@ -1,29 +1,44 @@
-import { useCallback, useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import type { ControlSize } from '../types';
+import { cx } from '../internal/cx';
 import { useFocusTrap } from '../internal/useFocusTrap';
-import { useControlId } from '../internal/state';
+import { useEnterTransition } from '../internal/useEnterTransition';
+import { useMgrId } from '../internal/ids';
+import '../styles/parts.css';
+import '../styles/MgrModal.css';
 
 export interface MgrModalProps {
   title: string;
   description?: string;
-  size?: ControlSize;
+  size?: 'sm' | 'md' | 'lg';
   /** A modal that cannot be dismissed is a modal that traps people. Keep it true. */
   dismissible?: boolean;
   closeLabel?: string;
-  /** Replaces `v-model`: the host owns whether the dialog is up. */
+  /** `v-model` in Vue: `open` + `onClose`. */
   open?: boolean;
   onClose?: () => void;
-  footer?: ReactNode;
+  /** Vue's default slot. */
   children?: ReactNode;
+  /** Vue's `#footer` slot. */
+  footer?: ReactNode;
+  className?: string;
 }
 
-const WIDTH: Record<ControlSize, string> = {
+const WIDTH: Record<NonNullable<MgrModalProps['size']>, string> = {
   sm: 'var(--mgr-size-modal-sm)',
   md: 'var(--mgr-size-modal-md)',
   lg: 'var(--mgr-size-modal-lg)',
 };
 
+/**
+ * A dialog that behaves: focus enters the panel (not the close button), Tab
+ * cannot leave, Escape closes it, focus returns to whatever opened it, and the
+ * page behind stops scrolling.
+ *
+ * `dismissible={false}` removes the close button and the Escape and backdrop
+ * exits at once — a dialog that can be dismissed in one path and not another is
+ * the worst of both.
+ */
 export function MgrModal({
   title,
   description = '',
@@ -32,31 +47,35 @@ export function MgrModal({
   closeLabel = 'Close',
   open = false,
   onClose,
-  footer,
   children,
+  footer,
+  className,
 }: MgrModalProps) {
-  const generated = useControlId();
-  const panel = useRef<HTMLDivElement | null>(null);
+  const generated = useMgrId();
+  const panel = useRef<HTMLDivElement>(null);
+  const enter = useEnterTransition(open, 'mgr-fade');
   useFocusTrap(panel, open);
 
-  const close = useCallback(() => {
+  function close(): void {
     if (!dismissible) return;
     onClose?.();
-  }, [dismissible, onClose]);
+  }
 
   useEffect(() => {
-    if (!open) return undefined;
-    const onKeydown = (event: KeyboardEvent): void => {
-      if (event.key === 'Escape') close();
-    };
+    if (!open || typeof document === 'undefined') return;
+    function onKeydown(event: KeyboardEvent): void {
+      if (event.key !== 'Escape') return;
+      if (!dismissible) return;
+      onClose?.();
+    }
     document.addEventListener('keydown', onKeydown);
     return () => document.removeEventListener('keydown', onKeydown);
-  }, [open, close]);
+  }, [open, dismissible, onClose]);
 
   if (!open || typeof document === 'undefined') return null;
 
   return createPortal(
-    <div className="mgr-modal" onClick={(event) => (event.target === event.currentTarget ? close() : undefined)}>
+    <div className={cx('mgr-modal', enter, className)} onClick={(event) => event.target === event.currentTarget && close()}>
       <div
         ref={panel}
         className="mgr-modal__panel"
@@ -72,24 +91,24 @@ export function MgrModal({
             <h2 id={`${generated}-title`} className="mgr-modal__title">
               {title}
             </h2>
-            {description ? (
+            {description && (
               <p id={`${generated}-description`} className="mgr-modal__description">
                 {description}
               </p>
-            ) : null}
+            )}
           </div>
-          {dismissible ? (
+          {dismissible && (
             <button className="mgr-modal__close" type="button" aria-label={closeLabel} onClick={close}>
               <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
                 <path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
               </svg>
             </button>
-          ) : null}
+          )}
         </header>
 
         <div className="mgr-modal__body">{children}</div>
 
-        {footer ? <footer className="mgr-modal__footer">{footer}</footer> : null}
+        {footer && <footer className="mgr-modal__footer">{footer}</footer>}
       </div>
     </div>,
     document.body,

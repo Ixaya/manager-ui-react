@@ -1,63 +1,67 @@
-import { jsxs as u, jsx as i } from "react/jsx-runtime";
-import { useRef as N } from "react";
-import { c as f } from "../chunks/cx-CcykAxZN.js";
-import { u as w, a as I } from "../chunks/state-D-mntTxf.js";
-function D({ tabs: d, label: g = "", value: p, defaultValue: h, onChange: _, children: s, className: x }) {
-  const l = w(), [a, $] = I(p, h ?? "", _), c = N([]), m = (e, t, n = !0) => {
-    e.disabled || ($(e.id), n && c.current[t]?.focus());
-  }, v = (e) => {
-    const t = d.map((r, y) => ({ tab: r, index: y })).filter((r) => !r.tab.disabled);
-    if (t.length === 0) return;
-    const n = Math.max(
+import { jsxs as f, jsx as d } from "react/jsx-runtime";
+import { useRef as $ } from "react";
+import { c as u } from "../chunks/cx-BFx_MIdH.js";
+import { u as y } from "../chunks/ids-FY3T39z9.js";
+/* empty css                       */
+function A({ tabs: l, value: c, onChange: g, label: p = "", className: h, children: s }) {
+  const i = y(), m = $([]), r = l.map((e, t) => ({ tab: e, index: t })).filter((e) => !e.tab.disabled);
+  function b(e, t, a = !0) {
+    e.disabled || (g?.(e.id), a && requestAnimationFrame(() => m.current[t]?.focus()));
+  }
+  function _(e) {
+    if (r.length === 0) return;
+    const t = Math.max(
       0,
-      t.findIndex((r) => r.tab.id === a)
-    ), b = {
-      ArrowRight: (n + 1) % t.length,
-      ArrowLeft: (n - 1 + t.length) % t.length,
+      r.findIndex((x) => x.tab.id === c)
+    ), a = {
+      ArrowRight: (t + 1) % r.length,
+      ArrowLeft: (t - 1 + r.length) % r.length,
       Home: 0,
-      End: t.length - 1
+      End: r.length - 1
     };
-    if (!(e.key in b)) return;
+    if (!(e.key in a)) return;
     e.preventDefault();
-    const o = t[b[e.key] ?? 0];
-    o && m(o.tab, o.index);
-  };
-  return /* @__PURE__ */ u("div", { className: f("mgr-tabs", x), children: [
-    /* @__PURE__ */ i("div", { className: "mgr-tabs__list", role: "tablist", "aria-label": g || void 0, onKeyDown: v, children: d.map((e, t) => /* @__PURE__ */ u(
+    const o = r[a[e.key] ?? 0];
+    o && b(o.tab, o.index);
+  }
+  const n = c;
+  return /* @__PURE__ */ f("div", { className: u("mgr-tabs", h), children: [
+    /* @__PURE__ */ d("div", { className: "mgr-tabs__list", role: "tablist", "aria-label": p || void 0, onKeyDown: _, children: l.map((e, t) => /* @__PURE__ */ f(
       "button",
       {
-        ref: (n) => {
-          c.current[t] = n;
+        ref: (a) => {
+          m.current[t] = a;
         },
-        id: `${l}-tab-${e.id}`,
-        className: f("mgr-tabs__tab", e.id === a && "mgr-tabs__tab--current"),
+        id: `${i}-tab-${e.id}`,
+        className: u("mgr-tabs__tab", e.id === n && "mgr-tabs__tab--current"),
         type: "button",
         role: "tab",
-        "aria-selected": e.id === a,
-        "aria-controls": `${l}-panel-${e.id}`,
-        tabIndex: e.id === a ? 0 : -1,
+        "aria-selected": e.id === n,
+        "aria-controls": `${i}-panel-${e.id}`,
+        tabIndex: e.id === n ? 0 : -1,
         disabled: e.disabled,
-        onClick: () => m(e, t, !1),
+        onClick: () => b(e, t, !1),
         children: [
           e.label,
-          e.badge !== void 0 ? /* @__PURE__ */ i("span", { className: "mgr-tabs__badge", children: e.badge }) : null
+          e.badge !== void 0 && /* @__PURE__ */ d("span", { className: "mgr-tabs__badge", children: e.badge })
         ]
       },
       e.id
     )) }),
-    /* @__PURE__ */ i(
+    /* @__PURE__ */ d(
       "div",
       {
-        id: `${l}-panel-${a}`,
+        id: `${i}-panel-${n}`,
         className: "mgr-tabs__panel",
         role: "tabpanel",
-        "aria-labelledby": `${l}-tab-${a}`,
+        "aria-labelledby": `${i}-tab-${n}`,
         tabIndex: 0,
-        children: typeof s == "function" ? s(a) : s
+        children: typeof s == "function" ? s(n) : s
       }
     )
   ] });
 }
 export {
-  D as MgrTabs
+  A as MgrTabs
 };
+//# sourceMappingURL=MgrTabs.js.map

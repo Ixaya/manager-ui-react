@@ -1,70 +1,61 @@
-import { jsxs as B, jsx as a } from "react/jsx-runtime";
-import { forwardRef as F } from "react";
-import { c as O } from "../chunks/cx-CcykAxZN.js";
-import { u as P } from "../chunks/field-D0kr0Aqx.js";
-import { u as R, a as V } from "../chunks/state-D-mntTxf.js";
-const H = F(function({
-  type: l = "text",
-  size: o = "md",
-  id: u,
-  name: m,
-  placeholder: c,
-  autocomplete: p,
-  disabled: e = !1,
-  readonly: v = !1,
-  invalid: f = !1,
-  numeric: g = !1,
-  prefix: r,
-  suffix: n,
-  prefixNode: t,
-  suffixNode: s,
-  value: h,
-  defaultValue: _,
-  onChange: x,
-  className: I,
-  style: b,
-  ...C
-}, y) {
-  const j = R(), i = P(`${j}-input`), [q, M] = V(h, _ ?? "", x), N = u ?? i.id, d = f || i.invalid, S = r !== void 0 || t !== void 0, $ = n !== void 0 || s !== void 0;
-  return /* @__PURE__ */ B(
+import { jsxs as I, jsx as r } from "react/jsx-runtime";
+import { c as N } from "../chunks/cx-BFx_MIdH.js";
+import { u as x } from "../chunks/field-DMYDqTvq.js";
+import { u as y } from "../chunks/ids-FY3T39z9.js";
+/* empty css                       */
+function B({
+  type: t = "text",
+  size: s = "md",
+  id: l,
+  value: u,
+  onChange: m,
+  autocomplete: o,
+  readonly: p = !1,
+  numeric: c = !1,
+  prefix: a,
+  suffix: e,
+  invalid: g = !1,
+  className: v,
+  style: f,
+  ...n
+}) {
+  const h = y(), i = x(`${h}-input`), _ = l ?? i.id, d = g || i.invalid;
+  return /* @__PURE__ */ I(
     "div",
     {
-      className: O(
+      className: N(
         "mgr-input",
-        `mgr-input--${o}`,
+        `mgr-input--${s}`,
         d && "mgr-input--invalid",
-        e && "mgr-input--disabled",
-        g && "mgr-input--numeric",
-        I
+        n.disabled && "mgr-input--disabled",
+        c && "mgr-input--numeric",
+        v
       ),
-      style: b,
+      style: f,
       children: [
-        S ? /* @__PURE__ */ a("span", { className: "mgr-input__affix", "aria-hidden": "true", children: t ?? r }) : null,
-        /* @__PURE__ */ a(
+        a != null && /* @__PURE__ */ r("span", { className: "mgr-input__affix", "aria-hidden": "true", children: a }),
+        /* @__PURE__ */ r(
           "input",
           {
-            ref: y,
-            id: N,
-            value: q ?? "",
-            onChange: (w) => M(w.target.value),
+            ...n,
+            id: _,
             className: "mgr-input__native",
-            type: l,
-            name: m,
-            placeholder: c,
-            autoComplete: p,
-            disabled: e,
-            readOnly: v,
+            type: t,
+            value: u ?? "",
+            onChange: (b) => m?.(b.target.value),
+            autoComplete: o,
+            readOnly: p,
             "aria-invalid": d || void 0,
             "aria-describedby": i.describedBy,
-            "aria-required": i.required || void 0,
-            ...C
+            "aria-required": i.required || void 0
           }
         ),
-        $ ? /* @__PURE__ */ a("span", { className: "mgr-input__affix", "aria-hidden": "true", children: s ?? n }) : null
+        e != null && /* @__PURE__ */ r("span", { className: "mgr-input__affix", "aria-hidden": "true", children: e })
       ]
     }
   );
-});
+}
 export {
-  H as MgrInput
+  B as MgrInput
 };
+//# sourceMappingURL=MgrInput.js.map

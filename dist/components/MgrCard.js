@@ -1,37 +1,39 @@
-import { jsxs as d, jsx as r, Fragment as o } from "react/jsx-runtime";
-import { c as N } from "../chunks/cx-CcykAxZN.js";
-function t({
+import { jsxs as d, jsx as r, Fragment as h } from "react/jsx-runtime";
+import { c as N } from "../chunks/cx-BFx_MIdH.js";
+/* empty css                       */
+function v({
   title: a = "",
   subtitle: c = "",
   padding: n = "md",
-  interactive: s = !1,
-  header: l,
+  interactive: l = !1,
+  header: m,
   actions: e,
-  footer: m,
+  footer: s,
   className: i,
-  children: _,
-  ...g
+  children: o,
+  ..._
 }) {
-  const h = !!(a || c || l || e);
+  const g = !!(a || c || m || e);
   return /* @__PURE__ */ d(
     "section",
     {
-      className: N("mgr-card", s && "mgr-card--interactive", n === "none" && "mgr-card--flush", i),
-      ...g,
+      ..._,
+      className: N("mgr-card", l && "mgr-card--interactive", n === "none" && "mgr-card--flush", i),
       children: [
-        h ? /* @__PURE__ */ d("header", { className: "mgr-card__header", children: [
-          /* @__PURE__ */ r("div", { className: "mgr-card__heading", children: l ?? /* @__PURE__ */ d(o, { children: [
-            a ? /* @__PURE__ */ r("h3", { className: "mgr-card__title", children: a }) : null,
-            c ? /* @__PURE__ */ r("p", { className: "mgr-card__subtitle", children: c }) : null
+        g && /* @__PURE__ */ d("header", { className: "mgr-card__header", children: [
+          /* @__PURE__ */ r("div", { className: "mgr-card__heading", children: m ?? /* @__PURE__ */ d(h, { children: [
+            a && /* @__PURE__ */ r("h3", { className: "mgr-card__title", children: a }),
+            c && /* @__PURE__ */ r("p", { className: "mgr-card__subtitle", children: c })
           ] }) }),
-          e ? /* @__PURE__ */ r("div", { className: "mgr-card__actions", children: e }) : null
-        ] }) : null,
-        /* @__PURE__ */ r("div", { className: "mgr-card__body", children: _ }),
-        m ? /* @__PURE__ */ r("footer", { className: "mgr-card__footer", children: m }) : null
+          e && /* @__PURE__ */ r("div", { className: "mgr-card__actions", children: e })
+        ] }),
+        /* @__PURE__ */ r("div", { className: "mgr-card__body", children: o }),
+        s && /* @__PURE__ */ r("footer", { className: "mgr-card__footer", children: s })
       ]
     }
   );
 }
 export {
-  t as MgrCard
+  v as MgrCard
 };
+//# sourceMappingURL=MgrCard.js.map

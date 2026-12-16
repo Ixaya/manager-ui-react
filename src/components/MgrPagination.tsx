@@ -1,8 +1,9 @@
-import type { HTMLAttributes } from 'react';
 import { cx } from '../internal/cx';
 import { MgrSelect } from './MgrSelect';
+import '../styles/parts.css';
+import '../styles/MgrPagination.css';
 
-export interface MgrPaginationProps extends HTMLAttributes<HTMLElement> {
+export interface MgrPaginationProps {
   page: number;
   pageSize: number;
   total: number;
@@ -13,22 +14,23 @@ export interface MgrPaginationProps extends HTMLAttributes<HTMLElement> {
   label?: string;
   onPageChange?: (page: number) => void;
   onPageSizeChange?: (size: number) => void;
+  className?: string;
 }
 
 /**
  * A window of page buttons that never lies about where you are: first, last and
  * a run around the current page, with a gap where pages were skipped.
  */
-function pageWindow(count: number, current: number): Array<number | 'gap'> {
-  if (count <= 7) return Array.from({ length: count }, (_, index) => index + 1);
-  const set = new Set<number>([1, count]);
+function pageWindow(page: number, pageCount: number): Array<number | 'gap'> {
+  if (pageCount <= 7) return Array.from({ length: pageCount }, (_, index) => index + 1);
+  const set = new Set<number>([1, pageCount]);
   for (let offset = -1; offset <= 1; offset += 1) {
-    const candidate = current + offset;
-    if (candidate > 1 && candidate < count) set.add(candidate);
+    const candidate = page + offset;
+    if (candidate > 1 && candidate < pageCount) set.add(candidate);
   }
-  if (current <= 3) [2, 3, 4].forEach((value) => set.add(value));
-  if (current >= count - 2) [count - 1, count - 2, count - 3].forEach((value) => set.add(value));
-  const sorted = [...set].filter((value) => value >= 1 && value <= count).sort((a, b) => a - b);
+  if (page <= 3) [2, 3, 4].forEach((value) => set.add(value));
+  if (page >= pageCount - 2) [pageCount - 1, pageCount - 2, pageCount - 3].forEach((value) => set.add(value));
+  const sorted = [...set].filter((value) => value >= 1 && value <= pageCount).sort((a, b) => a - b);
   const result: Array<number | 'gap'> = [];
   let previous = 0;
   for (const value of sorted) {
@@ -49,52 +51,33 @@ export function MgrPagination({
   onPageChange,
   onPageSizeChange,
   className,
-  ...rest
 }: MgrPaginationProps) {
   const pageCount = Math.max(1, Math.ceil(total / pageSize));
   /** The current size is always offered: a control that shows nothing is worse than none. */
   const sizes = Array.from(new Set([...pageSizes, pageSize])).sort((a, b) => a - b);
   const first = total === 0 ? 0 : (page - 1) * pageSize + 1;
   const last = Math.min(page * pageSize, total);
+  const pages = pageWindow(page, pageCount);
 
-  const go = (next: number): void => {
-    const target = Math.min(Math.max(1, next), pageCount);
-    if (target !== page) onPageChange?.(target);
-  };
-
-  const onSize = (value: string | number | null | undefined): void => {
-    if (value === null || value === undefined || value === '') return;
-    onPageSizeChange?.(Number(value));
-    onPageChange?.(1);
-  };
+  function go(next: number): void {
+    const clamped = Math.min(Math.max(1, next), pageCount);
+    if (clamped !== page) onPageChange?.(clamped);
+  }
 
   return (
-    <nav className={cx('mgr-pagination', className)} aria-label={label} {...rest}>
+    <nav className={cx('mgr-pagination', className)} aria-label={label}>
       <p className="mgr-pagination__count">
         {total > 0 ? `${first}–${last} of ${total} ${noun}` : `0 ${noun}`}
       </p>
 
       <div className="mgr-pagination__pages">
-        <button
-          className="mgr-pagination__step"
-          type="button"
-          aria-label="Previous page"
-          disabled={page <= 1}
-          onClick={() => go(page - 1)}
-        >
+        <button className="mgr-pagination__step" type="button" aria-label="Previous page" disabled={page <= 1} onClick={() => go(page - 1)}>
           <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-            <path
-              d="M9.5 4 5.5 8l4 4"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
+            <path d="M9.5 4 5.5 8l4 4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </button>
 
-        {pageWindow(pageCount, page).map((entry, index) =>
+        {pages.map((entry, index) =>
           entry === 'gap' ? (
             <span key={`gap-${index}`} className="mgr-pagination__gap" aria-hidden="true">
               …
@@ -121,20 +104,21 @@ export function MgrPagination({
           onClick={() => go(page + 1)}
         >
           <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-            <path
-              d="M6.5 4l4 4-4 4"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
+            <path d="M6.5 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </button>
       </div>
 
       <div className="mgr-pagination__size">
-        <MgrSelect value={pageSize} size="sm" aria-label="Rows per page" onChange={onSize}>
+        <MgrSelect
+          size="sm"
+          aria-label="Rows per page"
+          value={pageSize}
+          onChange={(value) => {
+            onPageSizeChange?.(Number(value));
+            onPageChange?.(1);
+          }}
+        >
           {sizes.map((size) => (
             <option key={size} value={size}>
               {size} per page

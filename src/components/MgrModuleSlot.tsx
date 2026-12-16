@@ -1,5 +1,7 @@
+import { createElement, type ReactNode } from 'react';
 import type { ModuleRegistry, ModuleSlotEntry } from '../types';
-import { cx } from '../internal/cx';
+import '../styles/parts.css';
+import '../styles/MgrModuleSlot.css';
 
 export interface MgrModuleSlotProps {
   slot: string;
@@ -24,8 +26,8 @@ const DEFAULT_ORDER = 1000;
  * which module drew it. Entries are sorted by `order` and then by label, so two
  * modules that both say `order: 10` still land in a stable, predictable place.
  *
- * An empty `nav` renders nothing: an empty navigation box is a hole that reads as
- * a failure. An empty `list` says it is empty, because in a content slot the
+ * An empty `nav` renders nothing: an empty navigation box is a hole that reads
+ * as a failure. An empty `list` says it is empty, because in a content slot the
  * absence is the information.
  */
 export function MgrModuleSlot({
@@ -37,18 +39,16 @@ export function MgrModuleSlot({
   onSelect,
   className,
 }: MgrModuleSlotProps) {
-  const declared: ModuleSlotEntry[] = registry?.slots?.[slot] ?? [];
-  const entries = [...declared].sort((left, right) => {
+  const declared = registry?.slots?.[slot] ?? [];
+  const entries: ModuleSlotEntry[] = [...declared].sort((left, right) => {
     const order = (left.order ?? DEFAULT_ORDER) - (right.order ?? DEFAULT_ORDER);
     return order !== 0 ? order : left.label.localeCompare(right.label);
   });
 
   const isNav = variant === 'nav';
-  const classes = cx('mgr-slot', `mgr-slot--${variant}`, className);
-  const badge = (entry: ModuleSlotEntry) =>
-    entry.badge !== undefined ? <span className="mgr-slot__badge">{entry.badge}</span> : null;
+  if (isNav && entries.length === 0) return null;
 
-  const list = (
+  const children: ReactNode = (
     <>
       <ul className="mgr-slot__list">
         {entries.map((entry) => (
@@ -56,17 +56,12 @@ export function MgrModuleSlot({
             {entry.href && !entry.disabled ? (
               <a className="mgr-slot__link" href={entry.href} onClick={() => onSelect?.(entry.id)}>
                 {entry.label}
-                {badge(entry)}
+                {entry.badge !== undefined && <span className="mgr-slot__badge">{entry.badge}</span>}
               </a>
             ) : !entry.href ? (
-              <button
-                className="mgr-slot__link"
-                type="button"
-                disabled={entry.disabled}
-                onClick={() => onSelect?.(entry.id)}
-              >
+              <button className="mgr-slot__link" type="button" disabled={entry.disabled} onClick={() => onSelect?.(entry.id)}>
                 {entry.label}
-                {badge(entry)}
+                {entry.badge !== undefined && <span className="mgr-slot__badge">{entry.badge}</span>}
               </button>
             ) : (
               <span className="mgr-slot__link mgr-slot__link--disabled" aria-disabled="true">
@@ -76,19 +71,16 @@ export function MgrModuleSlot({
           </li>
         ))}
       </ul>
-
-      {entries.length === 0 && emptyText ? <p className="mgr-slot__empty">{emptyText}</p> : null}
+      {entries.length === 0 && emptyText && <p className="mgr-slot__empty">{emptyText}</p>}
     </>
   );
 
-  if (isNav) {
-    if (entries.length === 0) return null;
-    return (
-      <nav className={classes} aria-label={label || slot}>
-        {list}
-      </nav>
-    );
-  }
-
-  return <div className={classes}>{list}</div>;
+  return createElement(
+    isNav ? 'nav' : 'div',
+    {
+      className: ['mgr-slot', `mgr-slot--${variant}`, className].filter(Boolean).join(' '),
+      'aria-label': isNav ? label || slot : undefined,
+    },
+    children,
+  );
 }

@@ -1,77 +1,78 @@
-import { jsxs as i, jsx as t } from "react/jsx-runtime";
-import { c as C } from "../chunks/cx-CcykAxZN.js";
-import { a as D } from "../chunks/state-D-mntTxf.js";
-import { MgrInput as I } from "./MgrInput.js";
-import { MgrTable as k } from "./MgrTable.js";
-function G({
+import { jsxs as s, jsx as r } from "react/jsx-runtime";
+import { MgrInput as L } from "./MgrInput.js";
+import { MgrTable as T } from "./MgrTable.js";
+/* empty css                       */
+function I({
   result: a,
-  columns: s,
-  label: h,
-  rowKey: g = "id",
-  page: f = 1,
-  pageSize: S = 25,
-  sort: p = null,
-  state: l = "ready",
-  searchable: o = !0,
-  searchLabel: b = "Search",
-  searchPlaceholder: _ = "Search",
-  noun: c = "rows",
-  density: u = "default",
-  search: $,
-  defaultSearch: v,
-  onSearchChange: y,
-  actions: e,
-  renderCell: N,
+  columns: f,
+  label: g,
+  rowKey: h = "id",
+  page: p = 1,
+  pageSize: _ = 25,
+  sort: b = null,
+  state: o = "ready",
+  search: e = "",
+  onSearchChange: S,
+  searchable: i = !0,
+  searchLabel: $ = "Search",
+  searchPlaceholder: u = "Search",
+  noun: d = "rows",
+  density: v = "default",
   onPageChange: m,
-  onPageSizeChange: w,
-  onSortChange: x,
-  onActivate: L,
-  onStateAction: M,
-  className: U
+  onPageSizeChange: y,
+  onSortChange: N,
+  onActivate: w,
+  onStateAction: j,
+  actions: l,
+  className: x
 }) {
-  const [r, j] = D($, v ?? "", y), d = a.filtered ?? a.data.length, T = a.filtered !== void 0 && d < a.total, n = l !== "ready" ? "" : T ? `Showing ${d.toLocaleString("en-US")} of ${a.total.toLocaleString("en-US")} ${c}${r ? ` matching “${r}”` : ""}` : `${a.total.toLocaleString("en-US")} ${c}`;
-  return /* @__PURE__ */ i("div", { className: C("mgr-data-table", U), children: [
-    o || e ? /* @__PURE__ */ i("div", { className: "mgr-data-table__head", children: [
-      o ? /* @__PURE__ */ t(
-        I,
+  const n = a.filtered ?? a.data.length, M = a.filtered !== void 0 && n < a.total, c = (() => {
+    if (o !== "ready") return "";
+    const t = a.total.toLocaleString("en-US");
+    return M ? `Showing ${n.toLocaleString("en-US")} of ${t} ${d}${e ? ` matching “${e}”` : ""}` : `${t} ${d}`;
+  })();
+  return /* @__PURE__ */ s("div", { className: ["mgr-data-table", x].filter(Boolean).join(" "), children: [
+    (i || l) && /* @__PURE__ */ s("div", { className: "mgr-data-table__head", children: [
+      i && /* @__PURE__ */ r(
+        L,
         {
-          value: r,
-          onChange: (z) => {
-            j(z), m?.(1);
-          },
           className: "mgr-data-table__search",
           type: "search",
           size: "sm",
-          "aria-label": b,
-          placeholder: _
+          "aria-label": $,
+          placeholder: u,
+          value: e,
+          onChange: (t) => {
+            S?.(t), m?.(1);
+          }
         }
-      ) : null,
-      e ? /* @__PURE__ */ t("div", { className: "mgr-data-table__actions", children: e }) : null
-    ] }) : null,
-    n ? /* @__PURE__ */ t("p", { className: "mgr-data-table__summary", role: "status", children: n }) : null,
-    /* @__PURE__ */ t(
-      k,
+      ),
+      l && /* @__PURE__ */ r("div", { className: "mgr-data-table__actions", children: l })
+    ] }),
+    c && /* @__PURE__ */ r("p", { className: "mgr-data-table__summary", role: "status", children: c }),
+    /* @__PURE__ */ r(
+      T,
       {
-        columns: s,
+        columns: f,
         rows: a.data,
-        rowKey: g,
+        rowKey: h,
         total: a.total,
-        page: f,
-        pageSize: S,
-        sort: p,
-        state: l,
-        density: u,
-        label: h,
-        renderCell: N,
+        page: p,
+        pageSize: _,
+        sort: b,
+        state: o,
+        density: v,
+        label: g,
         onPageChange: m,
-        onPageSizeChange: w,
-        onSortChange: x,
-        onActivate: L,
-        onStateAction: M
+        onPageSizeChange: y,
+        onSortChange: N,
+        onActivate: w,
+        onStateAction: j
       }
     )
   ] });
 }
 export {
-  G as MgrDataTable
+  I as MgrDataTable
 };
+//# sourceMappingURL=MgrDataTable.js.map

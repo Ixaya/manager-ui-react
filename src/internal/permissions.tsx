@@ -1,25 +1,27 @@
 import { createContext, useContext, type ReactNode } from 'react';
 
-/**
- * The framework's `can()`, registered once at the root of the admin. Every
- * `MgrPermissionGate` below it reads from here: a gate never invents its own
- * answer and a screen never passes the permission list down by hand.
- */
 export interface PermissionsContext {
+  /** The framework's `can()`: does this person hold this permission? */
   can: (permission: string) => boolean;
 }
 
-export const PermissionsContext = createContext<PermissionsContext | null>(null);
+const PermissionsKey = createContext<PermissionsContext | null>(null);
 
-/** `providePermissions()` on the Vue side. */
-export function PermissionsProvider({
-  can,
-  children,
-}: {
-  can: PermissionsContext['can'];
-  children?: ReactNode;
-}): ReactNode {
-  return <PermissionsContext.Provider value={{ can }}>{children}</PermissionsContext.Provider>;
+/**
+ * Register `can()` once, at the root of the admin, and every `MgrPermissionGate`
+ * below it reads from there. A gate never invents its own answer and a screen
+ * never passes the permission list down by hand.
+ *
+ * The Vue package exposes `providePermissions(context)`; React's version of a
+ * provider is a component, and that is the only difference.
+ */
+export function PermissionsProvider(props: { can: (permission: string) => boolean; children: ReactNode }): ReactNode {
+  return <PermissionsKey.Provider value={{ can: props.can }}>{props.children}</PermissionsKey.Provider>;
+}
+
+/** `null` when nothing provided `can()`: a gate cannot say yes without it. */
+export function usePermissions(): PermissionsContext | null {
+  return useContext(PermissionsKey);
 }
 
 export interface GateResult {
@@ -30,19 +32,21 @@ export interface GateResult {
 }
 
 /**
- * Fails closed: when nothing provided `can()`, the gate hides its content instead
+ * Fail closed: when nothing provided `can()`, the gate hides its content instead
  * of assuming permission. Showing a control because the wiring was missing is how
  * a 403 becomes a mystery.
  */
-export function usePermissionsGate(require: string | string[] = [], mode: 'all' | 'any' = 'all'): GateResult {
-  const context = useContext(PermissionsContext);
-  const wanted = (Array.isArray(require) ? require : [require]).filter(Boolean);
+export function usePermissionsGate(require_: string | string[], mode: 'all' | 'any' = 'all'): GateResult {
+  const context = usePermissions();
+  const wanted = (Array.isArray(require_) ? require_ : [require_]).filter(Boolean);
 
-  if (context === null) return { wired: false, allowed: false, missing: wanted };
+  if (!context) return { wired: false, allowed: false, missing: wanted };
+  if (wanted.length === 0) return { wired: true, allowed: true, missing: [] };
 
   const results = wanted.map((permission) => context.can(permission));
-  const allowed = wanted.length === 0 ? true : mode === 'any' ? results.some(Boolean) : results.every(Boolean);
-  const missing = wanted.filter((permission) => !context.can(permission));
-
-  return { wired: true, allowed, missing };
+  return {
+    wired: true,
+    allowed: mode === 'any' ? results.some(Boolean) : results.every(Boolean),
+    missing: wanted.filter((permission) => !context.can(permission)),
+  };
 }

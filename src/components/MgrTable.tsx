@@ -1,18 +1,16 @@
-import { useState, useRef, type KeyboardEvent, type ReactNode } from 'react';
-import type { SortState, StateVariant, TableColumn } from '../types';
+import { useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { cx } from '../internal/cx';
 import { MgrPagination } from './MgrPagination';
 import { MgrState } from './MgrState';
+import type { SortState, StateVariant, TableColumn } from '../types';
+import '../styles/parts.css';
+import '../styles/MgrTable.css';
 
-export interface MgrTableCellContext {
-  row: Record<string, unknown>;
-  column: TableColumn;
-  value: unknown;
-}
+export type MgrTableState = 'ready' | 'loading' | 'empty' | 'error' | 'forbidden';
 
 export interface MgrTableProps {
   columns: TableColumn[];
-  rows: Record<string, unknown>[];
+  rows: Array<Record<string, unknown>>;
   /** Unique key of a row. Required for stable focus while paging. */
   rowKey?: string;
   /** Total rows on the server. Omit for client-side sorting and paging. */
@@ -20,13 +18,11 @@ export interface MgrTableProps {
   page?: number;
   pageSize?: number;
   sort?: SortState | null;
-  state?: 'ready' | 'loading' | 'empty' | 'error' | 'forbidden';
+  state?: MgrTableState;
   density?: 'default' | 'compact';
   stickyHeader?: boolean;
   /** Names the table for screen readers: "Customers", "Invoices, May". */
   label?: string;
-  /** The Vue scoped slot `cell-<key>`: return a node for a cell, `undefined` for the default text. */
-  renderCell?: (context: MgrTableCellContext) => ReactNode;
   onPageChange?: (page: number) => void;
   onPageSizeChange?: (size: number) => void;
   onSortChange?: (sort: SortState) => void;
@@ -40,11 +36,13 @@ export interface MgrTableProps {
  *
  * - `total` omitted → the table sorts and pages what it was given (the API
  *   returned everything, or the list is local).
- * - `total` set → the table asks and waits: it sorts/pages only what it holds and
- *   announces the change through `onSortChange` / `onPageChange`.
+ * - `total` set → the table asks and waits: it sorts/pages only what it holds
+ *   and announces the change through `onSortChange` / `onPageChange`.
  *
  * The rule is written down because the alternative — a `serverSide` flag easy to
  * forget — is how a table ends up sorting one page of results and lying about it.
+ * A cell drawn by the screen is `columns[i].render`, React's equivalent of Vue's
+ * `#cell-<key>` slot.
  */
 export function MgrTable({
   columns,
@@ -58,7 +56,6 @@ export function MgrTable({
   density = 'default',
   stickyHeader = true,
   label = '',
-  renderCell,
   onPageChange,
   onPageSizeChange,
   onSortChange,
@@ -66,8 +63,9 @@ export function MgrTable({
   onStateAction,
   className,
 }: MgrTableProps) {
-  const rowElements = useRef<Array<HTMLElement | null>>([]);
-  const [focused, setFocused] = useState(0);
+  const [focused, setFocused] = useState(-1);
+  const rowElements = useRef<Array<HTMLTableRowElement | null>>([]);
+
   const clientSide = total === undefined;
 
   const sortedRows = (() => {
@@ -85,41 +83,44 @@ export function MgrTable({
     });
   })();
 
-  const visibleRows = clientSide ? sortedRows.slice((page - 1) * pageSize, (page - 1) * pageSize + pageSize) : rows;
+  const visibleRows = (() => {
+    if (!clientSide) return rows;
+    const start = (page - 1) * pageSize;
+    return sortedRows.slice(start, start + pageSize);
+  })();
+
   const totalRows = total ?? rows.length;
 
   /** What the body shows when there is nothing to tabulate. */
-  const emptyVariant: StateVariant | null =
-    state !== 'ready' ? state : visibleRows.length === 0 ? 'empty' : null;
-
+  const emptyVariant: StateVariant | null = state !== 'ready' ? state : visibleRows.length === 0 ? 'empty' : null;
   const showFooter = state !== 'error' && state !== 'forbidden' && totalRows > 0;
 
-  const ariaSort = (column: TableColumn): 'none' | 'ascending' | 'descending' | undefined => {
+  const ariaSort = (column: TableColumn): 'ascending' | 'descending' | 'none' | undefined => {
     if (!column.sortable) return undefined;
     if (sort?.key !== column.key) return 'none';
     return sort.direction === 'asc' ? 'ascending' : 'descending';
   };
 
-  const toggleSort = (column: TableColumn): void => {
+  function toggleSort(column: TableColumn): void {
     if (!column.sortable) return;
     const direction = sort?.key === column.key && sort.direction === 'asc' ? 'desc' : 'asc';
     onSortChange?.({ key: column.key, direction });
     if (clientSide) onPageChange?.(1);
-  };
+  }
 
-  const keyOf = (row: Record<string, unknown>, index: number): string | number => {
+  function keyOf(row: Record<string, unknown>, index: number): string | number {
     const value = row[rowKey];
     return typeof value === 'string' || typeof value === 'number' ? value : index;
-  };
+  }
 
-  const valueOf = (row: Record<string, unknown>, column: TableColumn): string => {
+  function valueOf(row: Record<string, unknown>, column: TableColumn): string {
     if (column.format) return column.format(row);
     const value = row[column.key];
     return value === null || value === undefined ? '' : String(value);
-  };
+  }
 
   /** Arrow keys walk the rows; Enter opens the one you are on. */
-  const onRowKeydown = (event: KeyboardEvent<HTMLTableRowElement>, index: number, row: Record<string, unknown>): void => {
+  function onRowKeydown(event: KeyboardEvent<HTMLTableRowElement>, index: number, row: Record<string, unknown>): void {
     const moves: Record<string, number> = { ArrowDown: index + 1, ArrowUp: index - 1 };
     if (event.key in moves) {
       event.preventDefault();
@@ -139,13 +140,18 @@ export function MgrTable({
       event.preventDefault();
       onActivate?.(row);
     }
-  };
+  }
+
+  function cellContent(row: Record<string, unknown>, column: TableColumn): ReactNode {
+    if (column.render) return column.render(row, column);
+    return valueOf(row, column);
+  }
 
   return (
     <div className={cx('mgr-table', density === 'compact' && 'mgr-table--compact', className)}>
       <div className="mgr-table__scroll">
         <table className="mgr-table__grid">
-          {label ? <caption className="mgr-visually-hidden">{label}</caption> : null}
+          {label && <caption className="mgr-visually-hidden">{label}</caption>}
           <thead className={cx(stickyHeader && 'mgr-table__head--sticky')}>
             <tr>
               {columns.map((column) => (
@@ -161,13 +167,7 @@ export function MgrTable({
                       {column.label}
                       <svg className="mgr-table__arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
                         {sort?.key !== column.key ? (
-                          <path
-                            d="M6 2.5 9 7H3z"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="1.3"
-                            strokeLinejoin="round"
-                          />
+                          <path d="M6 2.5 9 7H3z" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" />
                         ) : sort.direction === 'asc' ? (
                           <path d="M6 2.5 9 7H3z" fill="currentColor" />
                         ) : (
@@ -196,21 +196,18 @@ export function MgrTable({
                   onFocus={() => setFocused(index)}
                   onKeyDown={(event) => onRowKeydown(event, index, row)}
                 >
-                  {columns.map((column) => {
-                    const rendered = renderCell?.({ row, column, value: row[column.key] });
-                    return (
-                      <td
-                        key={column.key}
-                        className={cx(
-                          'mgr-table__td',
-                          (column.align === 'end' || column.numeric) && 'mgr-table__cell--end',
-                          column.numeric && 'mgr-table__cell--numeric',
-                        )}
-                      >
-                        {rendered !== undefined ? rendered : valueOf(row, column)}
-                      </td>
-                    );
-                  })}
+                  {columns.map((column) => (
+                    <td
+                      key={column.key}
+                      className={cx(
+                        'mgr-table__td',
+                        (column.align === 'end' || column.numeric) && 'mgr-table__cell--end',
+                        column.numeric && 'mgr-table__cell--numeric',
+                      )}
+                    >
+                      {cellContent(row, column)}
+                    </td>
+                  ))}
                 </tr>
               ))}
             </tbody>
@@ -226,7 +223,7 @@ export function MgrTable({
         </table>
       </div>
 
-      {showFooter ? (
+      {showFooter && (
         <MgrPagination
           page={page}
           pageSize={pageSize}
@@ -235,7 +232,7 @@ export function MgrTable({
           onPageChange={onPageChange}
           onPageSizeChange={onPageSizeChange}
         />
-      ) : null}
+      )}
     </div>
   );
 }

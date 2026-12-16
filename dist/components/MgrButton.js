@@ -1,41 +1,43 @@
-import { jsxs as i, jsx as b } from "react/jsx-runtime";
-import { c } from "../chunks/cx-CcykAxZN.js";
-import { MgrSpinner as f } from "./MgrSpinner.js";
-function x({
-  variant: n = "primary",
+import { jsxs as b, jsx as c } from "react/jsx-runtime";
+import { c as f } from "../chunks/cx-BFx_MIdH.js";
+import { MgrSpinner as p } from "./MgrSpinner.js";
+/* empty css                       */
+function v({
+  variant: o = "primary",
   size: t = "md",
-  type: o = "button",
-  block: m = !1,
-  iconOnly: s = !1,
+  type: m = "button",
+  block: s = !1,
+  iconOnly: e = !1,
   loading: r = !1,
-  disabled: u = !1,
-  className: e,
-  children: l,
-  ...a
+  disabled: n = !1,
+  className: a,
+  children: i,
+  ...u
 }) {
-  return /* @__PURE__ */ i(
+  return /* @__PURE__ */ b(
     "button",
     {
-      type: o,
-      className: c(
+      ...u,
+      type: m,
+      className: f(
         "mgr-button",
-        `mgr-button--${n}`,
-        t !== "md" ? `mgr-button--${t}` : null,
-        m ? "mgr-button--block" : null,
-        s ? "mgr-button--icon" : null,
-        e
+        `mgr-button--${o}`,
+        t !== "md" ? `mgr-button--${t}` : "",
+        s ? "mgr-button--block" : "",
+        e ? "mgr-button--icon" : "",
+        a
       ),
-      disabled: u || r,
+      disabled: n || r,
       "aria-busy": r || void 0,
       "aria-disabled": r || void 0,
-      ...a,
       children: [
-        r ? /* @__PURE__ */ b(f, { size: "sm", decorative: !0, className: "mgr-button__spinner" }) : null,
-        l
+        r && /* @__PURE__ */ c(p, { size: "sm", decorative: !0, className: "mgr-button__spinner" }),
+        i
       ]
     }
   );
 }
 export {
-  x as MgrButton
+  v as MgrButton
 };
+//# sourceMappingURL=MgrButton.js.map

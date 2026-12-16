@@ -1,6 +1,8 @@
 import "react/jsx-runtime";
-import { M as t } from "../chunks/MgrPermissionGate-6VwzkxCt.js";
 import "./MgrState.js";
+import { M as p } from "../chunks/MgrPermissionGate-DvUNIQ55.js";
+/* empty css                       */
 export {
-  t as MgrPermissionGate
+  p as MgrPermissionGate
 };
+//# sourceMappingURL=MgrPermissionGate.js.map

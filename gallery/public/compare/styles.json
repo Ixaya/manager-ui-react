@@ -1,0 +1,120 @@
+{
+  "generatedBy": "gallery/compare/styles.mjs",
+  "reactBase": "https://manager-ui-react.pages.dev",
+  "vueBase": "https://manager-ui-vue.pages.dev",
+  "runs": [
+    {
+      "width": 1440,
+      "theme": "light",
+      "form_pinned_width": 1100,
+      "urls": {
+        "react": "https://manager-ui-react.pages.dev/#/forms/form-field",
+        "vue": "https://manager-ui-vue.pages.dev/#/forms/form-field",
+        "theme": "?theme=light"
+      },
+      "form_box": {
+        "react": {
+          "x": 129,
+          "y": 916.5625,
+          "width": 1100,
+          "height": 613.6875
+        },
+        "vue": {
+          "x": 288,
+          "y": 864.65625,
+          "width": 1100,
+          "height": 613.6875
+        }
+      },
+      "selectors": 37,
+      "selectors_present_in_both": 35,
+      "properties_per_selector": 25,
+      "cells_compared": 875,
+      "cells_identical": 875,
+      "selectors_identical": 35,
+      "differing_selectors": [],
+      "only_in_react": [],
+      "only_in_vue": [],
+      "absent_in_both": [
+        ".form .mgr-upload__hint",
+        ".form .mgr-button--block"
+      ]
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "form_pinned_width": 1100,
+      "urls": {
+        "react": "https://manager-ui-react.pages.dev/#/forms/form-field",
+        "vue": "https://manager-ui-vue.pages.dev/#/forms/form-field",
+        "theme": "?theme=dark"
+      },
+      "form_box": {
+        "react": {
+          "x": 129,
+          "y": 916.5625,
+          "width": 1100,
+          "height": 613.6875
+        },
+        "vue": {
+          "x": 288,
+          "y": 864.65625,
+          "width": 1100,
+          "height": 613.6875
+        }
+      },
+      "selectors": 37,
+      "selectors_present_in_both": 35,
+      "properties_per_selector": 25,
+      "cells_compared": 875,
+      "cells_identical": 875,
+      "selectors_identical": 35,
+      "differing_selectors": [],
+      "only_in_react": [],
+      "only_in_vue": [],
+      "absent_in_both": [
+        ".form .mgr-upload__hint",
+        ".form .mgr-button--block"
+      ]
+    },
+    {
+      "width": 375,
+      "theme": "light",
+      "form_pinned_width": 335,
+      "urls": {
+        "react": "https://manager-ui-react.pages.dev/#/forms/form-field",
+        "vue": "https://manager-ui-vue.pages.dev/#/forms/form-field",
+        "theme": "?theme=light"
+      },
+      "form_box": {
+        "react": {
+          "x": 29,
+          "y": 1386.828125,
+          "width": 335,
+          "height": 1020.1875
+        },
+        "vue": {
+          "x": 16,
+          "y": 1000.421875,
+          "width": 335,
+          "height": 1020.1875
+        }
+      },
+      "selectors": 37,
+      "selectors_present_in_both": 35,
+      "properties_per_selector": 25,
+      "cells_compared": 875,
+      "cells_identical": 875,
+      "selectors_identical": 35,
+      "differing_selectors": [],
+      "only_in_react": [],
+      "only_in_vue": [],
+      "absent_in_both": [
+        ".form .mgr-upload__hint",
+        ".form .mgr-button--block"
+      ]
+    }
+  ],
+  "identical_runs": 3,
+  "runs_total": 3
+}

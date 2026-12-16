@@ -1,51 +1,69 @@
 import { jsxs as _, jsx as r } from "react/jsx-runtime";
-import { forwardRef as Z, useRef as k, useState as w, useCallback as ee, useImperativeHandle as oe } from "react";
-import { c as C } from "../chunks/cx-CcykAxZN.js";
-import { u as te } from "../chunks/field-D0kr0Aqx.js";
-import { u as re } from "../chunks/useClickOutside-D7vOsj95.js";
-import { u as le, a as ne } from "../chunks/state-D-mntTxf.js";
-const me = Z(function({
-  options: d,
-  id: q,
-  name: A,
-  size: E = "md",
-  placeholder: V = "",
-  disabled: f = !1,
-  invalid: O = !1,
-  emptyText: T = "No matches",
-  resultsNoun: W = "results",
-  value: j,
-  defaultValue: F,
-  onChange: H,
-  className: K
-}, R) {
-  const p = le(), b = te(`${p}-combobox`), [c, y] = ne(j, F ?? null, H), v = k(null), m = k(null), D = k(null), [t, h] = w(!1), [I, x] = w(""), [a, s] = w(-1), N = `${p}-listbox`, g = (e) => `${p}-option-${e}`, Q = q ?? b.id, M = O || b.invalid, U = d.find((e) => e.value === c) ?? null, z = t ? I : U?.label ?? "", L = I.trim().toLowerCase(), l = !t || L === "" ? d : d.filter((e) => e.label.toLowerCase().includes(L)), G = t && a >= 0 && l[a] !== void 0 ? g(a) : void 0, i = (e, o) => {
-    for (let n = e + o; n >= 0 && n < l.length; n += o)
-      if (!l[n]?.disabled) return n;
-    return e;
-  }, J = () => {
-    D.current?.querySelector(`#${CSS.escape(g(a))}`)?.scrollIntoView({ block: "nearest" });
-  }, u = ee(() => {
-    h(!1), x(""), s(-1);
+import { useRef as k, useState as w, useCallback as C, useImperativeHandle as Z, useEffect as ee } from "react";
+import { c as y } from "../chunks/cx-BFx_MIdH.js";
+import { u as oe } from "../chunks/useClickOutside-D9mly_eE.js";
+import { u as te } from "../chunks/field-DMYDqTvq.js";
+import { u as re } from "../chunks/ids-FY3T39z9.js";
+/* empty css                       */
+function de({
+  options: i,
+  id: A,
+  name: V,
+  size: O = "md",
+  placeholder: W = "",
+  value: c = null,
+  onChange: I,
+  disabled: b = !1,
+  invalid: j = !1,
+  emptyText: F = "No matches",
+  resultsNoun: H = "results",
+  className: K,
+  ref: T
+}) {
+  const p = re(), f = te(`${p}-combobox`), x = k(null), m = k(null), D = k(null), [t, h] = w(!1), [N, v] = w(""), [n, a] = w(-1), M = `${p}-listbox`, g = (e) => `${p}-option-${e}`, Q = A ?? f.id, L = j || f.invalid, R = i.find((e) => e.value === c) ?? null, U = t ? N : R?.label ?? "", l = (() => {
+    const e = N.trim().toLowerCase();
+    return !t || e === "" ? i : i.filter((o) => o.label.toLowerCase().includes(e));
+  })(), z = t && n >= 0 && l[n] ? g(n) : void 0, u = C(() => {
+    h(!1), v(""), a(-1);
   }, []);
-  re(v, t, u);
-  const $ = () => {
-    f || t || (h(!0), x(""), s(i(-1, 1)));
-  }, B = (e) => {
+  oe(x, t, u), Z(T, () => ({ focus: () => m.current?.focus() }), []);
+  const d = C(
+    (e, o) => {
+      for (let s = e + o; s >= 0 && s < l.length; s += o)
+        if (!l[s]?.disabled) return s;
+      return e;
+    },
+    [l]
+  ), $ = C(() => {
+    if (n < 0) return;
+    const e = g(n), o = D.current?.querySelector(`#${typeof CSS < "u" ? CSS.escape(e) : e}`);
+    typeof o?.scrollIntoView == "function" && o.scrollIntoView({ block: "nearest" });
+  }, [n]);
+  ee(() => {
+    t && $();
+  }, [t, n, $]);
+  function S() {
+    b || t || (h(!0), v(""), a(d(-1, 1)));
+  }
+  function B(e) {
     if (!t) {
-      $();
+      S();
       return;
     }
     if (l.length === 0) return;
-    const o = i(a, e);
-    s(o === a && e === 1 ? i(-1, 1) : o), window.setTimeout(J, 0);
-  }, S = (e) => {
-    e.disabled || (y(e.value), u(), m.current?.focus());
-  }, P = (e) => {
-    x(e), h(!0);
-    const o = d.filter((n) => n.label.toLowerCase().includes(e.trim().toLowerCase()));
-    s(o.length > 0 && !o[0]?.disabled ? 0 : i(-1, 1));
-  }, X = (e) => {
+    const o = d(n, e);
+    a(o === n && e === 1 ? d(-1, 1) : o);
+  }
+  function E(e) {
+    e.disabled || (I?.(e.value), u(), m.current?.focus());
+  }
+  function G(e) {
+    const o = e.target.value;
+    v(o), h(!0);
+    const s = o.trim().toLowerCase(), q = s === "" ? i : i.filter((Y) => Y.label.toLowerCase().includes(s));
+    a(q.length > 0 && !q[0]?.disabled ? 0 : -1);
+  }
+  function J(e) {
     switch (e.key) {
       case "ArrowDown":
         e.preventDefault(), B(1);
@@ -55,17 +73,17 @@ const me = Z(function({
         break;
       case "Home":
         if (!t) return;
-        e.preventDefault(), s(i(-1, 1));
+        e.preventDefault(), a(d(-1, 1));
         break;
       case "End":
         if (!t) return;
-        e.preventDefault(), s(i(l.length, -1));
+        e.preventDefault(), a(d(l.length, -1));
         break;
       case "Enter": {
         if (!t) return;
         e.preventDefault();
-        const o = l[a];
-        o && S(o);
+        const o = l[n];
+        o && E(o);
         break;
       }
       case "Escape":
@@ -76,96 +94,91 @@ const me = Z(function({
         t && u();
         break;
     }
-  }, Y = (e) => {
+  }
+  function P(e) {
     const o = e.relatedTarget;
-    o && v.current?.contains(o) || u();
-  };
-  return oe(R, () => ({ focus: () => m.current?.focus() }), []), /* @__PURE__ */ _("div", { ref: v, className: C("mgr-combobox", K), onBlur: Y, children: [
-    /* @__PURE__ */ _("div", { className: C("mgr-combobox__control", `mgr-combobox__control--${E}`, M && "mgr-combobox__control--invalid"), children: [
-      /* @__PURE__ */ r(
-        "input",
-        {
-          ref: m,
-          id: Q,
-          className: "mgr-combobox__input",
-          value: z,
-          type: "text",
-          role: "combobox",
-          autoComplete: "off",
-          name: A,
-          placeholder: V,
-          disabled: f,
-          "aria-expanded": t,
-          "aria-controls": N,
-          "aria-activedescendant": G,
-          "aria-autocomplete": "list",
-          "aria-invalid": M || void 0,
-          "aria-describedby": b.describedBy,
-          "aria-required": b.required || void 0,
-          onChange: (e) => P(e.target.value),
-          onKeyDown: X,
-          onMouseDown: $
-        }
-      ),
-      c != null && !f ? /* @__PURE__ */ r(
-        "button",
-        {
-          className: "mgr-combobox__clear",
-          type: "button",
-          "aria-label": "Clear selection",
-          onMouseDown: (e) => e.preventDefault(),
-          onClick: () => {
-            y(null), m.current?.focus();
-          },
-          children: /* @__PURE__ */ r("svg", { viewBox: "0 0 16 16", "aria-hidden": "true", focusable: "false", children: /* @__PURE__ */ r(
-            "path",
+    o && x.current?.contains(o) || u();
+  }
+  function X() {
+    I?.(null), m.current?.focus();
+  }
+  return /* @__PURE__ */ _("div", { ref: x, className: y("mgr-combobox", K), onBlur: P, children: [
+    /* @__PURE__ */ _(
+      "div",
+      {
+        className: y(
+          "mgr-combobox__control",
+          `mgr-combobox__control--${O}`,
+          L && "mgr-combobox__control--invalid"
+        ),
+        children: [
+          /* @__PURE__ */ r(
+            "input",
             {
-              d: "M4.5 4.5 11.5 11.5 M11.5 4.5 4.5 11.5",
-              fill: "none",
-              stroke: "currentColor",
-              strokeWidth: "1.5",
-              strokeLinecap: "round"
+              ref: m,
+              id: Q,
+              className: "mgr-combobox__input",
+              value: U,
+              type: "text",
+              role: "combobox",
+              autoComplete: "off",
+              name: V,
+              placeholder: W,
+              disabled: b,
+              "aria-expanded": t,
+              "aria-controls": M,
+              "aria-activedescendant": z,
+              "aria-autocomplete": "list",
+              "aria-invalid": L || void 0,
+              "aria-describedby": f.describedBy,
+              "aria-required": f.required || void 0,
+              onChange: G,
+              onKeyDown: J,
+              onMouseDown: S
             }
-          ) })
-        }
-      ) : null,
-      /* @__PURE__ */ r("svg", { className: "mgr-combobox__chevron", viewBox: "0 0 16 16", "aria-hidden": "true", focusable: "false", children: /* @__PURE__ */ r("path", { d: "M4 6.5 8 10.5 12 6.5", fill: "none", stroke: "currentColor", strokeWidth: "1.5", strokeLinecap: "round" }) })
-    ] }),
-    t ? /* @__PURE__ */ r("ul", { id: N, ref: D, className: "mgr-combobox__listbox", role: "listbox", tabIndex: -1, children: l.length > 0 ? l.map((e, o) => /* @__PURE__ */ _(
+          ),
+          c != null && !b && /* @__PURE__ */ r(
+            "button",
+            {
+              className: "mgr-combobox__clear",
+              type: "button",
+              "aria-label": "Clear selection",
+              onMouseDown: (e) => e.preventDefault(),
+              onClick: X,
+              children: /* @__PURE__ */ r("svg", { viewBox: "0 0 16 16", "aria-hidden": "true", focusable: "false", children: /* @__PURE__ */ r("path", { d: "M4.5 4.5 11.5 11.5 M11.5 4.5 4.5 11.5", fill: "none", stroke: "currentColor", strokeWidth: "1.5", strokeLinecap: "round" }) })
+            }
+          ),
+          /* @__PURE__ */ r("svg", { className: "mgr-combobox__chevron", viewBox: "0 0 16 16", "aria-hidden": "true", focusable: "false", children: /* @__PURE__ */ r("path", { d: "M4 6.5 8 10.5 12 6.5", fill: "none", stroke: "currentColor", strokeWidth: "1.5", strokeLinecap: "round" }) })
+        ]
+      }
+    ),
+    t && /* @__PURE__ */ r("ul", { id: M, ref: D, className: "mgr-combobox__listbox", role: "listbox", tabIndex: -1, children: l.length > 0 ? l.map((e, o) => /* @__PURE__ */ _(
       "li",
       {
         id: g(o),
-        className: C(
+        className: y(
           "mgr-combobox__option",
-          o === a && "mgr-combobox__option--active",
+          o === n && "mgr-combobox__option--active",
           e.value === c && "mgr-combobox__option--selected"
         ),
         role: "option",
         "aria-selected": e.value === c,
         "aria-disabled": e.disabled || void 0,
-        onMouseDown: (n) => n.preventDefault(),
-        onMouseMove: () => s(o),
-        onClick: () => S(e),
+        onMouseDown: (s) => s.preventDefault(),
+        onMouseMove: () => a(o),
+        onClick: () => E(e),
         children: [
           /* @__PURE__ */ r("span", { className: "mgr-combobox__option-label", children: e.label }),
-          e.hint ? /* @__PURE__ */ r("span", { className: "mgr-combobox__option-hint", children: e.hint }) : null,
-          e.value === c ? /* @__PURE__ */ r("svg", { className: "mgr-combobox__option-tick", viewBox: "0 0 12 12", "aria-hidden": "true", focusable: "false", children: /* @__PURE__ */ r(
-            "path",
-            {
-              d: "M2.5 6.2 4.9 8.6 9.5 3.6",
-              fill: "none",
-              stroke: "currentColor",
-              strokeWidth: "1.7",
-              strokeLinecap: "round"
-            }
-          ) }) : null
+          e.hint && /* @__PURE__ */ r("span", { className: "mgr-combobox__option-hint", children: e.hint }),
+          e.value === c && /* @__PURE__ */ r("svg", { className: "mgr-combobox__option-tick", viewBox: "0 0 12 12", "aria-hidden": "true", focusable: "false", children: /* @__PURE__ */ r("path", { d: "M2.5 6.2 4.9 8.6 9.5 3.6", fill: "none", stroke: "currentColor", strokeWidth: "1.7", strokeLinecap: "round" }) })
         ]
       },
       e.value
-    )) : /* @__PURE__ */ r("li", { className: "mgr-combobox__empty", role: "presentation", children: T }) }) : null,
-    /* @__PURE__ */ r("p", { className: "mgr-visually-hidden", role: "status", children: t ? `${l.length} ${W}` : "" })
+    )) : /* @__PURE__ */ r("li", { className: "mgr-combobox__empty", role: "presentation", children: F }) }),
+    /* @__PURE__ */ r("p", { className: "mgr-visually-hidden", role: "status", children: t ? `${l.length} ${H}` : "" })
   ] });
-});
+}
 export {
-  me as MgrCombobox
+  de as MgrCombobox
 };
+//# sourceMappingURL=MgrCombobox.js.map

@@ -1,13 +1,14 @@
 import { jsxs as i, jsx as r } from "react/jsx-runtime";
-import { c } from "../chunks/cx-CcykAxZN.js";
-const t = {
+import { c as t } from "../chunks/cx-BFx_MIdH.js";
+/* empty css                       */
+const l = {
   sm: "var(--mgr-size-icon-sm)",
   md: "var(--mgr-size-icon-lg)",
   lg: "var(--mgr-size-control-lg)"
 };
-function g({ size: s = "md", label: o = "Loading", decorative: e = !1, className: a, ...l }) {
-  const n = t[s];
-  return /* @__PURE__ */ i("span", { className: c("mgr-spinner", `mgr-spinner--${s}`, a), role: e ? void 0 : "status", ...l, children: [
+function p({ size: s = "md", label: o = "Loading", decorative: e = !1, className: a, style: c }) {
+  const n = l[s];
+  return /* @__PURE__ */ i("span", { className: t("mgr-spinner", `mgr-spinner--${s}`, a), role: e ? void 0 : "status", style: c, children: [
     /* @__PURE__ */ i(
       "svg",
       {
@@ -24,9 +25,10 @@ function g({ size: s = "md", label: o = "Loading", decorative: e = !1, className
         ]
       }
     ),
-    e ? null : /* @__PURE__ */ r("span", { className: "mgr-visually-hidden", children: o })
+    !e && /* @__PURE__ */ r("span", { className: "mgr-visually-hidden", children: o })
   ] });
 }
 export {
-  g as MgrSpinner
+  p as MgrSpinner
 };
+//# sourceMappingURL=MgrSpinner.js.map

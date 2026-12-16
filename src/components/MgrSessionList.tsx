@@ -1,11 +1,11 @@
-import type { HTMLAttributes } from 'react';
-import type { ManagerSession, RestError } from '../types';
-import { cx } from '../internal/cx';
 import { MgrBadge } from './MgrBadge';
 import { MgrButton } from './MgrButton';
 import { MgrState } from './MgrState';
+import type { ManagerSession, RestError } from '../types';
+import '../styles/parts.css';
+import '../styles/MgrSessionList.css';
 
-export interface MgrSessionListProps extends HTMLAttributes<HTMLDivElement> {
+export interface MgrSessionListProps {
   sessions: ManagerSession[];
   /** Id of the session whose revocation is in flight. */
   revoking?: string | null;
@@ -16,6 +16,7 @@ export interface MgrSessionListProps extends HTMLAttributes<HTMLDivElement> {
   locale?: string;
   onRevoke?: (id: string) => void;
   onStateAction?: () => void;
+  className?: string;
 }
 
 /**
@@ -36,18 +37,18 @@ export function MgrSessionList({
   onRevoke,
   onStateAction,
   className,
-  ...rest
 }: MgrSessionListProps) {
   const visibleState = state === 'ready' && sessions.length === 0 ? 'empty' : state;
+
   const formatter = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' });
 
-  const seen = (value: string): string => {
+  function seen(value: string): string {
     const date = new Date(value);
     return Number.isNaN(date.getTime()) ? value : formatter.format(date);
-  };
+  }
 
   return (
-    <div className={cx('mgr-sessions', className)} {...rest}>
+    <div className={['mgr-sessions', className].filter(Boolean).join(' ')}>
       {visibleState !== 'ready' ? (
         <MgrState variant={visibleState} error={error} dense onAction={onStateAction} />
       ) : (
@@ -57,32 +58,36 @@ export function MgrSessionList({
               <div className="mgr-sessions__where">
                 <p className="mgr-sessions__device">
                   {session.device}
-                  {session.current ? <MgrBadge tone="info">This device</MgrBadge> : null}
+                  {session.current && (
+                    <MgrBadge tone="info">This device</MgrBadge>
+                  )}
                 </p>
                 <p className="mgr-sessions__detail">
-                  {session.browser ? <span>{session.browser}</span> : null}
-                  {session.os ? (
-                    <span className="mgr-sessions__sep" aria-hidden="true">
-                      ·
-                    </span>
-                  ) : null}
-                  {session.os ? <span>{session.os}</span> : null}
-                  {session.ip ? (
+                  {session.browser && <span>{session.browser}</span>}
+                  {session.os && (
+                    <>
+                      <span className="mgr-sessions__sep" aria-hidden="true">
+                        ·
+                      </span>
+                      <span>{session.os}</span>
+                    </>
+                  )}
+                  {session.ip && (
                     <>
                       <span className="mgr-sessions__sep" aria-hidden="true">
                         ·
                       </span>
                       <span className="mgr-sessions__mono">{session.ip}</span>
                     </>
-                  ) : null}
-                  {session.location ? (
+                  )}
+                  {session.location && (
                     <>
                       <span className="mgr-sessions__sep" aria-hidden="true">
                         ·
                       </span>
                       <span>{session.location}</span>
                     </>
-                  ) : null}
+                  )}
                 </p>
               </div>
 

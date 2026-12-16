@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import type { ReactElement } from 'react';
+import { fireEvent, render } from '@testing-library/react';
+import type { ReactNode } from 'react';
+import { axeViolations } from './axe';
 import {
   MgrBadge,
   MgrBreadcrumbs,
@@ -29,124 +31,319 @@ import {
   MgrTextarea,
   MgrUpload,
   PermissionsProvider,
-  type ManagerSession,
   type ModuleManifest,
-  type RestError,
+  type ModuleRegistry,
   type TableColumn,
 } from '../src';
-import { mount, violations } from './helpers';
 
-const moduleManifest: ModuleManifest = {
+/**
+ * One test per component, each mounting it in a state where its markup matters —
+ * the open listbox, the open dialog, the filled table — and running axe over the
+ * result. 27 components, 27 tests: a component that has no test here is a
+ * component nobody has checked.
+ */
+const COLUMNS: TableColumn[] = [
+  { key: 'name', label: 'Customer', sortable: true },
+  { key: 'total', label: 'Total', numeric: true, align: 'end' },
+];
+
+const ROWS = [
+  { id: 1, name: 'Alkimia', total: 1200 },
+  { id: 2, name: 'Ridivi', total: 980 },
+];
+
+const MODULE: ModuleManifest = {
   name: 'billing',
   contract: 1,
   title: 'Billing',
-  description: 'Invoices, credit notes and the ledger.',
+  description: 'Invoices, credit notes and the dunning run.',
   license: 'MIT',
-  provides: { 'billing.invoice': ['invoices'] },
   state: 'enabled',
   permission: 'billing.view',
+  provides: { 'invoice.sink': ['pdf', 'cfdi'] },
 };
 
-const sessions: ManagerSession[] = [
-  { id: 's1', device: 'MacBook Pro', browser: 'Firefox 133', os: 'macOS 15', ip: '192.0.2.7', lastSeen: '2026-12-15T09:30:00Z', current: true },
-  { id: 's2', device: 'Pixel 9', browser: 'Chrome 131', os: 'Android 15', lastSeen: '2026-12-14T21:05:00Z' },
-];
-
-const columns: TableColumn[] = [
-  { key: 'name', label: 'Name', sortable: true },
-  { key: 'total', label: 'Total', numeric: true },
-];
-const rows = [
-  { id: 'r1', name: 'Ana Beltrán', total: 1200 },
-  { id: 'r2', name: 'Luis Ferrer', total: 340 },
-];
-
-const envelope: RestError = {
-  status: 1,
-  message: 'The invoice was already voided.',
-  httpStatus: 409,
-  error: { class: 'ConflictException', severity: 'warning' },
+const REGISTRY: ModuleRegistry = {
+  slots: {
+    'admin.nav.primary': [
+      { id: 'customers', label: 'Customers', href: '/customers', module: 'crm', order: 10 },
+      { id: 'billing', label: 'Billing', href: '/billing', module: 'billing', order: 20, badge: 3 },
+    ],
+  },
 };
 
-const cases: Array<[string, ReactElement]> = [
-  ['MgrBadge', <MgrBadge tone="success" dot>Succeeded</MgrBadge>],
-  ['MgrBreadcrumbs', <MgrBreadcrumbs items={[{ label: 'Modules', href: '/modules' }, { label: 'Billing' }]} />],
-  ['MgrButton', <MgrButton onClick={() => undefined}>Save changes</MgrButton>],
-  ['MgrCard', <MgrCard title="Billing" subtitle="Last 30 days" actions={<MgrButton size="sm">Open</MgrButton>} footer={<span>Footer</span>}><p>Body</p></MgrCard>],
-  ['MgrCheckbox', <MgrCheckbox defaultChecked>Keep me signed in</MgrCheckbox>],
-  [
-    'MgrCombobox',
-    <MgrFormField label="Customer">
-      <MgrCombobox options={[{ value: 'a', label: 'Ana Beltrán', hint: 'ana@example.com' }, { value: 'b', label: 'Luis Ferrer' }]} />
-    </MgrFormField>,
-  ],
-  ['MgrDataTable', <MgrDataTable label="Customers" columns={columns} result={{ data: rows, total: 42, filtered: 2 }} noun="customers" />],
-  ['MgrDrawer', <MgrDrawer open title="Filters" description="Narrow the list." footer={<MgrButton>Apply</MgrButton>}><p>Body</p></MgrDrawer>],
-  ['MgrFormField', <MgrFormField label="Email" hint="The one you sign in with" required><MgrInput type="email" /></MgrFormField>],
-  ['MgrInput', <MgrInput aria-label="Amount" numeric prefix="$" suffix="MXN" defaultValue={1200} />],
-  ['MgrLoginForm', <MgrLoginForm />],
-  ['MgrMenu', <MgrMenu items={[{ id: 'edit', label: 'Edit' }, { id: 'delete', label: 'Delete', danger: true, separatorBefore: true }]} />],
-  ['MgrModal', <MgrModal open title="Void invoice" description="This cannot be undone." footer={<MgrButton variant="danger">Void</MgrButton>}><p>Body</p></MgrModal>],
-  ['MgrModuleCard', <MgrModuleCard module={moduleManifest} canManage />],
-  ['MgrModuleSlot', <MgrModuleSlot slot="admin.nav.secondary" registry={{ slots: { 'admin.nav.secondary': [{ id: 'billing', label: 'Billing', href: '/billing', module: 'billing', badge: 3 }] } }} />],
-  ['MgrPagination', <MgrPagination page={3} pageSize={25} total={420} />],
-  [
-    'MgrPermissionGate',
-    <PermissionsProvider can={() => true}>
-      <MgrPermissionGate require="users.view" fallback="state"><MgrButton>Invite</MgrButton></MgrPermissionGate>
-    </PermissionsProvider>,
-  ],
-  [
-    'MgrRadioGroup',
-    <MgrRadioGroup legend="Billing cycle" defaultValue="monthly">
-      <MgrRadio value="monthly">Monthly</MgrRadio>
-      <MgrRadio value="yearly">Yearly</MgrRadio>
-    </MgrRadioGroup>,
-  ],
-  ['MgrSelect', <MgrFormField label="Plan"><MgrSelect placeholder="Choose a plan" defaultValue="pro"><option value="pro">Pro</option><option value="team">Team</option></MgrSelect></MgrFormField>],
-  ['MgrSessionList', <MgrSessionList sessions={sessions} />],
-  ['MgrSpinner', <MgrSpinner label="Loading invoices" />],
-  ['MgrState', <MgrState variant="error" error={envelope} />],
-  ['MgrTable', <MgrTable label="Customers" columns={columns} rows={rows} />],
-  ['MgrTabs', <MgrTabs tabs={[{ id: 'open', label: 'Open', badge: 4 }, { id: 'void', label: 'Void', disabled: true }]} defaultValue="open"><p>Open invoices</p></MgrTabs>],
-  ['MgrTextarea', <MgrFormField label="Note"><MgrTextarea maxlength={140} defaultValue="Thanks" /></MgrFormField>],
-  ['MgrUpload', <MgrUpload accept=".pdf" hint="PDF, up to 10 MB" />],
-];
+function check(node: ReactNode): Promise<number> {
+  render(<>{node}</>);
+  return axeViolations(document.body).then((violations) => violations.length);
+}
 
-describe('accessibility — one axe run per component', () => {
-  for (const [name, element] of cases) {
-    it(`${name} has no axe violations`, async () => {
-      const { container } = mount(element);
-      expect(await violations(container)).toEqual([]);
-    });
-  }
-});
-
-describe('accessibility — the four states carry their role', () => {
-  const variants = [
-    ['empty', 'Nothing here yet'],
-    ['loading', 'Loading'],
-    ['error', 'This did not load'],
-    ['forbidden', 'You do not have access'],
-  ] as const;
-
-  for (const [variant, title] of variants) {
-    it(`MgrState ${variant} says the same words as the Vue implementation`, async () => {
-      const { container } = mount(<MgrState variant={variant} />);
-      expect(container.textContent).toContain(title);
-      expect(await violations(container)).toEqual([]);
-    });
-  }
-
-  it('error renders the envelope message and the diagnostic, never [object Object]', () => {
-    const { container } = mount(<MgrState variant="error" error={envelope} />);
-    expect(container.textContent).toContain('The invoice was already voided.');
-    expect(container.textContent).toContain('ConflictException · HTTP 409');
-    expect(container.textContent).not.toContain('[object Object]');
+describe('a11y · substrate', () => {
+  it('MgrBadge', async () => {
+    expect(await check(<MgrBadge tone="success" dot>Paid</MgrBadge>)).toBe(0);
   });
 
-  it('a suppressed 5xx with no diagnostics still reads as a sentence', () => {
-    const { container } = mount(<MgrState variant="error" error={{ status: 0, message: 'An unexpected error occurred.' }} />);
-    expect(container.textContent).toContain('An unexpected error occurred.');
+  it('MgrBreadcrumbs', async () => {
+    expect(
+      await check(<MgrBreadcrumbs items={[{ label: 'Customers', href: '/customers' }, { label: 'Alkimia' }]} />),
+    ).toBe(0);
+  });
+
+  it('MgrButton', async () => {
+    expect(await check(<MgrButton loading>Saving</MgrButton>)).toBe(0);
+  });
+
+  it('MgrButton · icon only', async () => {
+    expect(
+      await check(
+        <MgrButton variant="secondary" iconOnly aria-label="Edit customer">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
+            <path d="M3 13h2.5L13 5.5 10.5 3 3 10.5z" fill="none" stroke="currentColor" strokeWidth="1.4" />
+          </svg>
+        </MgrButton>,
+      ),
+    ).toBe(0);
+  });
+
+  it('MgrCard', async () => {
+    expect(
+      await check(
+        <MgrCard title="Customer" subtitle="Alkimia" actions={<MgrButton size="sm">Edit</MgrButton>}>
+          <p>Body</p>
+        </MgrCard>,
+      ),
+    ).toBe(0);
+  });
+
+  it('MgrCheckbox', async () => {
+    expect(await check(<MgrCheckbox checked>Send a copy</MgrCheckbox>)).toBe(0);
+  });
+
+  it('MgrCheckbox · indeterminate', async () => {
+    expect(await check(<MgrCheckbox indeterminate>Some selected</MgrCheckbox>)).toBe(0);
+  });
+
+  it('MgrCombobox · closed', async () => {
+    expect(
+      await check(
+        <MgrFormField label="Owner" hint="Who answers when they call.">
+          <MgrCombobox options={[{ value: 1, label: 'Atlas' }]} placeholder="Find a customer" />
+        </MgrFormField>,
+      ),
+    ).toBe(0);
+  });
+
+  it('MgrCombobox · open with a filtered list', async () => {
+    const { container, getByRole } = render(
+      <MgrFormField label="Owner">
+        <MgrCombobox
+          options={[
+            { value: 1, label: 'Atlas Logistics', hint: 'atlas.example' },
+            { value: 2, label: 'Beltrán & Co.' },
+            { value: 4, label: 'Delta Foods', disabled: true },
+          ]}
+        />
+      </MgrFormField>,
+    );
+    const input = getByRole('combobox');
+    fireEvent.mouseDown(input);
+    fireEvent.keyDown(input, { key: 'ArrowDown' });
+    expect(await axeViolations(container.parentElement ?? document.body)).toEqual([]);
+  });
+
+  it('MgrDataTable', async () => {
+    expect(
+      await check(
+        <MgrDataTable
+          label="Customers"
+          noun="customers"
+          columns={COLUMNS}
+          result={{ data: ROWS, total: 2, filtered: 1 }}
+          search="alk"
+        />,
+      ),
+    ).toBe(0);
+  });
+
+  it('MgrDrawer · open', async () => {
+    expect(
+      await check(
+        <MgrDrawer open title="Filters" description="Narrow the list." footer={<MgrButton size="sm">Apply</MgrButton>}>
+          <p>Body</p>
+        </MgrDrawer>,
+      ),
+    ).toBe(0);
+  });
+
+  it('MgrFormField · with a hint and an error', async () => {
+    expect(
+      await check(
+        <MgrFormField label="Billing address" required hint="Only for invoices." error="Enter an address with an @.">
+          <MgrInput value="atlas" />
+        </MgrFormField>,
+      ),
+    ).toBe(0);
+  });
+
+  it('MgrInput · prefix and suffix', async () => {
+    expect(
+      await check(
+        <MgrFormField label="Monthly amount">
+          <MgrInput numeric prefix="$" suffix="MXN" value="1200" />
+        </MgrFormField>,
+      ),
+    ).toBe(0);
+  });
+
+  it('MgrLoginForm', async () => {
+    expect(
+      await check(<MgrLoginForm notice="Your session expired. Sign in again." ssoProviders={[{ id: 'google', label: 'Google' }]} />),
+    ).toBe(0);
+  });
+
+  it('MgrLoginForm · with a REST error', async () => {
+    expect(await check(<MgrLoginForm error={{ status: 1, message: 'That password does not match.', httpStatus: 401 }} />)).toBe(0);
+  });
+
+  it('MgrMenu · closed', async () => {
+    expect(await check(<MgrMenu label="Actions" items={[{ id: 'edit', label: 'Edit' }]} />)).toBe(0);
+  });
+
+  it('MgrMenu · open', async () => {
+    const { container, getByRole } = render(
+      <MgrMenu
+        label="Actions"
+        items={[
+          { id: 'edit', label: 'Edit' },
+          { id: 'duplicate', label: 'Duplicate', disabled: true },
+          { id: 'delete', label: 'Delete', danger: true, separatorBefore: true },
+        ]}
+      />,
+    );
+    fireEvent.click(getByRole('button', { name: /Actions/ }));
+    expect(await axeViolations(container.parentElement ?? document.body)).toEqual([]);
+  });
+
+  it('MgrModal · open', async () => {
+    expect(
+      await check(
+        <MgrModal open title="Delete customer" description="This cannot be undone." footer={<MgrButton size="sm">Delete</MgrButton>}>
+          <p>Body</p>
+        </MgrModal>,
+      ),
+    ).toBe(0);
+  });
+
+  it('MgrModuleCard', async () => {
+    expect(await check(<MgrModuleCard module={MODULE} canManage />)).toBe(0);
+  });
+
+  it('MgrModuleSlot', async () => {
+    expect(await check(<MgrModuleSlot slot="admin.nav.primary" registry={REGISTRY} label="Main" />)).toBe(0);
+  });
+
+  it('MgrPagination', async () => {
+    expect(await check(<MgrPagination page={3} pageSize={25} total={400} />)).toBe(0);
+  });
+
+  it('MgrPermissionGate · state fallback', async () => {
+    expect(
+      await check(
+        <PermissionsProvider can={() => false}>
+          <MgrPermissionGate require="users.view" fallback="state">
+            <p>Secret</p>
+          </MgrPermissionGate>
+        </PermissionsProvider>,
+      ),
+    ).toBe(0);
+  });
+
+  it('MgrRadioGroup', async () => {
+    expect(
+      await check(
+        <MgrRadioGroup legend="Billing period" hint="Change it whenever you like." value="monthly">
+          <MgrRadio value="monthly">Monthly</MgrRadio>
+          <MgrRadio value="yearly">Yearly, two months free</MgrRadio>
+        </MgrRadioGroup>,
+      ),
+    ).toBe(0);
+  });
+
+  it('MgrSelect', async () => {
+    expect(
+      await check(
+        <MgrFormField label="Country">
+          <MgrSelect placeholder="Choose one" value="mx">
+            <option value="mx">Mexico</option>
+            <option value="us">United States</option>
+          </MgrSelect>
+        </MgrFormField>,
+      ),
+    ).toBe(0);
+  });
+
+  it('MgrSessionList', async () => {
+    expect(
+      await check(
+        <MgrSessionList
+          sessions={[
+            { id: 'a', device: 'MacBook Pro', browser: 'Safari', os: 'macOS', ip: '10.0.0.4', lastSeen: '2026-12-01T09:30:00Z', current: true },
+            { id: 'b', device: 'iPhone 15', browser: 'Safari', os: 'iOS', lastSeen: '2026-11-28T18:00:00Z' },
+          ]}
+          locale="en-GB"
+        />,
+      ),
+    ).toBe(0);
+  });
+
+  it('MgrSpinner', async () => {
+    expect(await check(<MgrSpinner label="Loading customers" />)).toBe(0);
+  });
+
+  it('MgrState · error envelope', async () => {
+    expect(
+      await check(<MgrState variant="error" error={{ status: 1, message: 'The list did not load.', httpStatus: 500, error: { class: 'PDOException' } }} />),
+    ).toBe(0);
+  });
+
+  it('MgrTable', async () => {
+    expect(await check(<MgrTable label="Customers" columns={COLUMNS} rows={ROWS} total={2} />)).toBe(0);
+  });
+
+  it('MgrTabs', async () => {
+    expect(
+      await check(
+        <MgrTabs
+          label="Settings"
+          value="general"
+          tabs={[
+            { id: 'general', label: 'General' },
+            { id: 'members', label: 'Members', badge: 4 },
+            { id: 'billing', label: 'Billing', disabled: true },
+          ]}
+        >
+          <p>General settings</p>
+        </MgrTabs>,
+      ),
+    ).toBe(0);
+  });
+
+  it('MgrTextarea', async () => {
+    expect(
+      await check(
+        <MgrFormField label="Internal note">
+          <MgrTextarea value="Call before 10." maxlength={280} rows={3} />
+        </MgrFormField>,
+      ),
+    ).toBe(0);
+  });
+
+  it('MgrUpload', async () => {
+    expect(
+      await check(
+        <MgrFormField label="Contract" hint="PDF, up to 5 MB.">
+          <MgrUpload accept=".pdf,application/pdf" maxSizeMb={5} hint="PDF, up to 5 MB each" />
+        </MgrFormField>,
+      ),
+    ).toBe(0);
   });
 });

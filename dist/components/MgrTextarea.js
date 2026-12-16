@@ -1,61 +1,50 @@
-import { jsxs as l, jsx as q } from "react/jsx-runtime";
-import { forwardRef as L, useRef as M, useCallback as T, useLayoutEffect as $ } from "react";
-import { c as k } from "../chunks/cx-CcykAxZN.js";
-import { u as B } from "../chunks/field-D0kr0Aqx.js";
-import { u as E, a as F } from "../chunks/state-D-mntTxf.js";
-const D = L(function({
+import { jsxs as s, jsx as v } from "react/jsx-runtime";
+import { useRef as y, useEffect as _ } from "react";
+import { u as b } from "../chunks/field-DMYDqTvq.js";
+import { u as j } from "../chunks/ids-FY3T39z9.js";
+/* empty css                       */
+function $({
   id: o,
-  name: c,
-  placeholder: u,
-  rows: d = 4,
-  maxlength: r,
-  disabled: f = !1,
-  readonly: m = !1,
-  invalid: g = !1,
+  value: t,
+  onChange: d,
+  rows: l = 4,
+  maxlength: a,
+  readonly: c = !1,
+  invalid: m = !1,
   autoGrow: i = !1,
-  value: x,
-  defaultValue: v,
-  onChange: h,
-  className: p,
-  ...y
-}, t) {
-  const b = E(), a = B(`${b}-textarea`), [s, C] = F(x, v ?? "", h), _ = o ?? a.id, I = g || a.invalid, N = (s ?? "").length, n = M(null), j = T(
-    (e) => {
-      n.current = e, typeof t == "function" ? t(e) : t && (t.current = e);
-    },
-    [t]
-  );
-  return $(() => {
+  className: f,
+  ...u
+}) {
+  const g = j(), r = b(`${g}-textarea`), h = o ?? r.id, x = m || r.invalid, n = y(null), p = (t ?? "").length;
+  return _(() => {
     const e = n.current;
     !e || !i || (e.style.height = "auto", e.style.height = `${e.scrollHeight}px`);
-  }, [i, s]), /* @__PURE__ */ l("div", { className: k("mgr-textarea", p), children: [
-    /* @__PURE__ */ q(
+  }, [t, i]), /* @__PURE__ */ s("div", { className: "mgr-textarea", children: [
+    /* @__PURE__ */ v(
       "textarea",
       {
-        ref: j,
-        id: _,
-        value: s ?? "",
-        onChange: (e) => C(e.target.value),
-        className: "mgr-control mgr-textarea__native",
-        name: c,
-        rows: d,
-        placeholder: u,
-        maxLength: r,
-        disabled: f,
-        readOnly: m,
-        "aria-invalid": I || void 0,
-        "aria-describedby": a.describedBy,
-        "aria-required": a.required || void 0,
-        ...y
+        ...u,
+        ref: n,
+        id: h,
+        className: ["mgr-control", "mgr-textarea__native", f].filter(Boolean).join(" "),
+        rows: l,
+        maxLength: a,
+        readOnly: c,
+        value: t ?? "",
+        onChange: (e) => d?.(e.target.value),
+        "aria-invalid": x || void 0,
+        "aria-describedby": r.describedBy,
+        "aria-required": r.required || void 0
       }
     ),
-    r ? /* @__PURE__ */ l("p", { className: "mgr-textarea__counter", "aria-hidden": "true", children: [
-      N,
+    a !== void 0 && /* @__PURE__ */ s("p", { className: "mgr-textarea__counter", "aria-hidden": "true", children: [
+      p,
       " / ",
-      r
-    ] }) : null
+      a
+    ] })
   ] });
-});
+}
 export {
-  D as MgrTextarea
+  $ as MgrTextarea
 };
+//# sourceMappingURL=MgrTextarea.js.map

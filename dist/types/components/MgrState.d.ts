@@ -1,6 +1,8 @@
-import type { HTMLAttributes, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import type { RestError, StateVariant } from '../types';
-export interface MgrStateProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
+import '../styles/parts.css';
+import '../styles/MgrState.css';
+export interface MgrStateProps {
     variant: StateVariant;
     /** Defaults are per variant; override when the screen knows more. */
     title?: string;
@@ -15,6 +17,7 @@ export interface MgrStateProps extends Omit<HTMLAttributes<HTMLDivElement>, 'tit
     /** Turn the retry button off when the screen offers its own recovery. */
     showAction?: boolean;
     onAction?: () => void;
+    className?: string;
     children?: ReactNode;
 }
 /**
@@ -26,4 +29,4 @@ export interface MgrStateProps extends Omit<HTMLAttributes<HTMLDivElement>, 'tit
  * suppressed 5xx — which arrives with no diagnostics at all — still reads as a
  * sentence instead of a blank panel.
  */
-export declare function MgrState({ variant, title, description, actionLabel, error, permission, dense, showAction, onAction, className, children, ...rest }: MgrStateProps): import("react").JSX.Element;
+export declare function MgrState({ variant, title, description, actionLabel, error, permission, dense, showAction, onAction, className, children, }: MgrStateProps): import("react").JSX.Element;

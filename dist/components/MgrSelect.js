@@ -1,48 +1,47 @@
-import { jsxs as a, jsx as r } from "react/jsx-runtime";
-import { forwardRef as I } from "react";
-import { c as M } from "../chunks/cx-CcykAxZN.js";
-import { u as N } from "../chunks/field-D0kr0Aqx.js";
-import { u as S, a as j } from "../chunks/state-D-mntTxf.js";
-const L = I(function({
-  id: i,
-  name: l,
-  size: o = "md",
-  placeholder: s,
-  disabled: t = !1,
-  invalid: c = !1,
-  required: d = !1,
-  value: n,
-  defaultValue: u,
-  onChange: m,
-  className: f,
+import { jsxs as t, jsx as r } from "react/jsx-runtime";
+import { c as _ } from "../chunks/cx-BFx_MIdH.js";
+import { u as k } from "../chunks/field-DMYDqTvq.js";
+import { u as q } from "../chunks/ids-FY3T39z9.js";
+/* empty css                       */
+function B({
+  id: a,
+  name: d,
+  size: l = "md",
+  value: o,
+  onChange: c,
+  placeholder: i,
+  disabled: s = !1,
+  invalid: n = !1,
+  required: m = !1,
+  className: u,
   children: v,
-  ...g
-}, h) {
-  const p = S(), e = N(`${p}-select`), [b, x] = j(n, u ?? "", m), C = i ?? e.id, _ = c || e.invalid, k = d || e.required;
-  return /* @__PURE__ */ a("div", { className: M("mgr-select", `mgr-select--${o}`, t && "mgr-select--disabled", f), children: [
-    /* @__PURE__ */ a(
+  ...f
+}) {
+  const g = q(), e = k(`${g}-select`), h = a ?? e.id, p = n || e.invalid, b = m || e.required;
+  return /* @__PURE__ */ t("div", { className: _("mgr-select", `mgr-select--${l}`, s && "mgr-select--disabled", u), children: [
+    /* @__PURE__ */ t(
       "select",
       {
-        ref: h,
-        id: C,
-        value: b ?? "",
-        onChange: (q) => x(q.target.value),
+        ...f,
+        id: h,
+        name: d,
         className: "mgr-select__native",
-        name: l,
-        disabled: t,
-        "aria-invalid": _ || void 0,
+        value: o ?? "",
+        onChange: (x) => c?.(x.target.value),
+        disabled: s,
+        "aria-invalid": p || void 0,
         "aria-describedby": e.describedBy,
-        "aria-required": k || void 0,
-        ...g,
+        "aria-required": b || void 0,
         children: [
-          s ? /* @__PURE__ */ r("option", { value: "", disabled: !0, children: s }) : null,
+          i && /* @__PURE__ */ r("option", { value: "", disabled: !0, children: i }),
           v
         ]
       }
     ),
     /* @__PURE__ */ r("svg", { className: "mgr-select__chevron", viewBox: "0 0 16 16", "aria-hidden": "true", focusable: "false", children: /* @__PURE__ */ r("path", { d: "M4 6.5 8 10.5 12 6.5", fill: "none", stroke: "currentColor", strokeWidth: "1.5", strokeLinecap: "round" }) })
   ] });
-});
+}
 export {
-  L as MgrSelect
+  B as MgrSelect
 };
+//# sourceMappingURL=MgrSelect.js.map

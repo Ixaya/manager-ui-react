@@ -1,20 +1,38 @@
 {
-  "generatedBy": "scripts/sync-shared-styles.mjs",
+  "generatedBy": "scripts/sync-styles.mjs",
   "source": {
     "package": "@ixaya/manager-ui-vue",
     "version": "0.1.0",
-    "files": [
-      "src/components/*.vue <style> blocks",
-      "src/styles/parts.css"
-    ],
-    "distCssSha256": "3e011f0a2079862228db1ac78846e45a3bd57d36a9ac680372a07f49645210ac",
-    "rules": 311
+    "commit": "d32bb8a"
   },
-  "output": {
-    "file": "src/styles/components.css",
-    "sha256": "60d5b5f95ab474ef032517f0ca69a408515f9e5bf46b800acbecc9990f110ddf",
-    "bytes": 60909,
-    "rules": 311
-  },
-  "verified": "the rule set of this file equals the rule set of the Vue bundle modulo [data-v-…] and keyframe hashes"
+  "files": {
+    "MgrBadge.css": "f04dcdff998d0efa2e2c8efa80ff25602ec1dfcee556e4e4083e940b9ab3bb78",
+    "MgrBreadcrumbs.css": "5c8af54582265eb8e7769262e6d982fc14a78d2ad2a59e85904700660b7f0f96",
+    "MgrButton.css": "dd0cf9185e728b4a87c07d937f46630f386bb9be2df43a7bf52925e21b826c51",
+    "MgrCard.css": "a478ce5955f3c7e52dc7089c30c92cfbdbdd75d64fc7e46b24268f8930cb8169",
+    "MgrCheckbox.css": "03bed74f8f775c9b67c9c7b0666c82bbae16242f9fa12bd0bbcbf05ef910f0a9",
+    "MgrCombobox.css": "28e456359711fc8331930aff276dda24a84320680fbb33f20d85b1a102aff781",
+    "MgrDataTable.css": "671912ffd5eb7333edfacbfc79d4dc02b1b36d34d548d70dde9165069d572ab9",
+    "MgrDrawer.css": "d3e1813d80627f111c4ad596e2c52757e953ac3f252db01600c2d7024f571275",
+    "MgrFormField.css": "47b5460d422d136a02afaaf17db968d4f57c030f1fac69d64aa116c8d910a50a",
+    "MgrInput.css": "c573c0d45c1786a8a3c10d0ecbbb950bc20fffa2e3bb781f590ea0af750af3da",
+    "MgrLoginForm.css": "f74f130aeda764434456d294cf4f176b6d14181e74b3c10b0a1d5b447701ac7c",
+    "MgrMenu.css": "2550d477295177348d5823c7ec4e0fb1ff5c5c2e24224e3df40ef749377511bb",
+    "MgrModal.css": "7d95a14d16cc3b61d53439166c8ab389525a4431de2928b13065f58629c2843c",
+    "MgrModuleCard.css": "eef2ccb692c895a7866893f9e18930bd39f0b33fe4347fd4e9171b372d7f6efd",
+    "MgrModuleSlot.css": "d5354eeec3ad27c4e78f3abc3b856ceefc04d72c59c8e6be68626e7dc247156e",
+    "MgrPagination.css": "890e8c697c2f8e78d39ac5e041558922f0a7a4691d3a87b3edf66b21328b71c2",
+    "MgrPermissionGate.css": "25bf027efef1c6cb3fa766ebe4a4e95ba8eb53011a584219f7b31a6278612aa8",
+    "MgrRadio.css": "ca652566d432dd1f4dec79ed60db70197e5cbc92e42e38cd936582dd9242017e",
+    "MgrRadioGroup.css": "a6c76afbe8339784dc4df97732252b3e5f3f9d1ee728f103e70ce0556a9b3224",
+    "MgrSelect.css": "bb22e7a71226d2f4690a3b9cfff232207fd20c16f2c0fcbefc840e79072cd622",
+    "MgrSessionList.css": "4e238b369d14421f4ca0d77f96ca4626f27af54571bdc5e1553ec971d005d115",
+    "MgrSpinner.css": "cfde2d2c82c22678ebbbd67f05adeac0e02c050d631aef9bcf23a0aa72ffaeb5",
+    "MgrState.css": "0b79afe4159e7775f0800c65a89bc86a9131448603ce23ba03ce92d1947ac430",
+    "MgrTable.css": "b34a8b886df8e577ca2d76f6544f8379440ad6db6e8a09213d03b70baff2a4bc",
+    "MgrTabs.css": "0901ddced959aa715bf0e522d2df4a88b0f41977542063c475a3ec2547aa488a",
+    "MgrTextarea.css": "6216f8543166296688371f456aa36cad3177db833c85539da8583c208c957698",
+    "MgrUpload.css": "7bc60561fb92a5dab3ed30eb4a385750be219d8b2e405871b94d80f459efccaf",
+    "parts.css": "dc79f46fda5c627d1c6914cd42a9c07b9cbaffb20b08e133c4e6d45af629935c"
+  }
 }

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import '../styles/parts.css';
 export interface MgrPermissionGateProps {
     /** One permission, or several. Empty means "anyone signed in". */
     require?: string | string[];
@@ -15,8 +16,8 @@ export interface MgrPermissionGateProps {
  * noise. `fallback="state"` for a region or a page: there the honest answer is a
  * named permission, not a blank space that looks like a bug.
  *
- * It fails closed. If nothing provided `can()`, the gate hides its content rather
- * than assuming permission, because a control shown by accident is a 403 that
- * arrives one click later, with no explanation.
+ * It fails closed. If nothing provided `can()`, the gate hides its content
+ * rather than assuming permission, because a control shown by accident is a 403
+ * that arrives one click later, with no explanation.
  */
-export declare function MgrPermissionGate({ require, mode, fallback, dense, children, }: MgrPermissionGateProps): import("react").JSX.Element | null;
+export declare function MgrPermissionGate({ require: required, mode, fallback, dense, children, }: MgrPermissionGateProps): import("react").JSX.Element | null;

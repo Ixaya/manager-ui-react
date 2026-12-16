@@ -6,9 +6,8 @@
     "emitDeclarationOnly": true,
     "outDir": "dist/types",
     "rootDir": "src",
-    "noUnusedLocals": false,
-    "noUnusedParameters": false,
     "types": []
   },
-  "include": ["src"]
+  "include": ["src"],
+  "exclude": ["src/**/*.test.tsx", "tests"]
 }

@@ -1,55 +1,52 @@
-import { jsxs as s, jsx as r } from "react/jsx-runtime";
-import { c as B } from "../chunks/cx-CcykAxZN.js";
-import { R as C } from "../chunks/radio-group-DczxpAmT.js";
-import { u as I, a as R } from "../chunks/state-D-mntTxf.js";
-function y({
-  legend: d,
-  hint: o,
-  error: e = null,
-  name: t,
-  disabled: l = !1,
-  required: u = !1,
-  value: c,
-  defaultValue: m,
-  onChange: g,
-  className: p,
-  children: v,
-  ...f
+import { jsxs as c, jsx as o } from "react/jsx-runtime";
+import { useMemo as _ } from "react";
+import { u as x } from "../chunks/ids-FY3T39z9.js";
+import { R as j } from "../chunks/radioGroup-CJnmS55f.js";
+/* empty css                       */
+function G({
+  legend: p,
+  hint: i,
+  error: r = null,
+  name: u,
+  value: n,
+  onChange: d,
+  disabled: e = !1,
+  required: g = !1,
+  className: f,
+  children: v
 }) {
-  const a = I(), h = t ?? `${a}-radio`, i = o ? `${a}-hint` : void 0, n = e ? `${a}-error` : void 0, N = [i, n].filter(Boolean).join(" ") || void 0, [_, x] = R(c, m ?? null, g);
-  return /* @__PURE__ */ s(
+  const a = x(), s = u ?? `${a}-radio`, t = i ? `${a}-hint` : void 0, l = r ? `${a}-error` : void 0, m = [t, l].filter(Boolean).join(" ") || void 0, h = _(
+    () => ({
+      name: s,
+      value: n,
+      invalid: !!r,
+      describedBy: m,
+      disabled: e,
+      select: (N) => {
+        e || d?.(N);
+      }
+    }),
+    [s, n, r, m, e, d]
+  );
+  return /* @__PURE__ */ c(
     "fieldset",
     {
-      className: B("mgr-radio-group", p),
-      disabled: l,
-      "aria-invalid": e ? "true" : void 0,
-      ...f,
+      className: ["mgr-radio-group", f].filter(Boolean).join(" "),
+      disabled: e,
+      "aria-invalid": r ? "true" : void 0,
       children: [
-        /* @__PURE__ */ s("legend", { className: "mgr-radio-group__legend", children: [
-          d,
-          u ? /* @__PURE__ */ r("span", { className: "mgr-radio-group__required", "aria-hidden": "true", children: "*" }) : null
+        /* @__PURE__ */ c("legend", { className: "mgr-radio-group__legend", children: [
+          p,
+          g && /* @__PURE__ */ o("span", { className: "mgr-radio-group__required", "aria-hidden": "true", children: "*" })
         ] }),
-        /* @__PURE__ */ r(
-          C.Provider,
-          {
-            value: {
-              name: h,
-              value: _,
-              invalid: !!e,
-              describedBy: N,
-              select: (j) => {
-                l || x(j);
-              }
-            },
-            children: /* @__PURE__ */ r("div", { className: "mgr-radio-group__items", children: v })
-          }
-        ),
-        o ? /* @__PURE__ */ r("p", { id: i, className: "mgr-hint", children: o }) : null,
-        e ? /* @__PURE__ */ r("p", { id: n, className: "mgr-error", role: "alert", children: e }) : null
+        /* @__PURE__ */ o(j.Provider, { value: h, children: /* @__PURE__ */ o("div", { className: "mgr-radio-group__items", children: v }) }),
+        i && /* @__PURE__ */ o("p", { id: t, className: "mgr-hint", children: i }),
+        r && /* @__PURE__ */ o("p", { id: l, className: "mgr-error", role: "alert", children: r })
       ]
     }
   );
 }
 export {
-  y as MgrRadioGroup
+  G as MgrRadioGroup
 };
+//# sourceMappingURL=MgrRadioGroup.js.map

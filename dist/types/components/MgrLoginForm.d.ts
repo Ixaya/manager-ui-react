@@ -1,4 +1,11 @@
 import type { RestError } from '../types';
+import '../styles/parts.css';
+import '../styles/MgrLoginForm.css';
+export interface MgrLoginCredentials {
+    email: string;
+    password: string;
+    remember: boolean;
+}
 export interface MgrLoginFormProps {
     title?: string;
     submitLabel?: string;
@@ -13,11 +20,7 @@ export interface MgrLoginFormProps {
     }>;
     passkeyEnabled?: boolean;
     rememberLabel?: string;
-    onSubmit?: (credentials: {
-        email: string;
-        password: string;
-        remember: boolean;
-    }) => void;
+    onSubmit?: (credentials: MgrLoginCredentials) => void;
     onSso?: (id: string) => void;
     onPasskey?: () => void;
     className?: string;

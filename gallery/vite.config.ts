@@ -1,25 +1,31 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-import path from 'node:path';
+import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const ROOT = path.dirname(fileURLToPath(import.meta.url));
+const here = fileURLToPath(new URL('.', import.meta.url));
+const root = resolve(here, '..');
 
+/**
+ * The gallery is documentation, not the library: it imports the package the way
+ * a consumer would (`@ixaya/manager-ui-react`), so the page proves the exported
+ * surface and not a private path.
+ */
 export default defineConfig({
-  root: ROOT,
+  root: here,
   base: './',
   plugins: [react()],
   resolve: {
-    alias: {
-      '@ixaya/manager-ui-react': path.resolve(ROOT, '../src/index.ts'),
-      '@ixaya/manager-design-tokens/css': path.resolve(
-        ROOT,
-        '../node_modules/@ixaya/manager-design-tokens/dist/index.css',
-      ),
-    },
+    alias: [
+      // The package's CSS entry, for the local build: the published `./css` is
+      // the bundle Vite emits, and it does not exist before the first build.
+      { find: '@ixaya/manager-ui-react/css', replacement: resolve(root, 'src/styles/index.css') },
+      { find: '@ixaya/manager-ui-react', replacement: resolve(root, 'src/index.ts') },
+    ],
   },
   build: {
-    outDir: path.resolve(ROOT, 'dist'),
+    outDir: 'dist',
     emptyOutDir: true,
+    target: 'es2020',
   },
 });
